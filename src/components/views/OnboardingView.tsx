@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useAuth } from '../../context/AuthContext';
 import { ApiError, firstName, GOAL_LABELS, TOPIC_LABELS } from '../../lib/api';
 import { Button, Chip, Field, inputClass, Kicker, Notice } from '../ui';
+import { Rise } from '../motion';
 import { PlaceFields, usePlace } from '../PlaceFields';
 import { EmailVerifyBanner } from './CommunityView';
 
@@ -41,9 +42,9 @@ export const OnboardingView: React.FC<{ onDone: () => void }> = ({ onDone }) => 
   };
 
   return (
-    <div className="max-w-[880px] mx-auto px-4 sm:px-8 py-12 sm:py-16">
+    <Rise className="max-w-[880px] mx-auto px-4 sm:px-8 py-8 sm:py-10">
       <Kicker>Step 2 of 2 · Set up your account</Kicker>
-      <h1 className="mt-4 font-display font-normal text-[34px] sm:text-[48px] leading-[1.05] tracking-[-0.03em]">
+      <h1 className="mt-4 font-display font-normal text-[clamp(1.7rem,3.2vw,2.35rem)] leading-[1.05] tracking-[-0.03em]">
         Welcome, {firstName(user.name)}. What are you into?
       </h1>
       <p className="mt-4 text-[15px] text-slate-500 max-w-xl">
@@ -93,6 +94,6 @@ export const OnboardingView: React.FC<{ onDone: () => void }> = ({ onDone }) => 
         </Button>
         <span className="text-[13px] text-slate-500">{interests.length} interest{interests.length === 1 ? '' : 's'} selected</span>
       </div>
-    </div>
+    </Rise>
   );
 };

@@ -63,9 +63,9 @@ export const BusinessView: React.FC<{ sub?: string; businessId?: string; onNavig
   );
   if (!active) {
     return (
-      <div className={`${WRAP} py-12 sm:py-16 space-y-6`}>
+      <div className={`${WRAP} py-8 sm:py-10 space-y-6`}>
         <Kicker>Business</Kicker>
-        <h1 className="font-display text-[34px] sm:text-[48px] font-normal leading-[1.05] tracking-[-0.03em]">Business team</h1>
+        <h1 className="font-display text-[clamp(1.7rem,3.2vw,2.35rem)] font-normal leading-[1.05] tracking-[-0.03em]">Business team</h1>
         {invitesPanel}
         {!mem.invites.length && <Notice>You’re not on a business team. When a business invites your email address, the invitation appears here.</Notice>}
       </div>
@@ -79,12 +79,12 @@ export const BusinessView: React.FC<{ sub?: string; businessId?: string; onNavig
   const go = (t: string) => onNavigate(isStaff ? `business:${t}:${active.id}` : `business:${t}`);
 
   return (
-    <div className={`${WRAP} py-12 sm:py-16`}>
+    <div className={`${WRAP} py-8 sm:py-10`}>
       {mem.invites.length > 0 && <div className="mb-8">{invitesPanel}</div>}
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <Kicker>{user.role === 'specialist' && !isStaff ? 'Promote your practice' : 'Business'}</Kicker>
-          <h1 className="mt-4 font-display text-[34px] sm:text-[48px] font-normal leading-[1.05] tracking-[-0.03em]">{user.role === 'specialist' && !isStaff ? 'Adverts & sponsorship' : d?.profile.name || active.name}</h1>
+          <h1 className="mt-4 font-display text-[clamp(1.7rem,3.2vw,2.35rem)] font-normal leading-[1.05] tracking-[-0.03em]">{user.role === 'specialist' && !isStaff ? 'Adverts & sponsorship' : d?.profile.name || active.name}</h1>
         </div>
         {(mem.businesses.length > 1 || isStaff) && (
           <div className="flex flex-wrap items-center gap-2 text-[13px]">

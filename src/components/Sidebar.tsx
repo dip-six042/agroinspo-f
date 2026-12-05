@@ -7,6 +7,7 @@ import {
 import { useAuth } from '../context/AuthContext';
 import type { Me } from '../lib/api';
 import { Avatar } from './ui';
+import { Rise } from './motion';
 
 type Item = { icon: LucideIcon; label: string; view: string; badge?: number };
 type Group = { title: string; items: Item[] };
@@ -147,10 +148,11 @@ export const SidebarNav: React.FC<{ currentView: string; onNavigate: (v: string)
         <div key={g.title}>
           <p className="px-3 mb-1.5 text-[11px] uppercase tracking-[0.08em] text-slate-400">{g.title}</p>
           <ul className="space-y-0.5">
-            {g.items.map(({ icon: Icon, label, view, badge }) => {
+            {g.items.map(({ icon: Icon, label, view, badge }, i) => {
               const on = active === view;
               return (
                 <li key={view + label}>
+                  <Rise delay={i * 0.04}>
                   <button
                     onClick={() => onNavigate(view)}
                     aria-current={on ? 'page' : undefined}
@@ -166,6 +168,7 @@ export const SidebarNav: React.FC<{ currentView: string; onNavigate: (v: string)
                       </span>
                     ) : null}
                   </button>
+                  </Rise>
                 </li>
               );
             })}
@@ -183,7 +186,7 @@ export const Sidebar: React.FC<{ currentView: string; onNavigate: (v: string) =>
   if (!user) return null;
   return (
     <aside className="hidden lg:block w-64 shrink-0 border-r border-stone-200/80 bg-mist/40">
-      <div className="sticky top-20 h-[calc(100vh-5rem)] overflow-y-auto px-3 py-6 flex flex-col">
+      <div className="h-full overflow-y-auto px-3 py-6 flex flex-col">
         <button
           onClick={() => onNavigate('settings')}
           className="flex items-center gap-3 px-3 py-3 mb-5 rounded-2xl bg-white border border-stone-200 text-left hover:border-ink transition-colors"

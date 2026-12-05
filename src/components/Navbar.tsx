@@ -291,8 +291,15 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, onNavigate }) => {
       </div>
 
       {/* Mobile sheet */}
+      <AnimatePresence>
       {isMobileOpen && (
-        <div className={`${sidebarShown ? 'lg:hidden max-h-[calc(100vh-6rem)] overflow-y-auto' : 'xl:hidden'} absolute inset-x-3 top-[4.5rem] bg-white text-ink rounded-2xl border border-stone-200 shadow-xl p-2 z-50`}>
+        <motion.div
+          initial={{ opacity: 0, y: -8 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -8 }}
+          transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+          className={`${sidebarShown ? 'lg:hidden max-h-[calc(100vh-6rem)] overflow-y-auto' : 'xl:hidden'} absolute inset-x-3 top-[4.5rem] bg-white text-ink rounded-2xl border border-stone-200 shadow-xl p-2 z-50`}
+        >
           {sidebarShown ? (
             <div className="p-2"><SidebarNav currentView={currentView} onNavigate={go} compact /></div>
           ) : NAV_LINKS.map((l) => (
@@ -342,8 +349,9 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, onNavigate }) => {
               </button>
             )}
           </div>
-        </div>
+        </motion.div>
       )}
+      </AnimatePresence>
     </header>
   );
 };

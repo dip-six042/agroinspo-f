@@ -7,6 +7,7 @@ import {
   api, ApiError, Job, JOB_CATEGORY_LABELS, JOB_TYPE_LABELS, WORK_MODE_LABELS, APPLICATION_STATUS_LABELS, REPORT_REASON_LABELS, timeAgo, uploadFile
 } from '../../../lib/api';
 import { Button, Modal, Notice, Pill, selectClass, textareaClass, Toast } from '../../ui';
+import { MotionCard } from '../../motion';
 
 export function payText(job: Job, formatMoney: (n: number) => string) {
   if (job.payMin == null && job.payMax == null) return 'Pay not stated';
@@ -303,7 +304,7 @@ export const JobBoard: React.FC<{ onNavigate: (v: string) => void; initialJobId?
           {jobs?.map((j, i) => (
             <React.Fragment key={j.id}>
             {i === Math.min(3, jobs.length - 1) && <li><SponsoredSlot placement="jobs" onNavigate={onNavigate} compact /></li>}
-            <li>
+            <MotionCard i={i}>
               <button onClick={() => setSelectedId(j.id)} aria-current={selectedId === j.id}
                 className={`w-full text-left rounded-2xl border p-4 transition-colors ${selectedId === j.id ? 'border-ink bg-white' : 'border-stone-200 bg-white hover:border-stone-400'}`}>
                 <div className="flex items-start justify-between gap-3">
@@ -320,7 +321,7 @@ export const JobBoard: React.FC<{ onNavigate: (v: string) => void; initialJobId?
               </button>
               {/* On phones the detail opens under the selected card. */}
               {selectedId === j.id && <div className="lg:hidden mt-2"><JobDetail job={j} onChange={update} onNavigate={onNavigate} toast={setToastMsg} /></div>}
-            </li>
+            </MotionCard>
             </React.Fragment>
           ))}
         </ul>

@@ -4,6 +4,7 @@ import { Heart, MessageCircle, Bookmark, MoreHorizontal, Flag, VolumeX, Ban, Tra
 import { useAuth } from '../../context/AuthContext';
 import { api, ApiError, Comment, firstName, Post, REPORT_REASON_LABELS, TOPIC_LABELS, timeAgo } from '../../lib/api';
 import { Avatar, Button, Kicker, Notice, textareaClass, WRAP } from '../ui';
+import { Rise } from '../motion';
 
 /* ---------------- shared bits ---------------- */
 
@@ -558,14 +559,14 @@ export const CommunityView: React.FC<{ onNavigate: (v: string) => void }> = ({ o
   ];
 
   return (
-    <div className={`${WRAP} py-12 sm:py-16`}>
+    <div className={`${WRAP} py-8 sm:py-10`}>
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-        <div>
+        <Rise>
           <Kicker>Community</Kicker>
-          <h1 className="mt-4 font-display text-[34px] sm:text-[48px] font-normal leading-[1.05] tracking-[-0.03em]">
+          <h1 className="mt-4 font-display text-[clamp(1.7rem,3.2vw,2.35rem)] font-normal leading-[1.05] tracking-[-0.03em]">
             Ask, share and learn from people who farm.
           </h1>
-        </div>
+        </Rise>
         <div className="relative w-full lg:w-80">
           <Search className="w-4 h-4 absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" />
           <label htmlFor="feed-search" className="sr-only">
@@ -702,6 +703,7 @@ export const CommunityView: React.FC<{ onNavigate: (v: string) => void }> = ({ o
           {posts.map((p, i) => (
             <React.Fragment key={p.id}>
             {i === Math.min(3, posts.length - 1) && <SponsoredSlot placement="feed" topic={topic} onNavigate={onNavigate} />}
+            <Rise delay={Math.min(i, 8) * 0.04}>
             <PostCard
               post={p}
               following={followedUsers}
@@ -713,6 +715,7 @@ export const CommunityView: React.FC<{ onNavigate: (v: string) => void }> = ({ o
               toast={setToastMsg}
               onRequireLogin={() => onNavigate('auth:login')}
             />
+            </Rise>
             </React.Fragment>
           ))}
 

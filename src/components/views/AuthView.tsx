@@ -1,10 +1,13 @@
 import React, { useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowLeft, Check } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { api, ApiError, Role } from '../../lib/api';
 import { Button, Field, inputClass, Notice, PasswordInput } from '../ui';
 import { BrandMark } from '../Navbar';
-import { HERO_FARMER_SUNRISE } from '../../data/mockData';
+import { Rise } from '../motion';
+import signInPhoto from '../../assets/images/auth-login.jpg';
+import signUpPhoto from '../../assets/images/auth-signup.jpg';
 
 export type AuthMode = 'login' | 'signup' | 'forgot' | 'reset' | 'verify';
 
@@ -89,32 +92,54 @@ export const AuthView: React.FC<AuthViewProps> = ({ mode, token, initialRole, on
     verify: 'Confirming your email.'
   }[mode];
 
+  const panel = mode === 'signup'
+    ? {
+        src: signUpPhoto,
+        position: 'object-[center_40%]',
+        title: 'Pick the role that fits the work you do.',
+        text: 'Enthusiast, farmer, specialist or business. One account, and the tools that belong to it.'
+      }
+    : {
+        src: signInPhoto,
+        position: 'object-[32%_28%]',
+        title: 'The field is still here when you come back.',
+        text: 'Sign in to your consultations, jobs, events and messages, wherever you farm.'
+      };
+
   return (
-    <div className="min-h-[calc(100vh-5rem)] grid grid-cols-1 lg:grid-cols-[1fr_1.1fr]">
-      {/* Photo panel */}
-      <div className="relative hidden lg:block overflow-hidden">
-        <img src={HERO_FARMER_SUNRISE} alt="" className="absolute inset-0 w-full h-full object-cover object-[60%_center]" />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/10" />
-        <div className="absolute inset-x-0 bottom-0 p-12 text-white">
-          <BrandMark className="w-8 h-8 text-lime" />
-          <p className="mt-6 font-display text-[34px] leading-[1.15] tracking-[-0.025em] max-w-md">
-            Learn, ask an expert, hire good hands and find the right partners.
+    <div className="sm:grid sm:grid-cols-[minmax(200px,0.84fr)_minmax(280px,1.16fr)] sm:h-[calc(100dvh-5rem)] sm:overflow-hidden">
+      <div className="relative h-36 sm:h-full overflow-hidden">
+        <AnimatePresence mode="wait">
+          <motion.img
+            key={panel.src}
+            src={panel.src}
+            alt=""
+            className={`absolute inset-0 w-full h-full object-cover ${panel.position}`}
+            initial={{ opacity: 0, scale: 1.05 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.45, ease: 'easeOut' }}
+          />
+        </AnimatePresence>
+        <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-black/10" />
+        <div className="absolute inset-x-0 bottom-0 p-4 sm:p-8 text-white">
+          <BrandMark className="w-7 h-7 text-lime hidden sm:block" />
+          <p className="mt-3 font-display text-[18px] sm:text-[26px] leading-[1.15] tracking-[-0.025em] max-w-sm">
+            {panel.title}
           </p>
-          <p className="mt-4 text-[13px] text-white/70 max-w-sm">
-            One account for agriculture worldwide. Free to join, and always free to apply for jobs.
-          </p>
+          <p className="mt-2 text-[13px] text-white/75 max-w-sm hidden sm:block">{panel.text}</p>
         </div>
       </div>
 
-      {/* Form */}
-      <div className="flex items-start lg:items-center justify-center px-4 sm:px-8 py-12">
-        <div className="w-full max-w-[460px]">
+      <div className="sm:h-full sm:overflow-y-auto">
+        <Rise className="min-h-full flex flex-col justify-center px-4 sm:px-8 py-6 sm:py-8">
+        <div className="w-full max-w-[440px] mx-auto">
           {mode !== 'login' && mode !== 'signup' && (
             <button onClick={() => onNavigate('auth:login')} className="mb-8 inline-flex items-center gap-2 text-[13px] text-slate-600 hover:text-ink">
               <ArrowLeft className="w-4 h-4" /> Back to log in
             </button>
           )}
-          <h1 className="font-display font-normal text-[36px] sm:text-[44px] leading-[1.05] tracking-[-0.03em]">{heading}</h1>
+          <h1 className="font-display font-normal text-[32px] sm:text-[40px] leading-[1.05] tracking-[-0.03em]">{heading}</h1>
 
           {(mode === 'login' || mode === 'signup') && (
             <div className="mt-6 inline-flex p-1 rounded-full bg-mist text-[13px]" role="tablist">
@@ -161,18 +186,18 @@ export const AuthView: React.FC<AuthViewProps> = ({ mode, token, initialRole, on
               )}
             </div>
           ) : (
-            <form onSubmit={submit} className="mt-8 space-y-5" noValidate>
+            <form onSubmit={submit} className="mt-6 space-y-4" noValidate>
               {mode === 'signup' && (
                 <fieldset>
                   <legend className="text-[13px] font-medium mb-2.5">How will you use Agro Inspo?</legend>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <div className="grid grid-cols-2 gap-2">
                     {ROLE_OPTIONS.map((o) => (
                       <button
                         type="button"
                         key={o.role}
                         aria-pressed={role === o.role}
                         onClick={() => setRole(o.role)}
-                        className={`relative text-left rounded-2xl border p-4 transition-colors ${
+                        className={`relative text-left rounded-2xl border p-3 transition-colors ${
                           role === o.role ? 'border-ink bg-white' : 'border-stone-200 bg-white hover:border-stone-400'
                         }`}
                       >
@@ -254,6 +279,7 @@ export const AuthView: React.FC<AuthViewProps> = ({ mode, token, initialRole, on
             </form>
           )}
         </div>
+        </Rise>
       </div>
     </div>
   );

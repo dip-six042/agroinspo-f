@@ -58,10 +58,10 @@ export const CreatorView: React.FC<{ onNavigate: (v: string) => void }> = ({ onN
   const answered = quiz ? quiz.questions.every((q) => answers[q.id] !== undefined) : false;
 
   return (
-    <div className={`${WRAP} py-12 sm:py-16 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_340px] gap-10`}>
+    <div className={`${WRAP} py-8 sm:py-10 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_340px] gap-10`}>
       <div>
         <Kicker>Creator screening</Kicker>
-        <h1 className="mt-4 font-display text-[34px] sm:text-[48px] font-normal leading-[1.05] tracking-[-0.03em]">Publish articles and books on a topic you know.</h1>
+        <h1 className="mt-4 font-display text-[clamp(1.7rem,3.2vw,2.35rem)] font-normal leading-[1.05] tracking-[-0.03em]">Publish articles and books on a topic you know.</h1>
         <p className="mt-4 text-[15px] text-slate-600 max-w-2xl leading-relaxed">
           Pick one topic, answer a short knowledge check and send a writing sample. A reviewer reads every sample. If approved, you get a screened-creator badge for that topic and can publish long-form articles and books on it.
         </p>

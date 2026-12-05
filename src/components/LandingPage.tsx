@@ -280,7 +280,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
   return (
     <div className="pb-8">
       {/* 1 · HERO ------------------------------------------------------------ */}
-      <section className="relative h-[100svh] min-h-[640px] max-h-[900px] overflow-hidden text-white">
+      <section className="relative h-dvh overflow-hidden text-white">
         <img
           src={HERO_FARMER_SUNRISE}
           alt="Farmer holding a tablet in a maize field at sunrise"
@@ -290,7 +290,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
         <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-black/35" />
         <div className="absolute inset-0 bg-gradient-to-r from-black/45 via-transparent to-transparent" />
 
-        <div className={`${WRAP} relative h-full flex flex-col justify-end pb-12 sm:pb-16`}>
+        <div className={`${WRAP} relative h-full flex flex-col justify-end pt-24 pb-8 sm:pb-12`}>
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-10">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -301,15 +301,15 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
               <span className="inline-flex px-4 py-1.5 rounded-full border border-white/30 bg-white/10 backdrop-blur-md text-xs">
                 Agriculture, worldwide
               </span>
-              <h1 className="mt-6 font-display font-normal text-[44px] leading-[1.02] sm:text-[64px] lg:text-[76px] tracking-[-0.035em]">
+              <h1 className="mt-4 sm:mt-5 font-display font-normal text-[clamp(2rem,5vw,4.25rem)] leading-[1.02] tracking-[-0.035em]">
                 Grow, Learn and Hire in One Trusted Network.
               </h1>
-              <p className="mt-6 max-w-lg text-[15px] leading-relaxed text-white/80">
+              <p className="mt-4 sm:mt-5 max-w-lg text-[14px] sm:text-[15px] leading-relaxed text-white/80">
                 Agro Inspo is a global agricultural platform connecting farmers, agricultural professionals, businesses,
                 organizations and enthusiasts to knowledge, services, opportunities and communities across borders. Learn,
                 connect, collaborate and grow, wherever you are.
               </p>
-              <div className="mt-8 flex flex-wrap items-center gap-5">
+              <div className="mt-5 sm:mt-6 flex flex-wrap items-center gap-3 sm:gap-5">
                 <button
                   onClick={() => joinAs('farmer')}
                   className="group inline-flex items-center gap-3 h-12 pl-6 pr-2.5 rounded-full bg-lime hover:bg-lime-deep text-ink text-sm font-medium transition-colors"

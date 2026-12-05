@@ -65,7 +65,7 @@ const Thread: React.FC<{ id: string; onBack: () => void; onSent: () => void }> =
   };
 
   return (
-    <section className="flex flex-col h-[70vh] rounded-3xl border border-stone-200 bg-white overflow-hidden">
+    <section className="flex flex-col h-full min-h-0 rounded-3xl border border-stone-200 bg-white overflow-hidden">
       <header className="flex items-center gap-3 px-5 py-4 border-b border-stone-200">
         <button onClick={onBack} className="md:hidden p-1 -ml-1" aria-label="Back to conversations"><ArrowLeft className="w-5 h-5" /></button>
         {other && <><Avatar name={other.name} src={other.avatarUrl} size={36} /><div><p className="text-[14px] font-medium">{other.name}</p><p className="text-[12px] text-slate-500">{other.title}</p></div></>}
@@ -107,10 +107,10 @@ export const MessagesView: React.FC<{ id?: string; onNavigate: (v: string) => vo
   if (!user) return <div className={`${WRAP} py-20`}><Notice>Log in to see your messages.</Notice></div>;
 
   return (
-    <div className={`${WRAP} py-10`}>
-      <h1 className="font-display text-[34px] font-normal tracking-[-0.03em]">Messages</h1>
-      <div className="mt-6 grid md:grid-cols-[320px_minmax(0,1fr)] gap-5">
-        <ul className={`${id ? 'hidden md:block' : ''} rounded-3xl border border-stone-200 bg-white overflow-hidden self-start`}>
+    <div className={`${WRAP} py-6 h-[calc(100dvh-5rem)] flex flex-col min-h-0`}>
+      <h1 className="font-display text-[clamp(1.7rem,3.2vw,2.35rem)] font-normal tracking-[-0.03em] shrink-0">Messages</h1>
+      <div className="mt-4 flex-1 min-h-0 grid md:grid-cols-[280px_minmax(0,1fr)] gap-4">
+        <ul className={`${id ? 'hidden md:block' : ''} rounded-3xl border border-stone-200 bg-white overflow-y-auto min-h-0`}>
           {convs?.length === 0 && <li className="p-5 text-[13px] text-slate-500">No conversations yet. Message a specialist from their profile or a booking.</li>}
           {convs?.map((c) => (
             <li key={c.id}>
@@ -125,7 +125,7 @@ export const MessagesView: React.FC<{ id?: string; onNavigate: (v: string) => vo
             </li>
           ))}
         </ul>
-        {id ? <Thread id={id} onBack={() => onNavigate('messages')} onSent={load} /> : <div className="hidden md:flex rounded-3xl bg-mist items-center justify-center text-[13px] text-slate-500 h-[70vh]">Choose a conversation</div>}
+        {id ? <Thread id={id} onBack={() => onNavigate('messages')} onSent={load} /> : <div className="hidden md:flex rounded-3xl bg-mist items-center justify-center text-[13px] text-slate-500 min-h-0 h-full">Choose a conversation</div>}
       </div>
     </div>
   );

@@ -62,9 +62,9 @@ export const SettingsView: React.FC<{ initialTab?: string; onNavigate: (v: strin
   };
 
   return (
-    <div className="max-w-[1320px] mx-auto px-4 sm:px-8 lg:px-12 py-12 sm:py-16">
+    <div className="max-w-[1320px] mx-auto px-4 sm:px-8 lg:px-12 py-8 sm:py-10">
       <Kicker>Account</Kicker>
-      <h1 className="mt-4 font-display text-[34px] sm:text-[48px] font-normal leading-[1.05] tracking-[-0.03em]">Settings</h1>
+      <h1 className="mt-4 font-display text-[clamp(1.7rem,3.2vw,2.35rem)] font-normal leading-[1.05] tracking-[-0.03em]">Settings</h1>
 
       <div className="mt-10 grid grid-cols-1 lg:grid-cols-[220px_minmax(0,1fr)] gap-10">
         <nav aria-label="Settings sections" className="flex lg:flex-col gap-1 overflow-x-auto -mx-1 px-1">

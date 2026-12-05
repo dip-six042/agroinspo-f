@@ -3,6 +3,7 @@ import { ArrowLeft, BadgeCheck, MapPin, Search, Star, Video, Phone, MessageCircl
 import { useAuth } from '../../context/AuthContext';
 import { api, ApiError, firstName, Service, Slot, SpecialistSummary, startConversation, TOPIC_LABELS } from '../../lib/api';
 import { Avatar, Button, Kicker, naira, Notice, Pill, selectClass, textareaClass, Toast, WRAP } from '../ui';
+import { MotionCard, Rise } from '../motion';
 import { COUNTRIES, placeLabel } from '../../data/places';
 
 const credentialPill = (s: SpecialistSummary) =>
@@ -203,14 +204,16 @@ export const SpecialistsView: React.FC<{ id?: string; onNavigate: (v: string) =>
   }, [debounced, topic, country, verified]);
 
   return (
-    <div className={`${WRAP} py-12 sm:py-16`}>
+    <div className={`${WRAP} py-8 sm:py-10`}>
       {id ? <ExpertProfile id={id} onNavigate={onNavigate} onBack={() => onNavigate('specialists')} /> : (
         <>
+          <Rise>
           <Kicker>Experts</Kicker>
-          <h1 className="mt-4 font-display text-[34px] sm:text-[48px] font-normal leading-[1.05] tracking-[-0.03em] max-w-3xl">
+          <h1 className="mt-4 font-display text-[clamp(1.7rem,3.2vw,2.35rem)] font-normal leading-[1.05] tracking-[-0.03em] max-w-3xl">
             Book an agricultural specialist by video or audio call.
           </h1>
           <p className="mt-3 max-w-2xl text-[14px] text-slate-500">Experts from every country are listed. Filter by country when you want someone local.</p>
+          </Rise>
           <div className="mt-8 flex flex-wrap gap-2">
             <div className="relative flex-1 min-w-[220px]">
               <Search className="w-4 h-4 absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" />
@@ -234,8 +237,8 @@ export const SpecialistsView: React.FC<{ id?: string; onNavigate: (v: string) =>
           {error && <Notice tone="error" className="mt-6">{error}</Notice>}
           {list?.length === 0 && <Notice className="mt-6">No experts match. Try a broader search.</Notice>}
           <ul className="mt-8 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
-            {list?.map((s) => (
-              <li key={s.id}>
+            {list?.map((s, i) => (
+              <MotionCard key={s.id} i={i}>
                 <button onClick={() => onNavigate(`specialists:${s.id}`)} className="w-full h-full text-left rounded-3xl border border-stone-200 bg-white p-5 hover:border-ink transition-colors flex flex-col">
                   <div className="flex items-start gap-4">
                     <Avatar name={s.name} src={s.avatarUrl} size={56} />
@@ -251,7 +254,7 @@ export const SpecialistsView: React.FC<{ id?: string; onNavigate: (v: string) =>
                     {s.fromPriceNgn !== null && <span className="font-mono-numbers">from {naira(s.fromPriceNgn)}</span>}
                   </div>
                 </button>
-              </li>
+              </MotionCard>
             ))}
           </ul>
         </>

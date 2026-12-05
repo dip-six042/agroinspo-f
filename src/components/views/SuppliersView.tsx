@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { ArrowLeft, BadgeCheck, Globe, MapPin, MessageCircle, Package, Search, Wrench } from 'lucide-react';
 import { api, ApiError, BusinessProfile, Listing, priceLabel, TOPIC_LABELS, formatEventDate } from '../../lib/api';
 import { Avatar, Button, Kicker, Notice, Pill, selectClass, WRAP } from '../ui';
+import { MotionCard, Rise } from '../motion';
 import { EnquiryModal } from '../business/Sponsored';
 
 export const VerificationBadge: React.FC<{ b: Pick<BusinessProfile, 'verification'>; long?: boolean }> = ({ b, long }) =>
@@ -11,8 +12,8 @@ export const VerificationBadge: React.FC<{ b: Pick<BusinessProfile, 'verificatio
     </span>
   ) : <Pill tone="warn">Not verified yet</Pill>;
 
-const ListingCard: React.FC<{ l: Listing; onOpen?: () => void; onEnquire: () => void }> = ({ l, onOpen, onEnquire }) => (
-  <li className="rounded-3xl border border-stone-200 bg-white overflow-hidden flex flex-col">
+const ListingCard: React.FC<{ l: Listing; i?: number; onOpen?: () => void; onEnquire: () => void }> = ({ l, i = 0, onOpen, onEnquire }) => (
+  <MotionCard i={i} className="rounded-3xl border border-stone-200 bg-white overflow-hidden flex flex-col">
     {l.imageUrl ? <img src={l.imageUrl} alt="" className="w-full h-40 object-cover bg-stone-200" loading="lazy" />
       : <div className="w-full h-40 bg-mist flex items-center justify-center">{l.kind === 'product' ? <Package className="w-8 h-8 text-slate-400" /> : <Wrench className="w-8 h-8 text-slate-400" />}</div>}
     <div className="p-5 flex-1 flex flex-col">
@@ -26,7 +27,7 @@ const ListingCard: React.FC<{ l: Listing; onOpen?: () => void; onEnquire: () => 
         <Button variant="outline" className="h-9" onClick={onEnquire}><MessageCircle className="w-3.5 h-3.5" /> Enquire</Button>
       </div>
     </div>
-  </li>
+  </MotionCard>
 );
 
 /* ---------- public business page ---------- */
@@ -41,7 +42,7 @@ const BusinessPage: React.FC<{ id: string; onNavigate: (v: string) => void }> = 
   if (!d) return <div className={`${WRAP} py-16 text-[13px] text-slate-500`}>Loading…</div>;
   const b = d.business;
   return (
-    <div className={`${WRAP} py-12 sm:py-16`}>
+    <div className={`${WRAP} py-8 sm:py-10`}>
       <button onClick={() => onNavigate('suppliers')} className="inline-flex items-center gap-2 text-[13px] text-slate-600 hover:text-ink"><ArrowLeft className="w-4 h-4" /> All suppliers</button>
       <div className="mt-6 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_340px] gap-10">
         <div>
@@ -123,9 +124,11 @@ export const SuppliersView: React.FC<{ id?: string; onNavigate: (v: string) => v
   if (id) return <BusinessPage id={id} onNavigate={onNavigate} />;
 
   return (
-    <div className={`${WRAP} py-12 sm:py-16`}>
+    <div className={`${WRAP} py-8 sm:py-10`}>
+      <Rise>
       <Kicker>Suppliers</Kicker>
-      <h1 className="mt-4 font-display text-[34px] sm:text-[48px] font-normal leading-[1.05] tracking-[-0.03em] max-w-3xl">Inputs, equipment and services from verified agricultural businesses.</h1>
+      <h1 className="mt-4 font-display text-[clamp(1.7rem,3.2vw,2.35rem)] font-normal leading-[1.05] tracking-[-0.03em] max-w-3xl">Inputs, equipment and services from verified agricultural businesses.</h1>
+      </Rise>
       <div className="mt-8 flex border-b border-stone-200 gap-6 text-[13px] font-medium" role="tablist">
         {([['products', 'Products & services'], ['businesses', 'Businesses']] as const).map(([t, l]) => (
           <button key={t} role="tab" aria-selected={tab === t} onClick={() => setTab(t)} className={`pb-3 ${tab === t ? 'text-ink border-b-2 border-ink' : 'text-slate-500 hover:text-ink'}`}>{l}</button>
@@ -159,15 +162,15 @@ export const SuppliersView: React.FC<{ id?: string; onNavigate: (v: string) => v
         <>
           {listings?.length === 0 && <Notice className="mt-8">Nothing matches yet. Try a broader search.</Notice>}
           <ul className="mt-8 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
-            {listings?.map((l) => <ListingCard key={l.id} l={l} onOpen={() => onNavigate(`suppliers:${l.businessId}`)} onEnquire={() => setEnquire(l)} />)}
+            {listings?.map((l, i) => <ListingCard key={l.id} i={i} l={l} onOpen={() => onNavigate(`suppliers:${l.businessId}`)} onEnquire={() => setEnquire(l)} />)}
           </ul>
         </>
       ) : (
         <>
           {businesses?.length === 0 && <Notice className="mt-8">No verified businesses match yet.</Notice>}
           <ul className="mt-8 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
-            {businesses?.map((b) => (
-              <li key={b.id}>
+            {businesses?.map((b, i) => (
+              <MotionCard key={b.id} i={i}>
                 <button onClick={() => onNavigate(`suppliers:${b.id}`)} className="w-full h-full text-left rounded-3xl border border-stone-200 bg-white hover:border-stone-400 p-5">
                   <div className="flex items-start gap-4">
                     <Avatar name={b.name} src={b.avatarUrl} size={48} />
@@ -180,7 +183,7 @@ export const SuppliersView: React.FC<{ id?: string; onNavigate: (v: string) => v
                   <p className="mt-3 text-[13px] text-slate-600 line-clamp-2">{b.about}</p>
                   <p className="mt-3 text-[12px] text-slate-500 flex items-center gap-1"><MapPin className="w-3 h-3" /> {b.region}{b.listingCount ? ` · ${b.listingCount} listed` : ''}</p>
                 </button>
-              </li>
+              </MotionCard>
             ))}
           </ul>
         </>

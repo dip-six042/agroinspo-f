@@ -88,11 +88,11 @@ export const SupportView: React.FC<{ id?: string; onNavigate: (v: string) => voi
   };
 
   return (
-    <div className={`${WRAP} py-12 sm:py-16`}>
+    <div className={`${WRAP} py-8 sm:py-10`}>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <Kicker>Help &amp; support</Kicker>
-          <h1 className="mt-4 font-display text-[34px] sm:text-[48px] font-normal leading-[1.05] tracking-[-0.03em]">How can we help?</h1>
+          <h1 className="mt-4 font-display text-[clamp(1.7rem,3.2vw,2.35rem)] font-normal leading-[1.05] tracking-[-0.03em]">How can we help?</h1>
         </div>
         <Button variant="lime" onClick={() => setCreating(true)}>New request</Button>
       </div>

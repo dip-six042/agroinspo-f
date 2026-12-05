@@ -3,6 +3,7 @@ import { BookOpen, Download, FileText, Upload, Check } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { api, ApiError, Book, TOPIC_LABELS, uploadFile } from '../../lib/api';
 import { Button, Field, inputClass, Kicker, Modal, naira, Notice, Pill, selectClass, textareaClass, Toast, WRAP } from '../ui';
+import { MotionCard, Rise } from '../motion';
 
 const Cover: React.FC<{ book: Book; className?: string }> = ({ book, className = '' }) =>
   book.hasCover ? (
@@ -236,9 +237,11 @@ export const BookstoreView: React.FC<{ sub?: string; onNavigate: (v: string) => 
   ];
 
   return (
-    <div className={`${WRAP} py-12 sm:py-16`}>
+    <div className={`${WRAP} py-8 sm:py-10`}>
+      <Rise>
       <Kicker>Bookstore</Kicker>
-      <h1 className="mt-4 font-display text-[34px] sm:text-[48px] font-normal leading-[1.05] tracking-[-0.03em] max-w-3xl">Practical handbooks from people who farm and advise.</h1>
+      <h1 className="mt-4 font-display text-[clamp(1.7rem,3.2vw,2.35rem)] font-normal leading-[1.05] tracking-[-0.03em] max-w-3xl">Practical handbooks from people who farm and advise.</h1>
+      </Rise>
       <div className="mt-8 flex flex-wrap items-end justify-between gap-4 border-b border-stone-200">
         <div className="flex gap-6 text-[13px] font-medium" role="tablist">
           {tabs.map((t) => (
@@ -257,15 +260,15 @@ export const BookstoreView: React.FC<{ sub?: string; onNavigate: (v: string) => 
           <>
             {books?.length === 0 && <Notice>{tab === 'library' ? 'Books you buy appear here, ready to download.' : 'No books on this topic yet.'}</Notice>}
             <ul className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-5">
-              {books?.map((b) => (
-                <li key={b.id}>
+              {books?.map((b, i) => (
+                <MotionCard key={b.id} i={i}>
                   <button onClick={() => onNavigate(`books:${b.id}`)} className="w-full text-left group">
                     <Cover book={b} className="w-full aspect-[3/4] rounded-2xl group-hover:opacity-90 transition-opacity" />
                     <p className="mt-3 text-[14px] font-medium leading-snug">{b.title}</p>
                     <p className="text-[12px] text-slate-500">{b.author.name}</p>
                     <p className="mt-1 text-[13px] font-mono-numbers">{b.owned ? 'In your library' : naira(b.priceNgn)}</p>
                   </button>
-                </li>
+                </MotionCard>
               ))}
             </ul>
           </>

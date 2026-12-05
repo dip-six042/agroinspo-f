@@ -3,6 +3,7 @@ import { Calendar, Clock, Users, Radio, PlayCircle, Plus, Video } from 'lucide-r
 import { useAuth } from '../../context/AuthContext';
 import { api, ApiError, EventItem, formatEventDate, TOPIC_LABELS } from '../../lib/api';
 import { Button, Field, inputClass, Kicker, Modal, naira, Notice, Pill, Toast, WRAP } from '../ui';
+import { MotionCard, Rise } from '../motion';
 import { EventEditor } from './events/EventEditor';
 import { EventRoom } from './events/EventRoom';
 import { EventSponsorship } from './events/EventSponsorship';
@@ -187,7 +188,7 @@ export const EventsView: React.FC<{ sub?: string; id?: string; onNavigate: (v: s
 
   if (sub === 'room' && id) return <EventRoom eventId={id} onLeave={() => onNavigate(`events:${id}`)} />;
   if (sub === 'new' || sub === 'edit')
-    return <div className={`${WRAP} py-12 sm:py-16`}><EventEditor eventId={sub === 'edit' ? id : undefined} onNavigate={onNavigate} /></div>;
+    return <div className={`${WRAP} py-8 sm:py-10`}><EventEditor eventId={sub === 'edit' ? id : undefined} onNavigate={onNavigate} /></div>;
 
   const tabs: { id: Tab; label: string }[] = [
     { id: 'upcoming', label: 'Upcoming & live' },
@@ -197,16 +198,16 @@ export const EventsView: React.FC<{ sub?: string; id?: string; onNavigate: (v: s
   ];
 
   return (
-    <div className={`${WRAP} py-12 sm:py-16`}>
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+    <div className={`${WRAP} py-8 sm:py-10`}>
+      <Rise className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
         <div>
           <Kicker>Live sessions & webinars</Kicker>
-          <h1 className="mt-4 font-display text-[34px] sm:text-[48px] font-normal leading-[1.05] tracking-[-0.03em] max-w-3xl">
+          <h1 className="mt-4 font-display text-[clamp(1.7rem,3.2vw,2.35rem)] font-normal leading-[1.05] tracking-[-0.03em] max-w-3xl">
             Consultants and agricultural businesses host live sessions here. Replays stay in the library when recording was agreed.
           </h1>
         </div>
         {canHost && <Button variant="ink" onClick={() => onNavigate('events:new')} className="self-start lg:self-auto"><Plus className="w-4 h-4" /> Schedule a webinar</Button>}
-      </div>
+      </Rise>
 
       <div className="mt-8 flex border-b border-stone-200 gap-6 text-[13px] font-medium overflow-x-auto whitespace-nowrap" role="tablist">
         {tabs.map((t) => (
@@ -234,8 +235,8 @@ export const EventsView: React.FC<{ sub?: string; id?: string; onNavigate: (v: s
       )}
 
       <ul className="mt-8 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
-        {events?.map((e) => (
-          <li key={e.id}>
+        {events?.map((e, i) => (
+          <MotionCard key={e.id} i={i}>
             <button onClick={() => setOpenId(e.id)} className={`w-full h-full text-left rounded-3xl border p-5 flex flex-col transition-colors ${e.status === 'live' ? 'border-ink bg-white' : 'border-stone-200 bg-white hover:border-stone-400'}`}>
               <div className="flex items-start gap-4">
                 <DateBlock iso={e.startsAt} />
@@ -252,7 +253,7 @@ export const EventsView: React.FC<{ sub?: string; id?: string; onNavigate: (v: s
                 </span>
               </div>
             </button>
-          </li>
+          </MotionCard>
         ))}
       </ul>
 

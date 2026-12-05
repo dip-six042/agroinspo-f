@@ -89,7 +89,7 @@ export const EventRoom: React.FC<{ eventId: string; onLeave: () => void }> = ({ 
   const shown = msgs.filter((m) => m.kind === tab);
 
   return (
-    <div className="min-h-[calc(100vh-5rem)] bg-ink text-white">
+    <div className="min-h-[calc(100dvh-5rem)] bg-ink text-white">
       <div className="max-w-[1320px] mx-auto px-4 sm:px-8 lg:px-12 py-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <button onClick={onLeave} className="inline-flex items-center gap-2 text-[13px] text-white/70 hover:text-white"><ArrowLeft className="w-4 h-4" /> Leave room</button>

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { ShieldCheck } from 'lucide-react';
 import { api, ApiError } from '../../lib/api';
 import { Button, Field, inputClass, Kicker, Notice, selectClass, WRAP } from '../ui';
+import { Rise } from '../motion';
 
 const SECTORS: { id: string; label: string }[] = [
   { id: 'crops', label: 'Crop production' },
@@ -60,7 +61,8 @@ export const OpportunitiesView: React.FC = () => {
   };
 
   return (
-    <div className={`${WRAP} py-12 sm:py-16`}>
+    <div className={`${WRAP} py-8 sm:py-10`}>
+      <Rise>
       <Kicker>Opportunities · Investment portal</Kicker>
       <div className="mt-4 flex flex-wrap items-center gap-2">
         <span className="inline-flex items-center gap-2 h-8 px-3 rounded-full bg-ink text-lime text-[12px] font-medium">
@@ -68,13 +70,14 @@ export const OpportunitiesView: React.FC = () => {
         </span>
         <span className="inline-flex items-center h-8 px-3 rounded-full border border-stone-300 text-[12px]">Join the waiting list</span>
       </div>
-      <h1 className="mt-5 font-display text-[34px] sm:text-[52px] font-normal leading-[1.05] tracking-[-0.03em] max-w-4xl">
+      <h1 className="mt-5 font-display text-[clamp(1.7rem,3.2vw,2.5rem)] font-normal leading-[1.05] tracking-[-0.03em] max-w-4xl">
         Agro Inspo Investment Portal — coming soon.
       </h1>
       <p className="mt-5 max-w-2xl text-[15px] leading-relaxed text-slate-600">
         {portal?.announcement ||
           'Interested in future agricultural investment opportunities in any country? Join the waiting list to hear when the portal is being prepared. Nothing on this page takes money.'}
       </p>
+      </Rise>
 
       <div className="mt-8 grid lg:grid-cols-2 gap-4">
         <div className="rounded-3xl border border-stone-200 bg-white p-6">

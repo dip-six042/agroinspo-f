@@ -1,5 +1,6 @@
 import React from 'react';
 import { BrandMark } from './Navbar';
+import { Reveal } from './motion';
 
 interface FooterProps {
   onNavigate: (view: string) => void;
@@ -37,7 +38,7 @@ const COLUMNS: { title: string; links: { label: string; view?: string }[] }[] = 
 
 export const Footer: React.FC<FooterProps> = ({ onNavigate }) => (
   <footer className="bg-ink text-white mt-24">
-    <div className="max-w-[1320px] mx-auto px-4 sm:px-8 lg:px-12 pt-16 pb-10">
+    <Reveal className="max-w-[1320px] mx-auto px-4 sm:px-8 lg:px-12 pt-16 pb-10">
       <p className="font-display font-normal text-[22px] sm:text-[26px] leading-[1.3] tracking-[-0.015em] max-w-xl">
         Growing agriculture worldwide with trusted expertise, fair work and transparent partnerships.
       </p>
@@ -80,6 +81,6 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => (
           compliance approval. Past performance does not guarantee future results.
         </span>
       </div>
-    </div>
+    </Reveal>
   </footer>
 );

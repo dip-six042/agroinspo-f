@@ -70,7 +70,7 @@ const ConsultationCall: React.FC<{ id: string; onLeave: () => void }> = ({ id, o
   const mm = String(Math.floor(elapsed / 60)).padStart(2, '0');
   const ss = String(elapsed % 60).padStart(2, '0');
   return (
-    <div className="min-h-[calc(100vh-5rem)] bg-ink text-white">
+    <div className="min-h-[calc(100dvh-5rem)] bg-ink text-white">
       <div className={`${WRAP} py-6`}>
         <div className="flex flex-wrap items-center justify-between gap-3">
           <button onClick={onLeave} className="inline-flex items-center gap-2 text-[13px] text-white/70 hover:text-white"><ArrowLeft className="w-4 h-4" /> Leave call</button>
@@ -310,11 +310,11 @@ export const ConsultationsView: React.FC<{ sub?: string; id?: string; onNavigate
   ];
 
   return (
-    <div className={`${WRAP} py-12 sm:py-16`}>
+    <div className={`${WRAP} py-8 sm:py-10`}>
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
         <div>
           <Kicker>Consultations</Kicker>
-          <h1 className="mt-4 font-display text-[34px] sm:text-[48px] font-normal leading-[1.05] tracking-[-0.03em]">{isSpec ? 'Your consulting practice' : 'Your expert consultations'}</h1>
+          <h1 className="mt-4 font-display text-[clamp(1.7rem,3.2vw,2.35rem)] font-normal leading-[1.05] tracking-[-0.03em]">{isSpec ? 'Your consulting practice' : 'Your expert consultations'}</h1>
         </div>
         <div className="flex gap-2">
           {isSpec && <Button variant="outline" onClick={() => onNavigate('earnings')}>Earnings & payouts</Button>}

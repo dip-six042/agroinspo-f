@@ -8,6 +8,7 @@ import {
   Lead, Post, TOPIC_LABELS, timeAgo
 } from '../../lib/api';
 import { naira, Pill } from '../ui';
+import { Rise } from '../motion';
 
 type Application = { id: string; jobId: string; title: string; employer: string; location: string; status: string; createdAt: string };
 
@@ -149,15 +150,15 @@ export const DashboardView: React.FC<{ onNavigate: (v: string) => void }> = ({ o
     : [['Find an expert', 'specialists'], ['Browse jobs', 'jobs']];
 
   return (
-    <div className="px-4 sm:px-8 lg:px-10 py-10 max-w-[1240px]">
+    <div className="px-4 sm:px-8 lg:px-10 py-8 max-w-[1240px]">
       {/* Greeting */}
-      <div className="flex flex-wrap items-end justify-between gap-5">
+      <Rise className="flex flex-wrap items-end justify-between gap-5">
         <div>
           <p className="text-[13px] text-slate-500">
             {new Date().toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' })}
             {user.country ? ` · ${user.country}` : ''}
           </p>
-          <h1 className="mt-2 font-display text-[34px] sm:text-[42px] font-normal leading-[1.05] tracking-[-0.03em]">
+          <h1 className="mt-2 font-display text-[clamp(1.7rem,3.2vw,2.35rem)] font-normal leading-[1.05] tracking-[-0.03em]">
             {greeting()}, {firstName(user.name)}.
           </h1>
         </div>
@@ -172,7 +173,7 @@ export const DashboardView: React.FC<{ onNavigate: (v: string) => void }> = ({ o
             </button>
           ))}
         </div>
-      </div>
+      </Rise>
 
       {missing.length > 0 && (
         <button
@@ -191,7 +192,7 @@ export const DashboardView: React.FC<{ onNavigate: (v: string) => void }> = ({ o
       <div className="mt-8">
         {!data ? <Skeleton /> : (
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-            {stats.slice(0, 4).map((s) => <Stat key={s.label} {...s} />)}
+            {stats.slice(0, 4).map((s, i) => <Rise key={s.label} delay={0.08 + i * 0.05}><Stat {...s} /></Rise>)}
           </div>
         )}
       </div>

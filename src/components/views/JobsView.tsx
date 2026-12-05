@@ -1,6 +1,7 @@
 import React from 'react';
 import { useAuth } from '../../context/AuthContext';
 import { Kicker, WRAP } from '../ui';
+import { Rise } from '../motion';
 import { JobBoard } from './jobs/JobBoard';
 import { JobEditor } from './jobs/JobEditor';
 import { EmployerJobs } from './jobs/EmployerJobs';
@@ -22,11 +23,11 @@ export const JobsView: React.FC<{ sub?: string; id?: string; onNavigate: (v: str
   ];
 
   return (
-    <div className={`${WRAP} py-12 sm:py-16`}>
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+    <div className={`${WRAP} py-8 sm:py-10`}>
+      <Rise className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
         <div>
           <Kicker>Jobs</Kicker>
-          <h1 className="mt-4 font-display text-[34px] sm:text-[48px] font-normal leading-[1.05] tracking-[-0.03em] max-w-3xl">
+          <h1 className="mt-4 font-display text-[clamp(1.7rem,3.2vw,2.35rem)] font-normal leading-[1.05] tracking-[-0.03em] max-w-3xl">
             Agricultural jobs in every country. Always free to apply.
           </h1>
         </div>
@@ -39,7 +40,7 @@ export const JobsView: React.FC<{ sub?: string; id?: string; onNavigate: (v: str
             Post a job
           </button>
         ) : null}
-      </div>
+      </Rise>
 
       {tabs.length > 1 && (
         <div className="mt-8 flex border-b border-stone-200 gap-6 text-[13px] font-medium overflow-x-auto whitespace-nowrap" role="tablist">

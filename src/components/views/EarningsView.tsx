@@ -64,11 +64,11 @@ export const EarningsView: React.FC<{ onNavigate: (v: string) => void }> = ({ on
   ] : [];
 
   return (
-    <div className={`${WRAP} py-12 sm:py-16`}>
+    <div className={`${WRAP} py-8 sm:py-10`}>
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
         <div>
           <Kicker>Earnings</Kicker>
-          <h1 className="mt-4 font-display text-[34px] sm:text-[48px] font-normal leading-[1.05] tracking-[-0.03em]">Earnings &amp; payouts</h1>
+          <h1 className="mt-4 font-display text-[clamp(1.7rem,3.2vw,2.35rem)] font-normal leading-[1.05] tracking-[-0.03em]">Earnings &amp; payouts</h1>
         </div>
         <a href="/api/me/statement" className="self-start inline-flex items-center gap-2 h-11 px-5 rounded-full border border-stone-300 hover:border-ink text-[13px] font-medium">
           <Download className="w-4 h-4" /> Download statement (CSV)

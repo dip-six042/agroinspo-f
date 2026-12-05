@@ -39,7 +39,8 @@ import { PostJobModal } from './components/modals/PostJobModal';
 import { SubmitOpportunityModal } from './components/modals/SubmitOpportunityModal';
 import { CreateAdModal } from './components/modals/CreateAdModal';
 import { Specialist, JobListing, ProgressReport } from './types';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, MotionConfig } from 'framer-motion';
+import { LogoLoader } from './components/LogoLoader';
 
 const MainContent: React.FC = () => {
   const { activeMeeting } = useRole();
@@ -92,22 +93,32 @@ const MainContent: React.FC = () => {
     window.scrollTo({ top: 0 });
   };
 
+  useEffect(() => {
+    if (!loading) document.getElementById('boot')?.remove();
+  }, [loading]);
+
   return (
-    <div className="relative min-h-screen bg-canvas text-ink flex flex-col font-sans">
+    <>
+    <AnimatePresence>
+      {loading && <LogoLoader key="loader" />}
+    </AnimatePresence>
+    {!loading && (
+    <div className="relative h-dvh overflow-hidden bg-canvas text-ink flex flex-col font-sans">
       {/* Top Navbar adhering strictly to Top Bar Contract */}
       <Navbar currentView={currentView} onNavigate={handleNavigate} />
 
       {/* Signed-in pages get the account sidebar; the landing, sign-in and onboarding pages stay full width. */}
-      <div className="flex-1 flex">
+      <div className="flex-1 min-h-0 flex">
       {withSidebar && <Sidebar currentView={currentView} onNavigate={handleNavigate} />}
-      <main className="flex-1 min-w-0 overflow-x-hidden">
+      <div className="flex-1 min-w-0 min-h-0 overflow-y-auto">
+      <main className="min-w-0">
         <AnimatePresence mode="wait">
           <motion.div
             key={`${base}-${arg ?? ''}-${user?.role ?? 'visitor'}`}
-            initial={{ opacity: 0, y: 8 }}
+            initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.25, ease: 'easeInOut' }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
           >
             {base === 'auth' && (
               <AuthView
@@ -170,9 +181,9 @@ const MainContent: React.FC = () => {
           </motion.div>
         </AnimatePresence>
       </main>
+      {base !== 'auth' && base !== 'messages' && <Footer onNavigate={handleNavigate} />}
       </div>
-
-      <Footer onNavigate={handleNavigate} />
+      </div>
 
       {/* Active Encrypted In-Browser Video Consultation Room */}
       {activeMeeting && <VideoConsultationRoom />}
@@ -222,11 +233,14 @@ const MainContent: React.FC = () => {
         <CreateAdModal onClose={() => setIsCreateAdOpen(false)} />
       )}
     </div>
+    )}
+    </>
   );
 };
 
 export default function App() {
   return (
+    <MotionConfig reducedMotion="user">
     <CurrencyProvider>
       <AuthProvider>
         <RoleProvider>
@@ -234,5 +248,6 @@ export default function App() {
         </RoleProvider>
       </AuthProvider>
     </CurrencyProvider>
+    </MotionConfig>
   );
 }
