@@ -69,6 +69,7 @@ export const EmployerJobs: React.FC<{ onNavigate: (v: string) => void }> = ({ on
   const [error, setError] = useState('');
   const [applicantsFor, setApplicantsFor] = useState<Job | null>(null);
   const [renewing, setRenewing] = useState<Job | null>(null);
+  const [closing, setClosing] = useState('');
   const [plans, setPlans] = useState<{ id: string; label: string; priceNgn: number; days: number }[]>([]);
   const [toastMsg, setToastMsg] = useState('');
 
@@ -90,7 +91,7 @@ export const EmployerJobs: React.FC<{ onNavigate: (v: string) => void }> = ({ on
   const renew = async (plan: string) => {
     if (!renewing) return;
     try {
-      const r = await api.post<{ checkoutUrl: string }>(`/jobs/${renewing.id}/renew`, { plan });
+      const r = await api.post<{ checkoutUrl: string }>(`/jobs/${renewing.id}/renew`, { plan, closingDate: closing });
       window.location.assign(r.checkoutUrl);
     } catch (e) {
       setToastMsg(e instanceof ApiError ? e.message : 'Couldn’t start the renewal.');
@@ -142,7 +143,7 @@ export const EmployerJobs: React.FC<{ onNavigate: (v: string) => void }> = ({ on
               {['published', 'paused'].includes(j.status) && <Button className="h-9" variant="outline" onClick={() => onNavigate(`jobs:edit:${j.id}`)}>Edit</Button>}
               {j.status === 'published' && <Button className="h-9" variant="outline" onClick={() => act(j, 'pause')}>Pause</Button>}
               {j.status === 'paused' && <Button className="h-9" variant="outline" onClick={() => act(j, 'resume')}>Resume</Button>}
-              {['published', 'expired'].includes(j.status) && <Button className="h-9" variant="outline" onClick={() => setRenewing(j)}>Renew</Button>}
+              {['published', 'expired'].includes(j.status) && <Button className="h-9" variant="outline" onClick={() => (setClosing(j.closingDate), setRenewing(j))}>Renew</Button>}
               {!['closed', 'archived', 'under_review'].includes(j.status) && <Button className="h-9" variant="ghost" onClick={() => act(j, 'close')}>Close listing</Button>}
             </div>
           </li>
@@ -152,6 +153,15 @@ export const EmployerJobs: React.FC<{ onNavigate: (v: string) => void }> = ({ on
       {renewing && (
         <Modal title={`Renew · ${renewing.title}`} onClose={() => setRenewing(null)}>
           <p className="text-[13px] text-slate-500">Renewal adds time to the listing straight away; no new review is needed.</p>
+          <label htmlFor="renew-closing" className="mt-4 block text-[13px] font-medium">Closing date for applications</label>
+          <input
+            id="renew-closing"
+            type="date"
+            value={closing}
+            min={new Date().toISOString().slice(0, 10)}
+            onChange={(e) => setClosing(e.target.value)}
+            className="mt-1.5 w-full h-11 px-4 rounded-full border border-stone-300 bg-white text-[14px] focus:outline-none focus:border-ink"
+          />
           <div className="mt-4 space-y-2">
             {plans.map((p) => (
               <button key={p.id} onClick={() => renew(p.id)} className="w-full flex items-center justify-between rounded-2xl border border-stone-200 hover:border-ink p-4 text-left">

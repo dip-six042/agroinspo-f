@@ -114,7 +114,8 @@ const MainContent: React.FC = () => {
       <main className="min-w-0">
         <AnimatePresence mode="wait">
           <motion.div
-            key={`${base}-${arg ?? ''}-${user?.role ?? 'visitor'}`}
+            // Log in and Create account share one form, so switching between them keeps the typed email.
+            key={base === 'auth' ? 'auth' : `${base}-${arg ?? ''}-${user?.role ?? 'visitor'}`}
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}

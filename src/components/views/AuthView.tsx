@@ -35,11 +35,13 @@ export const AuthView: React.FC<AuthViewProps> = ({ mode, token, initialRole, on
   const [acceptTerms, setAcceptTerms] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  const [emailTaken, setEmailTaken] = useState(false);
   const [done, setDone] = useState('');
   const [devLink, setDevLink] = useState('');
 
   useEffect(() => {
     setError('');
+    setEmailTaken(false);
     setDone('');
   }, [mode]);
 
@@ -60,6 +62,7 @@ export const AuthView: React.FC<AuthViewProps> = ({ mode, token, initialRole, on
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
+    setEmailTaken(false);
     setBusy(true);
     try {
       if (mode === 'login') {
@@ -67,8 +70,20 @@ export const AuthView: React.FC<AuthViewProps> = ({ mode, token, initialRole, on
         onAuthenticated(false);
       } else if (mode === 'signup') {
         if (!role) throw new ApiError(400, 'role', 'Choose how you’ll use Agro Inspo.');
-        await signup({ name, email, password, role, acceptTerms });
-        onAuthenticated(true);
+        try {
+          await signup({ name, email, password, role, acceptTerms });
+          onAuthenticated(true);
+        } catch (err) {
+          // The account may exist because an earlier try went through but its reply was lost on a
+          // weak connection. The same email and password then simply sign the person in.
+          if (!(err instanceof ApiError && err.code === 'email_taken')) throw err;
+          const me = await login(email, password).catch(() => null);
+          if (!me) {
+            setEmailTaken(true);
+            throw err;
+          }
+          onAuthenticated(!me.onboarded);
+        }
       } else if (mode === 'forgot') {
         const r = await api.post<{ devResetLink?: string }>('/auth/request-reset', { email });
         setDone('If an account exists for that email, we’ve sent a link to reset your password. It expires in 1 hour.');
@@ -271,7 +286,17 @@ export const AuthView: React.FC<AuthViewProps> = ({ mode, token, initialRole, on
                 </label>
               )}
 
-              {error && <Notice tone="error">{error}</Notice>}
+              {error && (
+                <Notice tone="error">
+                  {error}
+                  {emailTaken && (
+                    <span className="mt-2 flex flex-wrap gap-x-5 gap-y-1">
+                      <button type="button" onClick={() => onNavigate('auth:login')} className="min-h-9 font-medium underline underline-offset-4">Log in</button>
+                      <button type="button" onClick={() => onNavigate('auth:forgot')} className="min-h-9 font-medium underline underline-offset-4">Reset my password</button>
+                    </span>
+                  )}
+                </Notice>
+              )}
 
               <Button type="submit" variant="lime" busy={busy} className="w-full h-12 text-[14px]">
                 {{ login: 'Log in', signup: 'Create account', forgot: 'Send reset link', reset: 'Save new password', verify: '' }[mode]}
