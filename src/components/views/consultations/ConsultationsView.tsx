@@ -14,36 +14,36 @@ const BookingList: React.FC<{ as: 'client' | 'specialist'; onOpen: (id: string) 
     api.get<{ bookings: Booking[] }>(`/me/bookings?as=${as}`).then((r) => setList(r.bookings)).catch((e: ApiError) => setError(e.message));
   }, [as, refreshKey]);
   if (error) return <Notice tone="error">{error}</Notice>;
-  if (!list) return <p className="text-[13px] text-slate-500">Loading…</p>;
+  if (!list) return <p className="text-[14.5px] text-slate-500">Loading…</p>;
   const upcoming = list.filter((b) => ['confirmed', 'in_progress', 'payment_pending'].includes(b.status)).sort((a, b) => a.startsAt.localeCompare(b.startsAt));
   const past = list.filter((b) => !upcoming.includes(b));
   if (!list.length)
     return (
       <div className="rounded-3xl border border-dashed border-stone-300 p-10 text-center">
         <p className="font-display text-[22px]">{as === 'client' ? 'No consultations yet.' : 'No client bookings yet.'}</p>
-        <p className="mt-2 text-[13px] text-slate-500">{as === 'client' ? 'Find a specialist and book a video or audio call.' : 'Add services and open times so farmers can book you.'}</p>
+        <p className="mt-2 text-[14.5px] text-slate-500">{as === 'client' ? 'Find a specialist and book a video or audio call.' : 'Add services and open times so farmers can book you.'}</p>
         {as === 'client' && <Button variant="lime" className="mt-4" onClick={() => onNavigate('specialists')}>Find an expert</Button>}
       </div>
     );
   const Row = ({ b }: { b: Booking }) => (
     <li>
       <button onClick={() => onOpen(b.id)} className="w-full text-left flex flex-wrap items-center gap-4 py-4 border-b border-stone-200">
-        <div className="w-28 shrink-0 text-[13px] font-mono-numbers">{fmtWhen(b.startsAt)}</div>
+        <div className="w-28 shrink-0 text-[14.5px] font-mono-numbers">{fmtWhen(b.startsAt)}</div>
         <div className="min-w-0 flex-1">
-          <p className="text-[14px] font-medium">{b.serviceTitle}</p>
-          <p className="text-[12px] text-slate-500">{as === 'client' ? b.specialist.name : b.client.name} · {b.mode === 'video' ? 'Video' : 'Audio'} · {b.durationMin} min</p>
+          <p className="text-[15.5px] font-medium">{b.serviceTitle}</p>
+          <p className="text-[13.5px] text-slate-500">{as === 'client' ? b.specialist.name : b.client.name} · {b.mode === 'video' ? 'Video' : 'Audio'} · {b.durationMin} min</p>
         </div>
-        <span className="font-mono-numbers text-[13px]">{naira(as === 'specialist' ? b.netNgn ?? 0 : b.priceNgn)}</span>
+        <span className="font-mono-numbers text-[14.5px]">{naira(as === 'specialist' ? b.netNgn ?? 0 : b.priceNgn)}</span>
         <Pill tone={bookingTone(b.status)}>{BOOKING_STATUS_LABELS[b.status]}</Pill>
-        {b.canJoin && <span className="text-[12px] font-medium underline underline-offset-4">Join now</span>}
+        {b.canJoin && <span className="text-[13.5px] font-medium underline underline-offset-4">Join now</span>}
       </button>
     </li>
   );
   return (
     <div className="space-y-8">
-      <section><h3 className="text-[15px] font-medium">Upcoming</h3>
-        {upcoming.length ? <ul className="mt-2 border-t border-stone-200">{upcoming.map((b) => <Row key={b.id} b={b} />)}</ul> : <p className="mt-2 text-[13px] text-slate-500">Nothing scheduled.</p>}</section>
-      {past.length > 0 && <section><h3 className="text-[15px] font-medium">Past and cancelled</h3><ul className="mt-2 border-t border-stone-200">{past.map((b) => <Row key={b.id} b={b} />)}</ul></section>}
+      <section><h3 className="text-[16.5px] font-medium">Upcoming</h3>
+        {upcoming.length ? <ul className="mt-2 border-t border-stone-200">{upcoming.map((b) => <Row key={b.id} b={b} />)}</ul> : <p className="mt-2 text-[14.5px] text-slate-500">Nothing scheduled.</p>}</section>
+      {past.length > 0 && <section><h3 className="text-[16.5px] font-medium">Past and cancelled</h3><ul className="mt-2 border-t border-stone-200">{past.map((b) => <Row key={b.id} b={b} />)}</ul></section>}
     </div>
   );
 };
@@ -70,11 +70,11 @@ const ConsultationCall: React.FC<{ id: string; onLeave: () => void }> = ({ id, o
   const mm = String(Math.floor(elapsed / 60)).padStart(2, '0');
   const ss = String(elapsed % 60).padStart(2, '0');
   return (
-    <div className="min-h-[calc(100dvh-5rem)] bg-ink text-white">
+    <div className="min-h-[calc(100dvh-var(--chrome))] bg-ink text-white">
       <div className={`${WRAP} py-6`}>
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <button onClick={onLeave} className="inline-flex items-center gap-2 text-[13px] text-white/70 hover:text-white"><ArrowLeft className="w-4 h-4" /> Leave call</button>
-          <span className="font-mono-numbers text-[13px] text-white/70">{mm}:{ss} · {b?.durationMin ?? ''} min session</span>
+          <button onClick={onLeave} className="inline-flex items-center gap-2 text-[14.5px] text-white/70 hover:text-white"><ArrowLeft className="w-4 h-4" /> Leave call</button>
+          <span className="font-mono-numbers text-[14.5px] text-white/70">{mm}:{ss} · {b?.durationMin ?? ''} min session</span>
         </div>
         <h1 className="mt-4 font-display text-[24px] sm:text-[30px] font-normal">{b?.serviceTitle ?? 'Connecting…'}</h1>
         {error && <Notice tone="error" className="mt-4">{error}</Notice>}
@@ -86,13 +86,13 @@ const ConsultationCall: React.FC<{ id: string; onLeave: () => void }> = ({ id, o
                   <div key={n} className="relative aspect-video rounded-3xl bg-[#1f2410] flex items-center justify-center">
                     {b.mode === 'audio' || (i === 1 && !cam) ? (
                       <div className="text-center"><div className="mx-auto w-16 h-16 rounded-full bg-lime text-ink flex items-center justify-center font-display text-[22px]">{n.replace(/^(Dr\.|Chief|Engr\.)\s+/i, '').split(' ').map((w) => w[0]).slice(0, 2).join('')}</div>
-                        <p className="mt-3 text-[13px]">{n}</p></div>
-                    ) : <p className="text-[13px] text-white/60">{n}{i === 1 ? '' : ' · camera'}</p>}
-                    <span className="absolute bottom-3 left-3 text-[11px] px-2 py-1 rounded-full bg-black/40">{n}{i === 1 && !mic ? ' · muted' : ''}</span>
+                        <p className="mt-3 text-[14.5px]">{n}</p></div>
+                    ) : <p className="text-[14.5px] text-white/60">{n}{i === 1 ? '' : ' · camera'}</p>}
+                    <span className="absolute bottom-3 left-3 text-[12.5px] px-2 py-1 rounded-full bg-black/40">{n}{i === 1 && !mic ? ' · muted' : ''}</span>
                   </div>
                 ))}
               </div>
-              {provider === 'dummy' && <p className="mt-3 text-[11px] text-white/40">Simulated call. Real audio and video connect here once the Agora account is set up. Calls are never recorded.</p>}
+              {provider === 'dummy' && <p className="mt-3 text-[12.5px] text-white/40">Simulated call. Real audio and video connect here once the Agora account is set up. Calls are never recorded.</p>}
               <div className="mt-4 flex justify-center gap-2">
                 <button onClick={() => setMic(!mic)} aria-pressed={!mic} aria-label={mic ? 'Mute' : 'Unmute'} className={`w-12 h-12 rounded-full flex items-center justify-center ${mic ? 'bg-white/10' : 'bg-rose-700'}`}>{mic ? <Mic className="w-5 h-5" /> : <MicOff className="w-5 h-5" />}</button>
                 {b.mode === 'video' && <button onClick={() => setCam(!cam)} aria-pressed={!cam} aria-label={cam ? 'Turn camera off' : 'Turn camera on'} className={`w-12 h-12 rounded-full flex items-center justify-center ${cam ? 'bg-white/10' : 'bg-rose-700'}`}>{cam ? <Video className="w-5 h-5" /> : <VideoOff className="w-5 h-5" />}</button>}
@@ -100,14 +100,14 @@ const ConsultationCall: React.FC<{ id: string; onLeave: () => void }> = ({ id, o
               </div>
             </div>
             <div className="rounded-3xl bg-white text-ink p-5">
-              <p className="text-[13px] font-medium">{spec ? 'Session notes' : 'The client’s question'}</p>
+              <p className="text-[14.5px] font-medium">{spec ? 'Session notes' : 'The client’s question'}</p>
               {spec ? (
                 <>
                   <textarea aria-label="Session notes" rows={10} className={`${textareaClass} mt-2`} value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="Shared with the client after you save" />
                   <Button className="mt-2 w-full" variant="lime" onClick={() => api.patch(`/bookings/${id}/notes`, { notes }).then(() => setSaved('Notes saved and shared.')).catch(() => setSaved('Couldn’t save.'))}>Save notes</Button>
-                  <p className="mt-3 text-[12px] text-slate-500">When you’re done, leave the call and mark the session complete from the booking.</p>
+                  <p className="mt-3 text-[13.5px] text-slate-500">When you’re done, leave the call and mark the session complete from the booking.</p>
                 </>
-              ) : <p className="mt-2 text-[13px] leading-relaxed whitespace-pre-wrap">{b.objective}</p>}
+              ) : <p className="mt-2 text-[14.5px] leading-relaxed whitespace-pre-wrap">{b.objective}</p>}
             </div>
           </div>
         )}
@@ -130,7 +130,7 @@ const ServicesAndSlots: React.FC = () => {
   useEffect(() => {
     load();
   }, []);
-  if (!data) return error ? <Notice tone="error">{error}</Notice> : <p className="text-[13px] text-slate-500">Loading…</p>;
+  if (!data) return error ? <Notice tone="error">{error}</Notice> : <p className="text-[14.5px] text-slate-500">Loading…</p>;
   if (!data.profile) return <Notice>Fill in your specialist profile first (Profile & credentials tab).</Notice>;
 
   const addService = async (e: React.FormEvent) => {
@@ -162,20 +162,20 @@ const ServicesAndSlots: React.FC = () => {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
       <section>
-        <h3 className="text-[15px] font-medium">Your services</h3>
+        <h3 className="text-[16.5px] font-medium">Your services</h3>
         <ul className="mt-3 space-y-2">
           {data.services.map((s) => (
             <li key={s.id} className={`rounded-2xl border p-4 ${s.active ? 'border-stone-200 bg-white' : 'border-dashed border-stone-300'}`}>
               <div className="flex items-start justify-between gap-3">
-                <div><p className="text-[14px] font-medium">{s.title}</p><p className="text-[12px] text-slate-500">{s.mode === 'video' ? 'Video' : 'Audio'} · {s.durationMin} min · {TOPIC_LABELS[s.topic]}</p></div>
-                <span className="font-mono-numbers text-[14px]">{naira(s.priceNgn)}</span>
+                <div><p className="text-[15.5px] font-medium">{s.title}</p><p className="text-[13.5px] text-slate-500">{s.mode === 'video' ? 'Video' : 'Audio'} · {s.durationMin} min · {TOPIC_LABELS[s.topic]}</p></div>
+                <span className="font-mono-numbers text-[15.5px]">{naira(s.priceNgn)}</span>
               </div>
-              <button className="mt-2 text-[12px] underline underline-offset-4" onClick={() => api.patch(`/me/services/${s.id}`, { active: !s.active }).then(load)}>{s.active ? 'Hide from profile' : 'Show on profile'}</button>
+              <button className="mt-2 text-[13.5px] underline underline-offset-4" onClick={() => api.patch(`/me/services/${s.id}`, { active: !s.active }).then(load)}>{s.active ? 'Hide from profile' : 'Show on profile'}</button>
             </li>
           ))}
         </ul>
         <form onSubmit={addService} className="mt-5 rounded-3xl bg-mist p-5 space-y-3">
-          <p className="text-[14px] font-medium">Add a service</p>
+          <p className="text-[15.5px] font-medium">Add a service</p>
           <input aria-label="Service title" className={inputClass} placeholder="e.g. Flock health check" value={f.title} onChange={(e) => setF({ ...f, title: e.target.value })} />
           <textarea aria-label="What’s included" rows={3} className={textareaClass} placeholder="What’s included and what the client should prepare" value={f.description} onChange={(e) => setF({ ...f, description: e.target.value })} />
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -184,23 +184,23 @@ const ServicesAndSlots: React.FC = () => {
             <select aria-label="Duration" className={selectClass} value={f.durationMin} onChange={(e) => setF({ ...f, durationMin: e.target.value })}>{[15, 30, 45, 60, 90, 120].map((m) => <option key={m} value={m}>{m} min</option>)}</select>
             <input aria-label="Price in naira" type="number" min={1000} step={500} className={inputClass} value={f.priceNgn} onChange={(e) => setF({ ...f, priceNgn: e.target.value })} />
           </div>
-          <p className="text-[11px] text-slate-500">You receive the price less the 10% platform fee. Changing a price never affects bookings already paid.</p>
+          <p className="text-[12.5px] text-slate-500">You receive the price less the 10% platform fee. Changing a price never affects bookings already paid.</p>
           <Button type="submit">Add service</Button>
         </form>
       </section>
 
       <section>
-        <h3 className="text-[15px] font-medium">Open times</h3>
+        <h3 className="text-[16.5px] font-medium">Open times</h3>
         <div className="mt-3 rounded-3xl bg-mist p-5">
           <div className="grid grid-cols-2 gap-2">
             <Field id="sl-day" label="Day"><input id="sl-day" type="date" className={inputClass} value={day} min={new Date().toISOString().slice(0, 10)} onChange={(e) => setDay(e.target.value)} /></Field>
             <Field id="sl-len" label="Slot length"><select id="sl-len" className={`${selectClass} w-full`} value={len} onChange={(e) => setLen(e.target.value)}>{[30, 45, 60, 90, 120].map((m) => <option key={m} value={m}>{m} min</option>)}</select></Field>
           </div>
-          <p className="mt-3 text-[13px] font-medium">Start times</p>
+          <p className="mt-3 text-[14.5px] font-medium">Start times</p>
           <div className="mt-2 flex flex-wrap gap-1.5">
             {['08:00', '09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00'].map((t) => (
               <button key={t} type="button" aria-pressed={times.includes(t)} onClick={() => setTimes(times.includes(t) ? times.filter((x) => x !== t) : [...times, t])}
-                className={`h-9 px-3 rounded-full border text-[12px] font-mono-numbers ${times.includes(t) ? 'bg-lime border-lime' : 'border-stone-300 bg-white'}`}>{t}</button>
+                className={`h-9 px-3 rounded-xl border text-[13.5px] font-mono-numbers ${times.includes(t) ? 'bg-lime border-lime' : 'border-stone-300 bg-white'}`}>{t}</button>
             ))}
           </div>
           <Button className="mt-4" onClick={addSlots} disabled={!times.length}><Plus className="w-4 h-4" /> Add {times.length} slot{times.length === 1 ? '' : 's'}</Button>
@@ -209,10 +209,10 @@ const ServicesAndSlots: React.FC = () => {
         <ul className="mt-5 space-y-3">
           {[...byDay.entries()].map(([d, list]) => (
             <li key={d}>
-              <p className="text-[12px] text-slate-500">{new Date(list[0].startsAt).toLocaleDateString('en-NG', { weekday: 'long', day: 'numeric', month: 'short' })}</p>
+              <p className="text-[13.5px] text-slate-500">{new Date(list[0].startsAt).toLocaleDateString('en-NG', { weekday: 'long', day: 'numeric', month: 'short' })}</p>
               <div className="mt-1.5 flex flex-wrap gap-1.5">
                 {list.map((s) => (
-                  <span key={s.id} className={`inline-flex items-center gap-1.5 h-9 pl-3 pr-1.5 rounded-full text-[12px] font-mono-numbers ${s.status === 'booked' ? 'bg-ink text-white' : s.status === 'held' ? 'bg-amber-50' : 'bg-white border border-stone-200'}`}>
+                  <span key={s.id} className={`inline-flex items-center gap-1.5 h-9 pl-3 pr-1.5 rounded-xl text-[13.5px] font-mono-numbers ${s.status === 'booked' ? 'bg-ink text-white' : s.status === 'held' ? 'bg-amber-50' : 'bg-white border border-stone-200'}`}>
                     {new Date(s.startsAt).toLocaleTimeString('en-NG', { hour: 'numeric', minute: '2-digit' })} · {s.durationMin}m{s.status === 'booked' ? ' · booked' : ''}
                     {s.status === 'open' && <button aria-label="Remove slot" onClick={() => api.del(`/me/slots/${s.id}`).then(load)} className="p-1 rounded-full hover:bg-stone-100"><Trash2 className="w-3.5 h-3.5" /></button>}
                   </span>
@@ -220,7 +220,7 @@ const ServicesAndSlots: React.FC = () => {
               </div>
             </li>
           ))}
-          {byDay.size === 0 && <p className="text-[13px] text-slate-500">No open times yet. Farmers can only book times you add here.</p>}
+          {byDay.size === 0 && <p className="text-[14.5px] text-slate-500">No open times yet. Farmers can only book times you add here.</p>}
         </ul>
       </section>
       {toastMsg && <Toast message={toastMsg} onClose={() => setToastMsg('')} />}
@@ -270,9 +270,9 @@ const SpecialistProfileForm: React.FC<{ onNavigate: (v: string) => void }> = ({ 
       <Field id="sp-cred" label="Credentials" hint="One per line: degree, licence or registration with the issuing body.">
         <textarea id="sp-cred" rows={4} className={textareaClass} value={f.credentials} onChange={(e) => setF({ ...f, credentials: e.target.value })} />
       </Field>
-      <label className="flex items-center gap-3 text-[13px]"><input type="checkbox" className="w-4 h-4 accent-[#141414]" checked={f.accepting} onChange={(e) => setF({ ...f, accepting: e.target.checked })} /> Accepting new bookings</label>
+      <label className="flex items-center gap-3 text-[14.5px]"><input type="checkbox" className="w-4 h-4 accent-ink" checked={f.accepting} onChange={(e) => setF({ ...f, accepting: e.target.checked })} /> Accepting new bookings</label>
       {p && (
-        <div className="rounded-2xl bg-mist p-5 text-[13px]">
+        <div className="rounded-2xl bg-mist p-5 text-[14.5px]">
           <p className="font-medium">Credential check: {{ verified: 'Checked', pending: 'Being checked', unverified: 'Not checked yet' }[p.credentialStatus as string]}</p>
           {p.credentialNote && <p className="mt-1 text-slate-600">{p.credentialNote}</p>}
           {p.credentialStatus === 'unverified' && (
@@ -321,7 +321,7 @@ export const ConsultationsView: React.FC<{ sub?: string; id?: string; onNavigate
           <Button variant="lime" onClick={() => onNavigate('specialists')}>Find an expert</Button>
         </div>
       </div>
-      <div className="mt-8 flex border-b border-stone-200 gap-6 text-[13px] font-medium overflow-x-auto whitespace-nowrap" role="tablist">
+      <div className="mt-8 flex border-b border-stone-200 gap-6 text-[14.5px] font-medium overflow-x-auto whitespace-nowrap" role="tablist">
         {tabs.map((t) => (
           <button key={t.id} role="tab" aria-selected={activeTab === t.id} onClick={() => onNavigate(t.view)} className={`pb-3 ${activeTab === t.id ? 'text-ink border-b-2 border-ink' : 'text-slate-500 hover:text-ink'}`}>{t.label}</button>
         ))}

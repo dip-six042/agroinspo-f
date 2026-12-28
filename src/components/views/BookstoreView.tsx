@@ -44,29 +44,29 @@ const BookDetail: React.FC<{ id: string; onClose: () => void; onNavigate: (v: st
         <div className="grid grid-cols-1 sm:grid-cols-[180px_minmax(0,1fr)] gap-6">
           <Cover book={b} className="w-full aspect-[3/4] rounded-2xl" />
           <div>
-            {b.subtitle && <p className="text-[15px] text-slate-600">{b.subtitle}</p>}
-            <p className="mt-2 text-[13px]">By <span className="font-medium">{b.author.name}</span>{b.author.title ? ` · ${b.author.title}` : ''}</p>
+            {b.subtitle && <p className="text-[16.5px] text-slate-600">{b.subtitle}</p>}
+            <p className="mt-2 text-[14.5px]">By <span className="font-medium">{b.author.name}</span>{b.author.title ? ` · ${b.author.title}` : ''}</p>
             <div className="mt-3 flex flex-wrap gap-2"><Pill>{TOPIC_LABELS[b.topic]}</Pill>{b.pages && <Pill>{b.pages} pages</Pill>}<Pill>{b.language}</Pill><Pill>PDF</Pill></div>
-            <p className="mt-5 text-[14px] leading-relaxed whitespace-pre-wrap">{b.description}</p>
+            <p className="mt-5 text-[15.5px] leading-relaxed whitespace-pre-wrap">{b.description}</p>
             <div className="mt-6 flex flex-wrap items-center gap-2">
               {b.owned ? (
-                <a href={`/api/books/${b.id}/download`} className="inline-flex items-center gap-2 h-11 px-5 rounded-full bg-lime hover:bg-lime-deep text-[13px] font-medium"><Download className="w-4 h-4" /> Download</a>
+                <a href={`/api/books/${b.id}/download`} className="inline-flex items-center gap-2 h-11 px-5 rounded-xl bg-lime hover:bg-lime-deep text-[14.5px] font-medium"><Download className="w-4 h-4" /> Download</a>
               ) : user?.id === b.author.id ? (
-                <Pill tone="good" className="h-11 px-5 text-[13px]">You’re the author</Pill>
+                <Pill tone="good" className="h-11 px-5 text-[14.5px]">You’re the author</Pill>
               ) : (
                 <Button variant="lime" busy={busy} onClick={buy}>Buy for {naira(b.priceNgn)}</Button>
               )}
-              {b.hasSample && <a href={`/api/books/${b.id}/sample`} className="inline-flex items-center gap-2 h-11 px-5 rounded-full border border-stone-300 hover:border-ink text-[13px]"><FileText className="w-4 h-4" /> Read a sample</a>}
+              {b.hasSample && <a href={`/api/books/${b.id}/sample`} className="inline-flex items-center gap-2 h-11 px-5 rounded-xl border border-stone-300 hover:border-ink text-[14.5px]"><FileText className="w-4 h-4" /> Read a sample</a>}
             </div>
-            {!b.owned && <p className="mt-3 text-[11px] text-slate-500">Paid securely through Kora. The book is added to your library straight away. You can ask for a refund within {refundDays} days of buying.</p>}
+            {!b.owned && <p className="mt-3 text-[12.5px] text-slate-500">Paid securely through Kora. The book is added to your library straight away. You can ask for a refund within {refundDays} days of buying.</p>}
             {b.owned && b.purchase && Date.now() - new Date(b.purchase.paidAt).getTime() < refundDays * 86400000 && (
               refunding === null ? (
-                <button className="mt-4 text-[12px] underline text-slate-600" onClick={() => setRefunding('')}>Ask for a refund</button>
+                <button className="mt-4 text-[13.5px] underline text-slate-600" onClick={() => setRefunding('')}>Ask for a refund</button>
               ) : refunding === 'sent' ? (
                 <Notice tone="success" className="mt-4">Refund request sent. Support will reply in Help &amp; support.</Notice>
               ) : (
                 <div className="mt-4">
-                  <label htmlFor="bk-refund" className="text-[12px] text-slate-600">Why are you asking for a refund? (at least 20 characters)</label>
+                  <label htmlFor="bk-refund" className="text-[13.5px] text-slate-600">Why are you asking for a refund? (at least 20 characters)</label>
                   <textarea id="bk-refund" rows={3} className={`${textareaClass} mt-1`} value={refunding} onChange={(e) => setRefunding(e.target.value)} />
                   <Button className="mt-2 h-9" variant="outline" disabled={refunding.trim().length < 20} onClick={async () => {
                     try {
@@ -98,7 +98,7 @@ const AuthorBooks: React.FC = () => {
   useEffect(() => {
     load();
   }, []);
-  if (!data) return error ? <Notice tone="error">{error}</Notice> : <p className="text-[13px] text-slate-500">Loading…</p>;
+  if (!data) return error ? <Notice tone="error">{error}</Notice> : <p className="text-[14.5px] text-slate-500">Loading…</p>;
   if (!data.canPublish) return <Notice>Specialists and screened creators can publish books. Apply for creator screening from Creator in your account menu.</Notice>;
 
   const open = (b: Book | 'new') => {
@@ -149,7 +149,7 @@ const AuthorBooks: React.FC = () => {
   return (
     <div>
       <div className="flex justify-between items-center gap-3">
-        <p className="text-[13px] text-slate-500">You earn the price less the 10% platform fee, available a week after each sale.</p>
+        <p className="text-[14.5px] text-slate-500">You earn the price less the 10% platform fee, available a week after each sale.</p>
         <Button variant="lime" onClick={() => open('new')}>Publish a book</Button>
       </div>
       <ul className="mt-6 space-y-3">
@@ -157,15 +157,15 @@ const AuthorBooks: React.FC = () => {
           <li key={b.id} className="rounded-2xl border border-stone-200 bg-white p-4 flex gap-4 items-center">
             <Cover book={b} className="w-14 h-[74px] rounded-lg shrink-0" />
             <div className="min-w-0 flex-1">
-              <p className="text-[14px] font-medium">{b.title}</p>
-              <p className="text-[12px] text-slate-500">{naira(b.priceNgn)} · you get {naira(b.netPerSaleNgn ?? 0)} per sale · {b.sales ?? 0} sold</p>
-              {b.reviewNote && b.status !== 'published' && <p className="text-[12px] text-rose-700 mt-1">{b.reviewNote}</p>}
+              <p className="text-[15.5px] font-medium">{b.title}</p>
+              <p className="text-[13.5px] text-slate-500">{naira(b.priceNgn)} · you get {naira(b.netPerSaleNgn ?? 0)} per sale · {b.sales ?? 0} sold</p>
+              {b.reviewNote && b.status !== 'published' && <p className="text-[13.5px] text-rose-700 mt-1">{b.reviewNote}</p>}
             </div>
             <Pill tone={statusTone[b.status]}>{statusLabel[b.status]}</Pill>
             <Button variant="outline" className="h-9" onClick={() => open(b)}>{['draft', 'rejected'].includes(b.status) ? 'Edit' : 'View'}</Button>
           </li>
         ))}
-        {data.books.length === 0 && <p className="text-[13px] text-slate-500">No books yet.</p>}
+        {data.books.length === 0 && <p className="text-[14.5px] text-slate-500">No books yet.</p>}
       </ul>
 
       {editing && (
@@ -191,8 +191,8 @@ const AuthorBooks: React.FC = () => {
                 ['book', 'Book file', 'PDF or EPUB, up to 50 MB', !!ed.hasBookFile, '.pdf,.epub'],
                 ['sample', 'Free sample', 'Optional. PDF or EPUB, up to 10 MB', ed.hasSample, '.pdf,.epub']] as const).map(([kind, label, hint, done, accept]) => (
                 <label key={kind} className={`rounded-2xl border p-4 ${editable ? 'cursor-pointer hover:border-ink' : ''} ${done ? 'border-ink' : 'border-dashed border-stone-300'}`}>
-                  <span className="flex items-center gap-2 text-[13px] font-medium">{done ? <Check className="w-4 h-4" /> : <Upload className="w-4 h-4" />}{label}</span>
-                  <span className="block mt-1 text-[11px] text-slate-500">{done ? 'Uploaded. Choose again to replace.' : hint}</span>
+                  <span className="flex items-center gap-2 text-[14.5px] font-medium">{done ? <Check className="w-4 h-4" /> : <Upload className="w-4 h-4" />}{label}</span>
+                  <span className="block mt-1 text-[12.5px] text-slate-500">{done ? 'Uploaded. Choose again to replace.' : hint}</span>
                   {editable && <input type="file" accept={accept} className="sr-only" onChange={(e) => upload(kind, e.target.files?.[0])} />}
                 </label>
               ))}
@@ -200,8 +200,8 @@ const AuthorBooks: React.FC = () => {
           )}
           {ed && editable && (
             <div className="mt-6">
-              <label className="flex items-start gap-3 text-[13px]">
-                <input type="checkbox" className="mt-1 w-4 h-4 accent-[#141414]" checked={rights} onChange={(e) => setRights(e.target.checked)} />
+              <label className="flex items-start gap-3 text-[14.5px]">
+                <input type="checkbox" className="mt-1 w-4 h-4 accent-ink" checked={rights} onChange={(e) => setRights(e.target.checked)} />
                 <span>I own this content or have the right to sell it, and it doesn’t copy anyone else’s work. I understand it can be removed after a copyright complaint.</span>
               </label>
               <Button className="mt-4" variant="lime" disabled={!rights} onClick={submit}>Submit for review</Button>
@@ -240,16 +240,16 @@ export const BookstoreView: React.FC<{ sub?: string; onNavigate: (v: string) => 
     <div className={`${WRAP} py-8 sm:py-10`}>
       <Rise>
       <Kicker>Bookstore</Kicker>
-      <h1 className="mt-4 font-display text-[clamp(1.7rem,3.2vw,2.35rem)] font-normal leading-[1.05] tracking-[-0.03em] max-w-3xl">Practical handbooks from people who farm and advise.</h1>
+      <h1 className="mt-4 font-display text-[clamp(1.7rem,3.2vw,2.35rem)] font-normal leading-[1.05] tracking-[-0.03em] max-w-3xl">Books by people who farm</h1>
       </Rise>
       <div className="mt-8 flex flex-wrap items-end justify-between gap-4 border-b border-stone-200">
-        <div className="flex gap-6 text-[13px] font-medium" role="tablist">
+        <div className="flex gap-6 text-[14.5px] font-medium" role="tablist">
           {tabs.map((t) => (
             <button key={t.id} role="tab" aria-selected={tab === t.id} onClick={() => onNavigate(t.view)} className={`pb-3 ${tab === t.id ? 'text-ink border-b-2 border-ink' : 'text-slate-500 hover:text-ink'}`}>{t.label}</button>
           ))}
         </div>
         {tab === 'store' && (
-          <select aria-label="Topic" className={`${selectClass} mb-3 h-9 text-[13px]`} value={topic} onChange={(e) => setTopic(e.target.value)}>
+          <select aria-label="Topic" className={`${selectClass} mb-3 h-9 text-[14.5px]`} value={topic} onChange={(e) => setTopic(e.target.value)}>
             <option value="">All topics</option>{Object.entries(TOPIC_LABELS).map(([k, l]) => <option key={k} value={k}>{l}</option>)}
           </select>
         )}
@@ -264,9 +264,9 @@ export const BookstoreView: React.FC<{ sub?: string; onNavigate: (v: string) => 
                 <MotionCard key={b.id} i={i}>
                   <button onClick={() => onNavigate(`books:${b.id}`)} className="w-full text-left group">
                     <Cover book={b} className="w-full aspect-[3/4] rounded-2xl group-hover:opacity-90 transition-opacity" />
-                    <p className="mt-3 text-[14px] font-medium leading-snug">{b.title}</p>
-                    <p className="text-[12px] text-slate-500">{b.author.name}</p>
-                    <p className="mt-1 text-[13px] font-mono-numbers">{b.owned ? 'In your library' : naira(b.priceNgn)}</p>
+                    <p className="mt-3 text-[15.5px] font-medium leading-snug">{b.title}</p>
+                    <p className="text-[13.5px] text-slate-500">{b.author.name}</p>
+                    <p className="mt-1 text-[14.5px] font-mono-numbers">{b.owned ? 'In your library' : naira(b.priceNgn)}</p>
                   </button>
                 </MotionCard>
               ))}

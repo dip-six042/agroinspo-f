@@ -58,31 +58,31 @@ export const ProfileTab: React.FC<{ profile: BusinessProfile; categories: Record
 
       <aside className="space-y-4">
         <div className="rounded-3xl border border-stone-200 bg-white p-6">
-          <div className="flex items-center justify-between gap-2"><h2 className="text-[15px] font-medium">Verification</h2><Pill tone={STATUS[p.verification.status][1]}>{STATUS[p.verification.status][0]}</Pill></div>
-          {p.verification.status === 'verified' && <p className="mt-3 text-[13px] text-slate-700">What we checked: {p.verification.scope}</p>}
+          <div className="flex items-center justify-between gap-2"><h2 className="text-[16.5px] font-medium">Verification</h2><Pill tone={STATUS[p.verification.status][1]}>{STATUS[p.verification.status][0]}</Pill></div>
+          {p.verification.status === 'verified' && <p className="mt-3 text-[14.5px] text-slate-700">What we checked: {p.verification.scope}</p>}
           {p.verificationNote && p.verification.status !== 'verified' && <Notice tone={p.verification.status === 'rejected' ? 'error' : 'info'} className="mt-3">{p.verificationNote}</Notice>}
-          {p.verification.status === 'pending' && <p className="mt-3 text-[13px] text-slate-600">We usually finish within two working days. You can’t edit details while we check them.</p>}
-          {['unverified', 'rejected'].includes(p.verification.status) && <p className="mt-3 text-[13px] text-slate-600">Verification lets you advertise, sponsor events and appear in Suppliers. We check your CAC registration and that you’re authorised to act for the business.</p>}
+          {p.verification.status === 'pending' && <p className="mt-3 text-[14.5px] text-slate-600">We usually finish within two working days. You can’t edit details while we check them.</p>}
+          {['unverified', 'rejected'].includes(p.verification.status) && <p className="mt-3 text-[14.5px] text-slate-600">Verification lets you advertise, sponsor events and appear in Suppliers. We check your CAC registration and that you’re authorised to act for the business.</p>}
 
-          <p className="mt-5 text-[13px] font-medium">Supporting documents</p>
+          <p className="mt-5 text-[14.5px] font-medium">Supporting documents</p>
           <ul className="mt-2 space-y-1.5">
             {p.evidence?.map((e) => (
-              <li key={e.fileId} className="flex items-center justify-between gap-2 text-[13px] rounded-xl bg-mist px-3 py-2">
+              <li key={e.fileId} className="flex items-center justify-between gap-2 text-[14.5px] rounded-xl bg-mist px-3 py-2">
                 <a href={`/api/files/${e.fileId}`} className="flex items-center gap-2 min-w-0 underline-offset-2 hover:underline"><FileText className="w-4 h-4 shrink-0" /><span className="truncate">{e.label}</span></a>
                 {!locked && p.verification.status !== 'verified' && (
                   <button aria-label={`Remove ${e.label}`} onClick={() => run('del', () => api.del(`/me/business/evidence/${e.fileId}`), () => 'Removed.')}><Trash2 className="w-4 h-4 text-slate-500" /></button>
                 )}
               </li>
             ))}
-            {!p.evidence?.length && <li className="text-[12px] text-slate-500">None yet. Add your CAC certificate, plus a licence if your products need one (e.g. NASC seed dealer, NAFDAC).</li>}
+            {!p.evidence?.length && <li className="text-[13.5px] text-slate-500">None yet. Add your CAC certificate, plus a licence if your products need one (e.g. NASC seed dealer, NAFDAC).</li>}
           </ul>
           {!locked && p.verification.status !== 'verified' && (
             <div className="mt-3 flex gap-2">
               <label htmlFor="ev-label" className="sr-only">Document name</label>
-              <select id="ev-label" className={`${selectClass} h-10 flex-1 text-[13px]`} value={label} onChange={(e) => setLabel(e.target.value)}>
+              <select id="ev-label" className={`${selectClass} h-10 flex-1 text-[14.5px]`} value={label} onChange={(e) => setLabel(e.target.value)}>
                 {['CAC certificate', 'Director’s ID', 'NASC seed dealer licence', 'NAFDAC registration', 'Cooperative registration', 'Utility bill (address)', 'Other licence'].map((l) => <option key={l}>{l}</option>)}
               </select>
-              <label className="inline-flex items-center gap-1.5 h-10 px-4 rounded-full border border-stone-300 hover:border-ink text-[13px] cursor-pointer">
+              <label className="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl border border-stone-300 hover:border-ink text-[14.5px] cursor-pointer">
                 <Upload className="w-4 h-4" /> Upload
                 <input type="file" accept=".pdf,image/jpeg,image/png,image/webp" className="sr-only"
                   onChange={(e) => { const file = e.target.files?.[0]; if (file) run('up', () => uploadFile(`/me/business/evidence?label=${encodeURIComponent(label)}`, file), () => `${label} uploaded.`); e.target.value = ''; }} />
@@ -91,8 +91,8 @@ export const ProfileTab: React.FC<{ profile: BusinessProfile; categories: Record
           )}
           {['unverified', 'rejected'].includes(p.verification.status) && (
             <div className="mt-5 border-t border-stone-100 pt-4">
-              <label className="flex items-start gap-3 text-[13px]">
-                <input type="checkbox" className="mt-1 w-4 h-4 accent-[#141414]" checked={authorised} onChange={(e) => setAuthorised(e.target.checked)} />
+              <label className="flex items-start gap-3 text-[14.5px]">
+                <input type="checkbox" className="mt-1 w-4 h-4 accent-ink" checked={authorised} onChange={(e) => setAuthorised(e.target.checked)} />
                 <span>I’m authorised to act for this business, and the details and documents are genuine.</span>
               </label>
               <Button className="mt-3 w-full" variant="lime" disabled={!authorised} busy={busy === 'submit'}

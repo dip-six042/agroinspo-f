@@ -67,7 +67,7 @@ export const JobApplyModal: React.FC<JobApplyModalProps> = ({ job, onClose }) =>
                 Your profile and CV were submitted to {job.companyName} for the {job.title} role.
               </p>
             </div>
-            <p className="text-[11px] text-slate-500">
+            <p className="text-[12.5px] text-slate-500">
               Track status updates in your Enthusiast Hub & notifications feed. Candidates are never charged an application fee.
             </p>
             <button
@@ -81,7 +81,7 @@ export const JobApplyModal: React.FC<JobApplyModalProps> = ({ job, onClose }) =>
           <form onSubmit={handleSubmit} className="p-6 space-y-4">
             <div className="p-3 bg-stone-100/70 border border-stone-200 rounded-xl space-y-1">
               <span className="font-medium text-xs text-slate-900">{job.title}</span>
-              <div className="flex items-center gap-2 text-[11px] text-slate-600">
+              <div className="flex items-center gap-2 text-[12.5px] text-slate-600">
                 <span>{job.companyName}</span>
                 <span>·</span>
                 <span>{job.location}</span>
@@ -146,7 +146,7 @@ export const JobApplyModal: React.FC<JobApplyModalProps> = ({ job, onClose }) =>
                   <Briefcase className="w-4 h-4 text-emerald-800" />
                   <span className="font-medium text-slate-900">{cvFileName}</span>
                 </div>
-                <span className="text-[11px] text-emerald-700 font-medium">Ready to Submit</span>
+                <span className="text-[12.5px] text-emerald-700 font-medium">Ready to Submit</span>
               </div>
             </div>
 

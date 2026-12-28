@@ -38,23 +38,23 @@ export const ListingsTab: React.FC<{ listings: Listing[]; verified: boolean; onC
   return (
     <div>
       <div className="flex flex-wrap justify-between items-center gap-3">
-        <p className="text-[13px] text-slate-600 max-w-xl">{verified ? 'Published listings appear on your public page and in Suppliers. Enquiries come to Leads.' : 'You can prepare listings now. They appear publicly once your business is verified.'}</p>
+        <p className="text-[14.5px] text-slate-600 max-w-xl">{verified ? 'Published listings appear on your public page and in Suppliers. Enquiries come to Leads.' : 'You can prepare listings now. They appear publicly once your business is verified.'}</p>
         <Button variant="lime" onClick={() => open('new')}>Add a product or service</Button>
       </div>
       {error && !editing && <Notice tone="error" className="mt-4">{error}</Notice>}
       <ul className="mt-6 space-y-3">
-        {listings.length === 0 && <li className="text-[13px] text-slate-500">Nothing listed yet.</li>}
+        {listings.length === 0 && <li className="text-[14.5px] text-slate-500">Nothing listed yet.</li>}
         {listings.map((l) => (
           <li key={l.id} className="rounded-2xl border border-stone-200 bg-white p-4 flex flex-wrap gap-4 items-center">
             {l.imageUrl ? <img src={l.imageUrl} alt="" className="w-16 h-16 rounded-xl object-cover bg-stone-200" />
               : <div className="w-16 h-16 rounded-xl bg-mist flex items-center justify-center">{l.kind === 'product' ? <Package className="w-6 h-6 text-slate-400" /> : <Wrench className="w-6 h-6 text-slate-400" />}</div>}
             <div className="min-w-0 flex-1">
-              <p className="text-[14px] font-medium">{l.title}</p>
-              <p className="text-[12px] text-slate-500">{TOPIC_LABELS[l.topic]} · {priceLabel(l)}</p>
+              <p className="text-[15.5px] font-medium">{l.title}</p>
+              <p className="text-[13.5px] text-slate-500">{TOPIC_LABELS[l.topic]} · {priceLabel(l)}</p>
             </div>
             <Pill tone={l.status === 'published' ? 'good' : 'neutral'}>{l.status === 'published' ? 'Published' : 'Hidden'}</Pill>
             <div className="flex gap-1.5">
-              <label className="inline-flex items-center gap-1 h-9 px-3 rounded-full border border-stone-300 hover:border-ink text-[12px] cursor-pointer">
+              <label className="inline-flex items-center gap-1 h-9 px-3 rounded-xl border border-stone-300 hover:border-ink text-[13.5px] cursor-pointer">
                 <ImagePlus className="w-3.5 h-3.5" /> Photo
                 <input type="file" accept="image/jpeg,image/png,image/webp" className="sr-only" onChange={(e) => { const file = e.target.files?.[0]; if (file) uploadFile(`/me/listings/${l.id}/image`, file).then(onChanged).catch((er: ApiError) => setError(er.message)); e.target.value = ''; }} />
               </label>

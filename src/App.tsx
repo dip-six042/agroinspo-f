@@ -3,47 +3,54 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useEffect, useState } from 'react';
+import React, { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion, MotionConfig } from 'framer-motion';
 import { CurrencyProvider } from './context/CurrencyContext';
-import { RoleProvider, useRole } from './context/RoleContext';
-import { Navbar } from './components/Navbar';
-import { LandingPage } from './components/LandingPage';
-import { Footer } from './components/Footer';
-import { Sidebar } from './components/Sidebar';
 import { AuthProvider, useAuth } from './context/AuthContext';
-import { AuthView, AuthMode } from './components/views/AuthView';
-import { OnboardingView } from './components/views/OnboardingView';
-import { CommunityView } from './components/views/CommunityView';
-import { SettingsView } from './components/views/SettingsView';
-import { DashboardView } from './components/views/DashboardView';
-import { PaymentResultView } from './components/views/PaymentResultView';
-import { VideoConsultationRoom } from './components/VideoConsultationRoom';
-import { AdminPortal } from './components/portals/AdminPortal';
-import { SpecialistsView } from './components/views/SpecialistsView';
-import { JobsView } from './components/views/JobsView';
-import { EventsView } from './components/views/EventsView';
-import { OpportunitiesView } from './components/views/OpportunitiesView';
-import { BookstoreView } from './components/views/BookstoreView';
-import { ConsultationsView } from './components/views/consultations/ConsultationsView';
-import { EarningsView } from './components/views/EarningsView';
-import { CreatorView } from './components/views/CreatorView';
-import { MessagesView } from './components/views/MessagesView';
-import { SupportView } from './components/views/SupportView';
-import { SuppliersView } from './components/views/SuppliersView';
-import { BusinessView } from './components/views/business/BusinessView';
-import { BookingModal } from './components/modals/BookingModal';
-import { JobApplyModal } from './components/modals/JobApplyModal';
-import { CreatorQuizModal } from './components/modals/CreatorQuizModal';
-import { ProgressReportModal } from './components/modals/ProgressReportModal';
-import { PostJobModal } from './components/modals/PostJobModal';
-import { SubmitOpportunityModal } from './components/modals/SubmitOpportunityModal';
-import { CreateAdModal } from './components/modals/CreateAdModal';
-import { Specialist, JobListing, ProgressReport } from './types';
-import { motion, AnimatePresence, MotionConfig } from 'framer-motion';
+import { MemberBar, VisitorBar } from './components/Navbar';
+import { BottomTabs, MemberMenu, Sidebar } from './components/Sidebar';
+import { Footer } from './components/Footer';
 import { LogoLoader } from './components/LogoLoader';
+import { LandingPage } from './components/LandingPage';
+import { AuthView, AuthMode } from './components/views/AuthView';
+import { CommunityView } from './components/views/CommunityView';
+
+/** Loads a page only when it is opened. After an update, an open tab may ask for a file that is gone; one refresh fixes that. */
+function page<P extends object>(load: () => Promise<React.ComponentType<P>>) {
+  return lazy(async () => {
+    try {
+      const component = await load();
+      sessionStorage.removeItem('agro-refreshed');
+      return { default: component };
+    } catch (err) {
+      if (sessionStorage.getItem('agro-refreshed')) throw err;
+      sessionStorage.setItem('agro-refreshed', '1');
+      window.location.reload();
+      return new Promise<never>(() => {});
+    }
+  });
+}
+const OnboardingView = page(() => import('./components/views/OnboardingView').then((m) => m.OnboardingView));
+const SettingsView = page(() => import('./components/views/SettingsView').then((m) => m.SettingsView));
+const DashboardView = page(() => import('./components/views/DashboardView').then((m) => m.DashboardView));
+const PaymentResultView = page(() => import('./components/views/PaymentResultView').then((m) => m.PaymentResultView));
+const AdminPortal = page(() => import('./components/portals/AdminPortal').then((m) => m.AdminPortal));
+const SpecialistsView = page(() => import('./components/views/SpecialistsView').then((m) => m.SpecialistsView));
+const JobsView = page(() => import('./components/views/JobsView').then((m) => m.JobsView));
+const EventsView = page(() => import('./components/views/EventsView').then((m) => m.EventsView));
+const OpportunitiesView = page(() => import('./components/views/OpportunitiesView').then((m) => m.OpportunitiesView));
+const BookstoreView = page(() => import('./components/views/BookstoreView').then((m) => m.BookstoreView));
+const ConsultationsView = page(() => import('./components/views/consultations/ConsultationsView').then((m) => m.ConsultationsView));
+const EarningsView = page(() => import('./components/views/EarningsView').then((m) => m.EarningsView));
+const CreatorView = page(() => import('./components/views/CreatorView').then((m) => m.CreatorView));
+const MessagesView = page(() => import('./components/views/MessagesView').then((m) => m.MessagesView));
+const SupportView = page(() => import('./components/views/SupportView').then((m) => m.SupportView));
+const SuppliersView = page(() => import('./components/views/SuppliersView').then((m) => m.SuppliersView));
+const BusinessView = page(() => import('./components/views/business/BusinessView').then((m) => m.BusinessView));
+const InfoView = page(() => import('./components/views/InfoView').then((m) => m.InfoView));
+const SearchView = page(() => import('./components/views/SearchView').then((m) => m.SearchView));
 
 const MainContent: React.FC = () => {
-  const { activeMeeting } = useRole();
   const { user, loading } = useAuth();
 
   // Views are strings like 'community', 'auth:signup:farmer' or 'settings:moderation'.
@@ -59,7 +66,7 @@ const MainContent: React.FC = () => {
     const payment = q.get('payment');
     const view = q.get('view');
     // Links in emails can open a specific page (only known, safe destinations).
-    if (view && ['business', 'business:invites', 'support', 'earnings', 'consultations'].includes(view)) {
+    if (view && (['business', 'business:invites', 'support', 'earnings', 'consultations'].includes(view) || /^info:[a-z]+$/.test(view))) {
       setCurrentView(view);
       window.history.replaceState(null, '', window.location.pathname);
     } else if (payment) {
@@ -74,23 +81,17 @@ const MainContent: React.FC = () => {
 
   // Members who haven't finished onboarding are taken there first.
   useEffect(() => {
-    if (!loading && user && !user.onboarded && base !== 'auth' && base !== 'onboarding') setCurrentView('onboarding');
+    if (!loading && user && !user.onboarded && !['auth', 'onboarding', 'info'].includes(base)) setCurrentView('onboarding');
   }, [user?.id, user?.onboarded, loading, base]);
 
-  // Modal States
-  const [selectedSpecialistForBooking, setSelectedSpecialistForBooking] = useState<Specialist | null>(null);
-  const [selectedJobForApply, setSelectedJobForApply] = useState<JobListing | null>(null);
-  const [isCreatorQuizOpen, setIsCreatorQuizOpen] = useState(false);
-  const [activeProgressReport, setActiveProgressReport] = useState<ProgressReport | null>(null);
-  const [isPostJobOpen, setIsPostJobOpen] = useState(false);
-  const [isSubmitOppOpen, setIsSubmitOppOpen] = useState(false);
-  const [isCreateAdOpen, setIsCreateAdOpen] = useState(false);
-
-  const withSidebar = Boolean(user) && !['landing', 'auth', 'onboarding'].includes(base);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const scroller = useRef<HTMLDivElement>(null);
+  const memberShell = Boolean(user) && !['landing', 'auth', 'onboarding'].includes(base);
 
   const handleNavigate = (view: string) => {
+    setMenuOpen(false);
     setCurrentView(view);
-    window.scrollTo({ top: 0 });
+    scroller.current?.scrollTo({ top: 0 });
   };
 
   useEffect(() => {
@@ -103,23 +104,23 @@ const MainContent: React.FC = () => {
       {loading && <LogoLoader key="loader" />}
     </AnimatePresence>
     {!loading && (
-    <div className="relative h-dvh overflow-hidden bg-canvas text-ink flex flex-col font-sans">
-      {/* Top Navbar adhering strictly to Top Bar Contract */}
-      <Navbar currentView={currentView} onNavigate={handleNavigate} />
-
-      {/* Signed-in pages get the account sidebar; the landing, sign-in and onboarding pages stay full width. */}
-      <div className="flex-1 min-h-0 flex">
-      {withSidebar && <Sidebar currentView={currentView} onNavigate={handleNavigate} />}
-      <div className="flex-1 min-w-0 min-h-0 overflow-y-auto">
-      <main className="min-w-0">
+    <div className={`relative h-dvh overflow-hidden bg-canvas text-ink flex font-sans ${memberShell ? 'has-tabs' : ''}`}>
+      {memberShell && <Sidebar currentView={currentView} onNavigate={handleNavigate} onMenu={() => setMenuOpen(true)} />}
+      <div className="flex-1 min-w-0 flex flex-col">
+      {memberShell ? <MemberBar currentView={currentView} onNavigate={handleNavigate} onMenu={() => setMenuOpen(true)} />
+        : base !== 'auth' && <VisitorBar currentView={currentView} onNavigate={handleNavigate} />}
+      <div ref={scroller} className="flex-1 min-h-0 overflow-y-auto">
+      {React.createElement(base === 'auth' ? 'div' : 'main', { className: 'min-w-0' },
         <AnimatePresence mode="wait">
           <motion.div
-            key={`${base}-${arg ?? ''}-${user?.role ?? 'visitor'}`}
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+            // Log in and Create account share one form, so switching between them keeps the typed email.
+            key={base === 'auth' ? 'auth' : `${base}-${arg ?? ''}-${user?.role ?? 'visitor'}`}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.18 }}
           >
+            <Suspense fallback={<p role="status" className="py-24 text-center text-[16px] text-slate-500">Loading…</p>}>
             {base === 'auth' && (
               <AuthView
                 mode={(arg as AuthMode) || 'login'}
@@ -130,9 +131,13 @@ const MainContent: React.FC = () => {
               />
             )}
 
+            {base === 'info' && <InfoView page={arg} onNavigate={handleNavigate} />}
+
+            {base === 'search' && <SearchView query={arg ? decodeURIComponent(arg) : ''} onNavigate={handleNavigate} />}
+
             {base === 'onboarding' && <OnboardingView onDone={() => handleNavigate('community')} />}
 
-            {base === 'community' && <CommunityView onNavigate={handleNavigate} />}
+            {base === 'community' && <CommunityView onNavigate={handleNavigate} compose={arg === 'new'} initialQuery={arg === 'find' && arg2 ? decodeURIComponent(arg2) : ''} />}
 
             {base === 'settings' && <SettingsView initialTab={arg} onNavigate={handleNavigate} />}
 
@@ -169,69 +174,24 @@ const MainContent: React.FC = () => {
               : user ? <DashboardView onNavigate={handleNavigate} />
               : (
                 <div className="max-w-xl mx-auto px-4 py-20 text-center">
-                  <h1 className="font-display text-[36px] font-normal tracking-[-0.03em]">Log in to use your account</h1>
-                  <p className="mt-3 text-[14px] text-slate-500">Sample dashboards are turned off. Create an account or sign in to test the live tools.</p>
+                  <h1 className="font-display text-[36px] tracking-[-0.03em]">Log in to use your account</h1>
+                  <p className="mt-3 text-[15.5px] text-slate-500">Your bookings, jobs and messages are waiting there.</p>
                   <div className="mt-6 flex justify-center gap-3">
-                    <button onClick={() => handleNavigate('auth:login')} className="h-11 px-5 rounded-full border border-stone-300 text-[13px] font-medium">Log in</button>
-                    <button onClick={() => handleNavigate('auth:signup')} className="h-11 px-5 rounded-full bg-lime text-[13px] font-medium">Join</button>
+                    <button onClick={() => handleNavigate('auth:login')} className="h-11 px-5 rounded-xl border border-stone-300 text-[14.5px] font-medium">Log in</button>
+                    <button onClick={() => handleNavigate('auth:signup')} className="h-11 px-5 rounded-xl bg-lime text-[14.5px] font-medium">Join</button>
                   </div>
                 </div>
               )
             )}
+            </Suspense>
           </motion.div>
         </AnimatePresence>
-      </main>
-      {base !== 'auth' && base !== 'messages' && <Footer onNavigate={handleNavigate} />}
+      )}
+      {!['auth', 'messages', 'onboarding'].includes(base) && <Footer onNavigate={handleNavigate} />}
       </div>
+      {memberShell && <BottomTabs currentView={currentView} onNavigate={handleNavigate} onMenu={() => setMenuOpen(true)} />}
       </div>
-
-      {/* Active Encrypted In-Browser Video Consultation Room */}
-      {activeMeeting && <VideoConsultationRoom />}
-
-      {/* Booking Modal */}
-      {selectedSpecialistForBooking && (
-        <BookingModal
-          specialist={selectedSpecialistForBooking}
-          onClose={() => setSelectedSpecialistForBooking(null)}
-          onSuccess={() => setCurrentView('portal')}
-        />
-      )}
-
-      {/* Job Application Modal */}
-      {selectedJobForApply && (
-        <JobApplyModal
-          job={selectedJobForApply}
-          onClose={() => setSelectedJobForApply(null)}
-        />
-      )}
-
-      {/* Creator Screening Quiz Modal */}
-      {isCreatorQuizOpen && (
-        <CreatorQuizModal onClose={() => setIsCreatorQuizOpen(false)} />
-      )}
-
-      {/* Milestone Progress Report Modal */}
-      {activeProgressReport && (
-        <ProgressReportModal
-          report={activeProgressReport}
-          onClose={() => setActiveProgressReport(null)}
-        />
-      )}
-
-      {/* Post Job Modal */}
-      {isPostJobOpen && (
-        <PostJobModal onClose={() => setIsPostJobOpen(false)} />
-      )}
-
-      {/* Submit Farm Opportunity Proposal Modal */}
-      {isSubmitOppOpen && (
-        <SubmitOpportunityModal onClose={() => setIsSubmitOppOpen(false)} />
-      )}
-
-      {/* Create Sponsored Ad Modal */}
-      {isCreateAdOpen && (
-        <CreateAdModal onClose={() => setIsCreateAdOpen(false)} />
-      )}
+      <MemberMenu open={menuOpen} onClose={() => setMenuOpen(false)} currentView={currentView} onNavigate={handleNavigate} />
     </div>
     )}
     </>
@@ -243,9 +203,7 @@ export default function App() {
     <MotionConfig reducedMotion="user">
     <CurrencyProvider>
       <AuthProvider>
-        <RoleProvider>
-          <MainContent />
-        </RoleProvider>
+        <MainContent />
       </AuthProvider>
     </CurrencyProvider>
     </MotionConfig>

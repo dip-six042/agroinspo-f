@@ -169,7 +169,7 @@ export const PostJobModal: React.FC<PostJobModalProps> = ({ onClose }) => {
                 value={requirementsText}
                 onChange={(e) => setRequirementsText(e.target.value)}
                 rows={3}
-                className="w-full text-xs p-3 border border-stone-300 rounded-xl bg-white text-slate-900 focus:outline-none focus:border-emerald-600 resize-none leading-relaxed font-mono-numbers text-[11px]"
+                className="w-full text-xs p-3 border border-stone-300 rounded-xl bg-white text-slate-900 focus:outline-none focus:border-emerald-600 resize-none leading-relaxed font-mono-numbers text-[12.5px]"
                 required
               />
             </div>

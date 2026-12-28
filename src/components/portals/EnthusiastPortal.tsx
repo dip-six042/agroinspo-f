@@ -62,7 +62,7 @@ export const EnthusiastPortal: React.FC<EnthusiastPortalProps> = ({ onOpenCreato
           <div>
             <div className="flex items-center gap-2">
               <h1 className="font-display font-normal text-[22px] tracking-[-0.015em] text-ink">{currentUser.name}</h1>
-              <span className="px-2 py-0.5 rounded text-[11px] font-medium bg-emerald-50 text-emerald-800 border border-emerald-200">
+              <span className="px-2 py-0.5 rounded text-[12.5px] font-medium bg-emerald-50 text-emerald-800 border border-emerald-200">
                 {currentUser.verificationBadgeText || 'Enthusiast'}
               </span>
             </div>
@@ -77,7 +77,7 @@ export const EnthusiastPortal: React.FC<EnthusiastPortalProps> = ({ onOpenCreato
             <Award className="w-4 h-4 text-emerald-700" />
             <span>{isCreatorScreened ? 'Verified Creator Status' : 'Unlock Creator Publishing'}</span>
           </div>
-          <p className="text-[11px] text-emerald-800 leading-snug">
+          <p className="text-[12.5px] text-emerald-800 leading-snug">
             {isCreatorScreened
               ? 'You are authorized to publish educational articles and lead discussions across your approved tracks.'
               : 'Pass the topic agronomy quiz to earn publishing credentials and join verified discussions.'}
@@ -94,7 +94,7 @@ export const EnthusiastPortal: React.FC<EnthusiastPortalProps> = ({ onOpenCreato
       </div>
 
       {/* Navigation Tabs */}
-      <div className="flex border-b border-stone-200 gap-6 text-[13px] font-medium overflow-x-auto whitespace-nowrap [scrollbar-width:none]" role="tablist">
+      <div className="flex border-b border-stone-200 gap-6 text-[14.5px] font-medium overflow-x-auto whitespace-nowrap [scrollbar-width:none]" role="tablist">
         <button
           onClick={() => setActiveTab('feed')}
           className={`pb-3 transition-colors ${
@@ -169,7 +169,7 @@ export const EnthusiastPortal: React.FC<EnthusiastPortalProps> = ({ onOpenCreato
               />
 
               <div className="flex items-center justify-between pt-1">
-                <span className="text-[11px] text-slate-400">
+                <span className="text-[12.5px] text-slate-400">
                   {isCreatorScreened ? 'Published with Screened Creator badge' : 'Community discussion mode'}
                 </span>
                 <button
@@ -200,15 +200,15 @@ export const EnthusiastPortal: React.FC<EnthusiastPortalProps> = ({ onOpenCreato
                         <div className="flex items-center gap-2">
                           <h4 className="font-medium text-xs text-slate-900">{post.authorName}</h4>
                           {post.isSponsored && (
-                            <span className="text-[10px] uppercase font-semibold tracking-wider px-1.5 py-0.2 bg-purple-50 text-purple-700 border border-purple-200 rounded">
+                            <span className="text-[12px] uppercase font-semibold tracking-wider px-1.5 py-0.2 bg-purple-50 text-purple-700 border border-purple-200 rounded">
                               Sponsored
                             </span>
                           )}
                         </div>
-                        <p className="text-[11px] text-slate-500">{post.authorTitle}</p>
+                        <p className="text-[12.5px] text-slate-500">{post.authorTitle}</p>
                       </div>
                     </div>
-                    <span className="text-[11px] text-slate-400">{post.publishedAt}</span>
+                    <span className="text-[12.5px] text-slate-400">{post.publishedAt}</span>
                   </div>
 
                   <p className="text-xs text-slate-700 leading-relaxed font-body">
@@ -242,7 +242,7 @@ export const EnthusiastPortal: React.FC<EnthusiastPortalProps> = ({ onOpenCreato
                       </button>
                     </div>
 
-                    <span className="text-[11px] text-slate-400">#{post.topic}</span>
+                    <span className="text-[12.5px] text-slate-400">#{post.topic}</span>
                   </div>
                 </article>
               ))}
@@ -265,8 +265,8 @@ export const EnthusiastPortal: React.FC<EnthusiastPortalProps> = ({ onOpenCreato
                 {jobs.slice(0, 3).map((j) => (
                   <div key={j.id} className="p-3 rounded-xl bg-stone-50 border border-stone-200 space-y-1.5">
                     <h5 className="font-medium text-xs text-slate-900 line-clamp-1">{j.title}</h5>
-                    <p className="text-[11px] text-slate-500">{j.companyName} · {j.location}</p>
-                    <div className="flex items-center justify-between pt-1 text-[11px]">
+                    <p className="text-[12.5px] text-slate-500">{j.companyName} · {j.location}</p>
+                    <div className="flex items-center justify-between pt-1 text-[12.5px]">
                       <span className="font-mono-numbers text-emerald-800 font-medium">
                         {formatMoney(j.salaryMinNGN)}
                       </span>
@@ -313,7 +313,7 @@ export const EnthusiastPortal: React.FC<EnthusiastPortalProps> = ({ onOpenCreato
                 <div className="space-y-2">
                   <div className="flex items-start justify-between">
                     <div>
-                      <span className="text-[10px] uppercase font-semibold tracking-wider text-slate-400 block">
+                      <span className="text-[12px] uppercase font-semibold tracking-wider text-slate-400 block">
                         {job.category}
                       </span>
                       <h3 className="font-display font-medium text-sm text-slate-900 mt-0.5">
@@ -323,7 +323,7 @@ export const EnthusiastPortal: React.FC<EnthusiastPortalProps> = ({ onOpenCreato
                         {job.companyName} · {job.location}
                       </p>
                     </div>
-                    <span className="text-[11px] px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 font-mono-numbers font-medium border border-emerald-200/60">
+                    <span className="text-[12.5px] px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 font-mono-numbers font-medium border border-emerald-200/60">
                       {job.employmentType}
                     </span>
                   </div>
@@ -333,8 +333,8 @@ export const EnthusiastPortal: React.FC<EnthusiastPortalProps> = ({ onOpenCreato
                   </p>
 
                   <div className="space-y-1 pt-1">
-                    <span className="text-[11px] font-medium text-slate-700 block">Key Requirements:</span>
-                    <ul className="space-y-0.5 text-[11px] text-slate-500 list-disc list-inside">
+                    <span className="text-[12.5px] font-medium text-slate-700 block">Key Requirements:</span>
+                    <ul className="space-y-0.5 text-[12.5px] text-slate-500 list-disc list-inside">
                       {job.requirements.slice(0, 2).map((req, idx) => (
                         <li key={idx} className="line-clamp-1">{req}</li>
                       ))}
@@ -344,7 +344,7 @@ export const EnthusiastPortal: React.FC<EnthusiastPortalProps> = ({ onOpenCreato
 
                 <div className="pt-3 border-t border-stone-100 flex items-center justify-between">
                   <div>
-                    <span className="text-[10px] text-slate-400 block uppercase">Remuneration</span>
+                    <span className="text-[12px] text-slate-400 block uppercase">Remuneration</span>
                     <span className="text-xs font-semibold font-mono-numbers text-slate-900">
                       {formatMoney(job.salaryMinNGN)} – {formatMoney(job.salaryMaxNGN)} / {job.salaryPeriod}
                     </span>
@@ -396,7 +396,7 @@ export const EnthusiastPortal: React.FC<EnthusiastPortalProps> = ({ onOpenCreato
                   />
                   <div>
                     <span className="text-xs font-medium text-slate-900 block">{evt.hostName}</span>
-                    <span className="text-[11px] text-slate-500">{evt.hostTitle}</span>
+                    <span className="text-[12.5px] text-slate-500">{evt.hostTitle}</span>
                   </div>
                 </div>
               </div>
@@ -440,14 +440,14 @@ export const EnthusiastPortal: React.FC<EnthusiastPortalProps> = ({ onOpenCreato
                 >
                   <div>
                     <span className="font-medium text-slate-900">{app.jobTitle}</span>
-                    <p className="text-[11px] text-slate-500 mt-0.5">
+                    <p className="text-[12.5px] text-slate-500 mt-0.5">
                       {app.companyName} · Submitted: {app.submittedAt}
                     </p>
-                    <p className="text-[11px] text-slate-600 mt-1 italic">
+                    <p className="text-[12.5px] text-slate-600 mt-1 italic">
                       "{app.experienceSummary}"
                     </p>
                   </div>
-                  <span className="px-2.5 py-1 rounded-full text-[11px] font-medium bg-amber-50 text-amber-800 border border-amber-200 self-start sm:self-auto">
+                  <span className="px-2.5 py-1 rounded-full text-[12.5px] font-medium bg-amber-50 text-amber-800 border border-amber-200 self-start sm:self-auto">
                     {app.status.toUpperCase()}
                   </span>
                 </div>

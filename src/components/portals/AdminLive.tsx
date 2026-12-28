@@ -39,7 +39,7 @@ export const AdminOverview: React.FC = () => {
       {stats.map(([label, n]) => (
         <div key={label} className={`rounded-2xl p-4 ${label === 'Open reports' && n > 0 ? 'bg-lime' : 'bg-mist'}`}>
           <p className="font-display text-[28px] leading-none font-mono-numbers">{n}</p>
-          <p className="text-[12px] mt-2 text-slate-600">{label}</p>
+          <p className="text-[13.5px] mt-2 text-slate-600">{label}</p>
         </div>
       ))}
     </div>
@@ -105,12 +105,12 @@ export const AdminUsers: React.FC = () => {
           value={q}
           onChange={(e) => setQ(e.target.value)}
           placeholder="Search name or email"
-          className="flex-1 min-w-[200px] h-10 px-4 rounded-full border border-stone-300 bg-white text-[13px]"
+          className="flex-1 min-w-[200px] h-10 px-4 rounded-xl border border-stone-300 bg-white text-[14.5px]"
         />
         <label htmlFor="au-role" className="sr-only">
           Filter by role
         </label>
-        <select id="au-role" value={role} onChange={(e) => setRole(e.target.value)} className="h-10 px-4 rounded-full border border-stone-300 bg-white text-[13px]">
+        <select id="au-role" value={role} onChange={(e) => setRole(e.target.value)} className="h-10 px-4 rounded-xl border border-stone-300 bg-white text-[14.5px]">
           <option value="">All roles</option>
           {['enthusiast', 'farmer', 'specialist', 'business', 'admin'].map((r) => (
             <option key={r} value={r}>
@@ -121,8 +121,8 @@ export const AdminUsers: React.FC = () => {
       </div>
       {msg && <Notice tone={msg.tone}>{msg.text}</Notice>}
       <div className="overflow-x-auto rounded-2xl border border-stone-200 bg-white">
-        <table className="w-full text-[13px]">
-          <thead className="text-left text-[11px] text-slate-500 border-b border-stone-200">
+        <table className="w-full text-[14.5px]">
+          <thead className="text-left text-[12.5px] text-slate-500 border-b border-stone-200">
             <tr>
               <th className="px-4 py-3 font-medium">Member</th>
               <th className="px-4 py-3 font-medium">Role</th>
@@ -139,13 +139,13 @@ export const AdminUsers: React.FC = () => {
                 <tr className="border-b border-stone-100 last:border-0">
                   <td className="px-4 py-3">
                     <p className="font-medium">{u.name}</p>
-                    <p className="text-[12px] text-slate-500">
+                    <p className="text-[13.5px] text-slate-500">
                       {u.email} {u.emailVerified ? '' : '· unverified'}
                     </p>
                   </td>
                   <td className="px-4 py-3 capitalize">{u.role}</td>
                   <td className="px-4 py-3">
-                    <span className={`inline-flex px-2.5 py-1 rounded-full text-[11px] font-medium ${u.status === 'active' ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-800'}`}>
+                    <span className={`inline-flex px-2.5 py-1 rounded-full text-[12.5px] font-medium ${u.status === 'active' ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-800'}`}>
                       {u.status}
                     </span>
                   </td>
@@ -157,11 +157,11 @@ export const AdminUsers: React.FC = () => {
                       <>
                         <button
                           onClick={() => setEditing({ id: u.id, field: 'status', value: u.status === 'active' ? 'suspended' : 'active' })}
-                          className="text-[12px] underline underline-offset-4 mr-3"
+                          className="text-[13.5px] underline underline-offset-4 mr-3"
                         >
                           {u.status === 'active' ? 'Suspend' : 'Reinstate'}
                         </button>
-                        <button onClick={() => setEditing({ id: u.id, field: 'role', value: u.role })} className="text-[12px] underline underline-offset-4">
+                        <button onClick={() => setEditing({ id: u.id, field: 'role', value: u.role })} className="text-[13.5px] underline underline-offset-4">
                           Change role
                         </button>
                       </>
@@ -174,14 +174,14 @@ export const AdminUsers: React.FC = () => {
                       <div className="flex flex-wrap items-end gap-3">
                         {editing.field === 'role' && (
                           <div>
-                            <label htmlFor="au-new-role" className="block text-[12px] mb-1">
+                            <label htmlFor="au-new-role" className="block text-[13.5px] mb-1">
                               New role
                             </label>
                             <select
                               id="au-new-role"
                               value={editing.value}
                               onChange={(e) => setEditing({ ...editing, value: e.target.value })}
-                              className="h-10 px-4 rounded-full border border-stone-300 bg-white text-[13px]"
+                              className="h-10 px-4 rounded-xl border border-stone-300 bg-white text-[14.5px]"
                             >
                               {['enthusiast', 'farmer', 'specialist', 'business', 'admin'].map((r) => (
                                 <option key={r}>{r}</option>
@@ -190,14 +190,14 @@ export const AdminUsers: React.FC = () => {
                           </div>
                         )}
                         <div className="flex-1 min-w-[220px]">
-                          <label htmlFor="au-reason" className="block text-[12px] mb-1">
+                          <label htmlFor="au-reason" className="block text-[13.5px] mb-1">
                             Reason (recorded in the audit log{editing.field === 'status' ? ' and sent to the member' : ''})
                           </label>
                           <input
                             id="au-reason"
                             value={reason}
                             onChange={(e) => setReason(e.target.value)}
-                            className="w-full h-10 px-4 rounded-full border border-stone-300 bg-white text-[13px]"
+                            className="w-full h-10 px-4 rounded-xl border border-stone-300 bg-white text-[14.5px]"
                           />
                         </div>
                         <Button className="h-10" variant={editing.value === 'suspended' ? 'danger' : 'ink'} onClick={apply} disabled={reason.trim().length < 3}>
@@ -236,6 +236,7 @@ interface Report {
   createdAt: string;
   reporter: { name: string };
   targetPreview: string;
+  targetImageUrl?: string;
   action?: string;
   note?: string;
 }
@@ -288,16 +289,16 @@ export const AdminReports: React.FC = () => {
 
       {appeals.length > 0 && (
         <section>
-          <h3 className="text-[15px] font-medium">Appeals waiting ({appeals.length})</h3>
+          <h3 className="text-[16.5px] font-medium">Appeals waiting ({appeals.length})</h3>
           <ul className="mt-3 space-y-3">
             {appeals.map((a) => (
               <li key={a.id} className="rounded-2xl border border-stone-200 bg-white p-5">
-                <p className="text-[13px]">
+                <p className="text-[14.5px]">
                   <span className="font-medium">{a.user.name}</span> appeals: {actionLabel[a.decision.action]} ({a.decision.reason}) ·{' '}
                   <span className="text-slate-500">{timeAgo(a.createdAt)}</span>
                 </p>
-                <p className="mt-1 text-[12px] text-slate-500">Original note: {a.decision.note}</p>
-                <blockquote className="mt-3 rounded-xl bg-mist px-4 py-3 text-[13px]">{a.message}</blockquote>
+                <p className="mt-1 text-[13.5px] text-slate-500">Original note: {a.decision.note}</p>
+                <blockquote className="mt-3 rounded-xl bg-mist px-4 py-3 text-[14.5px]">{a.message}</blockquote>
                 <label htmlFor={`an-${a.id}`} className="sr-only">
                   Decision note
                 </label>
@@ -325,14 +326,14 @@ export const AdminReports: React.FC = () => {
 
       <section>
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h3 className="text-[15px] font-medium">Reports</h3>
+          <h3 className="text-[16.5px] font-medium">Reports</h3>
           <div className="flex gap-2">
             {(['open', 'actioned', 'dismissed'] as const).map((s) => (
               <button
                 key={s}
                 onClick={() => setStatus(s)}
                 aria-pressed={status === s}
-                className={`h-9 px-4 rounded-full text-[12px] border capitalize ${status === s ? 'bg-ink text-white border-ink' : 'border-stone-300'}`}
+                className={`h-9 px-4 rounded-xl text-[13.5px] border capitalize ${status === s ? 'bg-ink text-white border-ink' : 'border-stone-300'}`}
               >
                 {s}
               </button>
@@ -340,21 +341,22 @@ export const AdminReports: React.FC = () => {
           </div>
         </div>
         {reports === null ? (
-          <p className="mt-4 text-[13px] text-slate-500">Loading…</p>
+          <p className="mt-4 text-[14.5px] text-slate-500">Loading…</p>
         ) : reports.length === 0 ? (
           <Notice className="mt-4">{status === 'open' ? 'No open reports. The queue is clear.' : `No ${status} reports.`}</Notice>
         ) : (
           <ul className="mt-4 space-y-3">
             {reports.map((r) => (
               <li key={r.id} className="rounded-2xl border border-stone-200 bg-white p-5">
-                <div className="flex flex-wrap items-center gap-2 text-[12px]">
+                <div className="flex flex-wrap items-center gap-2 text-[13.5px]">
                   <span className="px-2.5 py-1 rounded-full bg-rose-50 text-rose-800 font-medium">{REPORT_REASON_LABELS[r.reason] ?? r.reason}</span>
                   <span className="text-slate-500">
                     {r.targetType} reported by {r.reporter.name} · {timeAgo(r.createdAt)}
                   </span>
                 </div>
-                <blockquote className="mt-3 rounded-xl bg-mist px-4 py-3 text-[13px] whitespace-pre-wrap break-words">{r.targetPreview || '(content no longer available)'}</blockquote>
-                {r.details && <p className="mt-2 text-[12px] text-slate-600">Reporter’s note: {r.details}</p>}
+                <blockquote className="mt-3 rounded-xl bg-mist px-4 py-3 text-[14.5px] whitespace-pre-wrap break-words">{r.targetPreview || '(content no longer available)'}</blockquote>
+                {r.targetImageUrl && <img src={r.targetImageUrl} alt="Photo on the reported post" className="mt-2 max-h-64 rounded-xl" />}
+                {r.details && <p className="mt-2 text-[13.5px] text-slate-600">Reporter’s note: {r.details}</p>}
                 {status === 'open' ? (
                   <>
                     <label htmlFor={`rn-${r.id}`} className="sr-only">
@@ -383,7 +385,7 @@ export const AdminReports: React.FC = () => {
                     </div>
                   </>
                 ) : (
-                  <p className="mt-3 text-[12px] text-slate-600">
+                  <p className="mt-3 text-[13.5px] text-slate-600">
                     {actionLabel[r.action || ''] ?? r.action}: {r.note}
                   </p>
                 )}
@@ -402,11 +404,11 @@ export const AdminAudit: React.FC = () => {
   useEffect(() => {
     api.get<{ entries: any[] }>('/admin/audit').then((r) => setEntries(r.entries)).catch(() => setEntries([]));
   }, []);
-  if (entries === null) return <p className="text-[13px] text-slate-500">Loading…</p>;
+  if (entries === null) return <p className="text-[14.5px] text-slate-500">Loading…</p>;
   return (
     <div className="overflow-x-auto rounded-2xl border border-stone-200 bg-white">
-      <table className="w-full text-[13px]">
-        <thead className="text-left text-[11px] text-slate-500 border-b border-stone-200">
+      <table className="w-full text-[14.5px]">
+        <thead className="text-left text-[12.5px] text-slate-500 border-b border-stone-200">
           <tr>
             <th className="px-4 py-3 font-medium">When</th>
             <th className="px-4 py-3 font-medium">Action</th>
@@ -424,7 +426,7 @@ export const AdminAudit: React.FC = () => {
               <td className="px-4 py-3 text-slate-500 whitespace-nowrap">
                 {e.targetType} {e.targetId ? `· ${String(e.targetId).slice(0, 8)}` : ''}
               </td>
-              <td className="px-4 py-3 text-slate-600 text-[12px]">
+              <td className="px-4 py-3 text-slate-600 text-[13.5px]">
                 {Object.entries(e.details || {})
                   .map(([k, v]) => `${k}: ${v}`)
                   .join(' · ')}
@@ -466,27 +468,27 @@ export const AdminJobsQueue: React.FC = () => {
   };
   return (
     <div className="space-y-4">
-      <p className="text-[13px] text-slate-500">Paid listings waiting for review. Check for scams, discrimination, misleading pay and requests for money (PRD §25.2).</p>
+      <p className="text-[14.5px] text-slate-500">Paid listings waiting for review. Check for scams, discrimination, misleading pay and requests for money (PRD §25.2).</p>
       {msg && <Notice tone={msg.tone}>{msg.text}</Notice>}
-      {jobs === null ? <p className="text-[13px] text-slate-500">Loading…</p> : jobs.length === 0 ? <Notice>No listings waiting. The queue is clear.</Notice> : null}
+      {jobs === null ? <p className="text-[14.5px] text-slate-500">Loading…</p> : jobs.length === 0 ? <Notice>No listings waiting. The queue is clear.</Notice> : null}
       <ul className="space-y-3">
         {jobs?.map((j) => (
           <li key={j.id} className="rounded-2xl border border-stone-200 bg-white p-5">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
                 <p className="text-[16px] font-medium">{j.title}</p>
-                <p className="text-[12px] text-slate-500">{j.employer.name} · {j.location} · {JOB_CATEGORY_LABELS[j.category]} · {JOB_TYPE_LABELS[j.employmentType]} · {j.plan}</p>
+                <p className="text-[13.5px] text-slate-500">{j.employer.name} · {j.location} · {JOB_CATEGORY_LABELS[j.category]} · {JOB_TYPE_LABELS[j.employmentType]} · {j.plan}</p>
               </div>
-              <p className="text-[12px] text-slate-500">closes {j.closingDate}</p>
+              <p className="text-[13.5px] text-slate-500">closes {j.closingDate}</p>
             </div>
             {j.flags && j.flags.length > 0 && (
-              <div className="mt-3 rounded-xl bg-rose-50 border border-rose-200 px-4 py-3 text-[13px] text-rose-800">
+              <div className="mt-3 rounded-xl bg-rose-50 border border-rose-200 px-4 py-3 text-[14.5px] text-rose-800">
                 <p className="font-medium">Automatic screening flagged:</p>
                 <ul className="mt-1 list-disc pl-5">{j.flags.map((f) => <li key={f}>{f}</li>)}</ul>
               </div>
             )}
-            <p className="mt-3 text-[13px] leading-relaxed whitespace-pre-wrap">{j.description}</p>
-            {j.payMin != null && <p className="mt-2 text-[12px] text-slate-600 font-mono-numbers">Pay: ₦{j.payMin?.toLocaleString()}–₦{j.payMax?.toLocaleString()} / {j.payPeriod}</p>}
+            <p className="mt-3 text-[14.5px] leading-relaxed whitespace-pre-wrap">{j.description}</p>
+            {j.payMin != null && <p className="mt-2 text-[13.5px] text-slate-600 font-mono-numbers">Pay: ₦{j.payMin?.toLocaleString()}–₦{j.payMax?.toLocaleString()} / {j.payPeriod}</p>}
             <label htmlFor={`jn-${j.id}`} className="sr-only">Note to employer</label>
             <textarea id={`jn-${j.id}`} rows={2} className={`${textareaClass} mt-3`} placeholder="Note to the employer (required if sending back)"
               value={notes[j.id] || ''} onChange={(e) => setNotes({ ...notes, [j.id]: e.target.value })} />
@@ -507,18 +509,18 @@ export const AdminPayments: React.FC = () => {
   useEffect(() => {
     api.get<any>('/admin/payments').then(setData).catch(() => {});
   }, []);
-  if (!data) return <p className="text-[13px] text-slate-500">Loading…</p>;
+  if (!data) return <p className="text-[14.5px] text-slate-500">Loading…</p>;
   const tone: Record<string, string> = { successful: 'bg-emerald-50 text-emerald-700', failed: 'bg-rose-50 text-rose-800', under_review: 'bg-amber-50 text-amber-800' };
   return (
     <div className="space-y-4">
       <div className="grid grid-cols-3 gap-3">
         {[['Successful payments', data.totals.n.toLocaleString()], ['Gross collected', `₦${data.totals.gross.toLocaleString()}`], ['Provider fees', `₦${data.totals.fees.toLocaleString()}`]].map(([l, v]) => (
-          <div key={l} className="rounded-2xl bg-mist p-4"><p className="font-display text-[24px] font-mono-numbers">{v}</p><p className="text-[12px] text-slate-600 mt-1">{l}</p></div>
+          <div key={l} className="rounded-2xl bg-mist p-4"><p className="font-display text-[24px] font-mono-numbers">{v}</p><p className="text-[13.5px] text-slate-600 mt-1">{l}</p></div>
         ))}
       </div>
       <div className="overflow-x-auto rounded-2xl border border-stone-200 bg-white">
-        <table className="w-full text-[13px]">
-          <thead className="text-left text-[11px] text-slate-500 border-b border-stone-200">
+        <table className="w-full text-[14.5px]">
+          <thead className="text-left text-[12.5px] text-slate-500 border-b border-stone-200">
             <tr><th className="px-4 py-3 font-medium">Reference</th><th className="px-4 py-3 font-medium">Payer</th><th className="px-4 py-3 font-medium">For</th><th className="px-4 py-3 font-medium text-right">Amount</th><th className="px-4 py-3 font-medium">Status</th><th className="px-4 py-3 font-medium">When</th></tr>
           </thead>
           <tbody>
@@ -528,7 +530,7 @@ export const AdminPayments: React.FC = () => {
                 <td className="px-4 py-3 whitespace-nowrap">{p.user.name}</td>
                 <td className="px-4 py-3">{p.description}</td>
                 <td className="px-4 py-3 text-right font-mono-numbers whitespace-nowrap">₦{p.amountNgn.toLocaleString()}</td>
-                <td className="px-4 py-3"><span className={`inline-flex px-2.5 py-1 rounded-full text-[11px] font-medium ${tone[p.status] ?? 'bg-mist'}`}>{p.status.replace('_', ' ')}</span></td>
+                <td className="px-4 py-3"><span className={`inline-flex px-2.5 py-1 rounded-full text-[12.5px] font-medium ${tone[p.status] ?? 'bg-mist'}`}>{p.status.replace('_', ' ')}</span></td>
                 <td className="px-4 py-3 text-slate-500 whitespace-nowrap">{timeAgo(p.createdAt)}</td>
               </tr>
             ))}
@@ -536,7 +538,7 @@ export const AdminPayments: React.FC = () => {
           </tbody>
         </table>
       </div>
-      <p className="text-[12px] text-slate-500">Refunds, platform commission and payouts arrive with the Phase 3 earnings ledger. Payments marked “under review” need a manual check.</p>
+      <p className="text-[13.5px] text-slate-500">Refunds, platform commission and payouts arrive with the Phase 3 earnings ledger. Payments marked “under review” need a manual check.</p>
     </div>
   );
 };

@@ -47,7 +47,7 @@ export const PlaceFields: React.FC<{
         {COUNTRIES.map((c) => <option key={c} value={c}>{c}</option>)}
       </select>
       {!country && options.length > 1 && (
-        <p role="status" className="mt-2 text-[12px] text-amber-700">
+        <p role="status" className="mt-2 text-[13.5px] text-amber-700">
           “{location}” is in more than one country ({options.join(', ')}). Pick yours above.
         </p>
       )}

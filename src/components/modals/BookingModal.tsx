@@ -121,8 +121,8 @@ export const BookingModal: React.FC<BookingModalProps> = ({ specialist, onClose,
                 <h4 className="font-medium text-xs text-slate-900 truncate">
                   {specialist.name}
                 </h4>
-                <p className="text-[11px] text-slate-500 truncate">{specialist.title}</p>
-                <p className="text-[11px] text-emerald-800 font-mono-numbers mt-0.5">
+                <p className="text-[12.5px] text-slate-500 truncate">{specialist.title}</p>
+                <p className="text-[12.5px] text-emerald-800 font-mono-numbers mt-0.5">
                   {formatMoney(fee)} / 45-minute session
                 </p>
               </div>
@@ -199,7 +199,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({ specialist, onClose,
               </div>
             </div>
 
-            <div className="flex items-center gap-1.5 text-[11px] text-slate-500">
+            <div className="flex items-center gap-1.5 text-[12.5px] text-slate-500">
               <ShieldCheck className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
               <span>Paid through Kora when you book. Refunded in full if the specialist cancels or doesn’t join.</span>
             </div>

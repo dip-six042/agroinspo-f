@@ -18,10 +18,10 @@ const TABS: { id: Tab; label: string }[] = [
 const Toggle: React.FC<{ id: string; label: string; hint: string; checked: boolean; onChange: (v: boolean) => void }> = ({ id, label, hint, checked, onChange }) => (
   <div className="flex items-start justify-between gap-6 py-4 border-b border-stone-200">
     <div>
-      <label htmlFor={id} className="text-[14px] font-medium cursor-pointer">
+      <label htmlFor={id} className="text-[15.5px] font-medium cursor-pointer">
         {label}
       </label>
-      <p className="text-[12px] text-slate-500 mt-0.5">{hint}</p>
+      <p className="text-[13.5px] text-slate-500 mt-0.5">{hint}</p>
     </div>
     <button
       id={id}
@@ -73,7 +73,7 @@ export const SettingsView: React.FC<{ initialTab?: string; onNavigate: (v: strin
               key={t.id}
               onClick={() => (setTab(t.id), setMsg(null))}
               aria-current={tab === t.id ? 'page' : undefined}
-              className={`text-left whitespace-nowrap h-10 px-4 rounded-full text-[13px] transition-colors ${
+              className={`text-left whitespace-nowrap h-10 px-4 rounded-xl text-[14.5px] transition-colors ${
                 tab === t.id ? 'bg-ink text-white' : 'hover:bg-stone-100'
               }`}
             >
@@ -93,7 +93,7 @@ export const SettingsView: React.FC<{ initialTab?: string; onNavigate: (v: strin
               <h2 className="font-display text-[24px]">Privacy</h2>
               <div className="mt-4">
                 <div className="py-4 border-b border-stone-200">
-                  <p className="text-[14px] font-medium">Who can see your profile</p>
+                  <p className="text-[15.5px] font-medium">Who can see your profile</p>
                   <div className="mt-3 flex gap-2">
                     {(['members', 'public'] as const).map((v) => (
                       <Chip key={v} selected={user.privacy.profileVisibility === v} onClick={() => save({ privacy: { profileVisibility: v } })}>
@@ -105,7 +105,7 @@ export const SettingsView: React.FC<{ initialTab?: string; onNavigate: (v: strin
                 <Toggle id="pv-loc" label="Show my location" hint="Others see your city, state and country on your profile." checked={user.privacy.showLocation} onChange={(v) => save({ privacy: { showLocation: v } })} />
                 <Toggle id="pv-act" label="Show my interests" hint="Others see the topics you follow." checked={user.privacy.showActivity} onChange={(v) => save({ privacy: { showActivity: v } })} />
               </div>
-              <p className="mt-6 text-[12px] text-slate-500">Your email and phone number are never shown to other members.</p>
+              <p className="mt-6 text-[13.5px] text-slate-500">Your email and phone number are never shown to other members.</p>
             </section>
           )}
           {tab === 'notifications' && (
@@ -117,7 +117,7 @@ export const SettingsView: React.FC<{ initialTab?: string; onNavigate: (v: strin
                 <Toggle id="n-fol" label="New followers" hint="When someone follows you." checked={user.notificationPrefs.follows} onChange={(v) => save({ notificationPrefs: { follows: v } })} />
                 <Toggle id="n-email" label="Email me too" hint="Send important updates to your inbox as well as in the app." checked={user.notificationPrefs.email} onChange={(v) => save({ notificationPrefs: { email: v } })} />
               </div>
-              <p className="mt-6 text-[12px] text-slate-500">Account, security and moderation notices are always sent.</p>
+              <p className="mt-6 text-[13.5px] text-slate-500">Account, security and moderation notices are always sent.</p>
             </section>
           )}
           {tab === 'security' && <SecurityTab onLogout={async () => (await logout(), onNavigate('landing'))} />}
@@ -155,8 +155,8 @@ const ProfileTab: React.FC<{ save: (p: Record<string, unknown>, ok?: string) => 
       <div className="flex items-center gap-4">
         <Avatar name={f.name} src={user!.avatarUrl} size={64} />
         <div>
-          <p className="text-[15px] font-medium">{user!.email}</p>
-          <p className="text-[12px] text-slate-500 capitalize">{user!.role} account · joined {timeAgo(user!.createdAt)}</p>
+          <p className="text-[16.5px] font-medium">{user!.email}</p>
+          <p className="text-[13.5px] text-slate-500 capitalize">{user!.role} account · joined {timeAgo(user!.createdAt)}</p>
         </div>
       </div>
       <div className="grid sm:grid-cols-2 gap-5">
@@ -172,7 +172,7 @@ const ProfileTab: React.FC<{ save: (p: Record<string, unknown>, ok?: string) => 
         <textarea id="p-bio" rows={4} className={textareaClass} value={f.bio} onChange={(e) => setF({ ...f, bio: e.target.value })} maxLength={1000} />
       </Field>
       <div>
-        <p className="text-[13px] font-medium mb-2">Interests</p>
+        <p className="text-[14.5px] font-medium mb-2">Interests</p>
         <div className="flex flex-wrap gap-2">
           {Object.entries(TOPIC_LABELS).map(([k, l]) => (
             <Chip key={k} selected={f.interests.includes(k)} onClick={() => toggle('interests', k)}>
@@ -182,7 +182,7 @@ const ProfileTab: React.FC<{ save: (p: Record<string, unknown>, ok?: string) => 
         </div>
       </div>
       <div>
-        <p className="text-[13px] font-medium mb-2">Goals</p>
+        <p className="text-[14.5px] font-medium mb-2">Goals</p>
         <div className="flex flex-wrap gap-2">
           {Object.entries(GOAL_LABELS).map(([k, l]) => (
             <Chip key={k} selected={f.goals.includes(k)} onClick={() => toggle('goals', k)}>
@@ -256,14 +256,14 @@ const SafetyTab: React.FC = () => {
   };
   const List = ({ title, items, kind }: { title: string; items: { id: string; name: string }[]; kind: 'mute' | 'block' }) => (
     <div className="mt-6">
-      <h3 className="text-[14px] font-medium">{title}</h3>
+      <h3 className="text-[15.5px] font-medium">{title}</h3>
       {items.length === 0 ? (
-        <p className="mt-2 text-[13px] text-slate-500">Nobody yet.</p>
+        <p className="mt-2 text-[14.5px] text-slate-500">Nobody yet.</p>
       ) : (
         <ul className="mt-2 border-t border-stone-200">
           {items.map((u) => (
             <li key={u.id} className="flex items-center justify-between py-3 border-b border-stone-200">
-              <span className="flex items-center gap-3 text-[14px]">
+              <span className="flex items-center gap-3 text-[15.5px]">
                 <Avatar name={u.name} size={32} />
                 {u.name}
               </span>
@@ -279,14 +279,14 @@ const SafetyTab: React.FC = () => {
   return (
     <section>
       <h2 className="font-display text-[24px]">Muted &amp; blocked</h2>
-      <p className="mt-2 text-[13px] text-slate-500">Muting hides someone’s posts from you. Blocking also stops them seeing your posts or replying to you.</p>
+      <p className="mt-2 text-[14.5px] text-slate-500">Muting hides someone’s posts from you. Blocking also stops them seeing your posts or replying to you.</p>
       {data ? (
         <>
           <List title="Muted" items={data.muted} kind="mute" />
           <List title="Blocked" items={data.blocked} kind="block" />
         </>
       ) : (
-        <p className="mt-6 text-[13px] text-slate-500">Loading…</p>
+        <p className="mt-6 text-[14.5px] text-slate-500">Loading…</p>
       )}
     </section>
   );
@@ -322,20 +322,20 @@ const ModerationTab: React.FC = () => {
   return (
     <section>
       <h2 className="font-display text-[24px]">Moderation decisions</h2>
-      <p className="mt-2 text-[13px] text-slate-500">Actions our moderators took on your content or account. You can appeal each decision once.</p>
+      <p className="mt-2 text-[14.5px] text-slate-500">Actions our moderators took on your content or account. You can appeal each decision once.</p>
       {items === null ? (
-        <p className="mt-6 text-[13px] text-slate-500">Loading…</p>
+        <p className="mt-6 text-[14.5px] text-slate-500">Loading…</p>
       ) : items.length === 0 ? (
         <Notice className="mt-6">You have no moderation decisions. Thanks for keeping the community useful.</Notice>
       ) : (
         <ul className="mt-6 space-y-4">
           {items.map((d) => (
             <li key={d.reportId} className="rounded-2xl border border-stone-200 p-5">
-              <p className="text-[14px] font-medium">{label[d.action] ?? d.action}</p>
-              <p className="text-[12px] text-slate-500 mt-0.5">
+              <p className="text-[15.5px] font-medium">{label[d.action] ?? d.action}</p>
+              <p className="text-[13.5px] text-slate-500 mt-0.5">
                 Reason: {d.reason} · {timeAgo(d.decidedAt)}
               </p>
-              <p className="mt-3 text-[13px] leading-relaxed">{d.note}</p>
+              <p className="mt-3 text-[14.5px] leading-relaxed">{d.note}</p>
               {d.appeal ? (
                 <Notice className="mt-4" tone={d.appeal.status === 'overturned' ? 'success' : 'info'}>
                   Appeal {d.appeal.status === 'open' ? 'under review' : d.appeal.status === 'overturned' ? 'successful' : 'not successful'}.
@@ -343,7 +343,7 @@ const ModerationTab: React.FC = () => {
                 </Notice>
               ) : (
                 <div className="mt-4">
-                  <label htmlFor={`ap-${d.reportId}`} className="text-[13px] font-medium">
+                  <label htmlFor={`ap-${d.reportId}`} className="text-[14.5px] font-medium">
                     Appeal this decision
                   </label>
                   <textarea

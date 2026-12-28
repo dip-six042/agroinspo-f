@@ -1,13 +1,15 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
-  Award, BarChart3, BookOpen, Briefcase, CalendarDays, ClipboardCheck, FileSearch, Flag, Handshake, UserSearch, Inbox,
-  LayoutGrid, LifeBuoy, LogOut, Mail, Megaphone, MessagesSquare, Radio, ScrollText, Settings, ShieldCheck, Sprout, Store,
+  Award, CircleUserRound, House, Menu, X, BarChart3, BookOpen, Briefcase, CalendarDays, ClipboardCheck, FileSearch, Flag, Handshake, UserSearch, Inbox,
+  LayoutGrid, LifeBuoy, LogOut, Mail, Megaphone, Radio, ScrollText, Settings, ShieldCheck, Sprout, Store,
   Users, Video, Wallet, type LucideIcon
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import type { Me } from '../lib/api';
 import { Avatar } from './ui';
-import { Rise } from './motion';
+import { useCurrency } from '../context/CurrencyContext';
+import { BrandMark } from './Navbar';
 
 type Item = { icon: LucideIcon; label: string; view: string; badge?: number };
 type Group = { title: string; items: Item[] };
@@ -22,10 +24,10 @@ export function sidebarGroups(user: Me): Group[] {
   const inTeam = role === 'business' || Boolean(user.team?.memberOf);
   const groups: Group[] = [
     {
-      title: 'Home',
+      title: '',
       items: [
-        { icon: LayoutGrid, label: role === 'admin' ? 'Admin console' : 'Dashboard', view: 'portal' },
-        { icon: MessagesSquare, label: 'Community', view: 'community' },
+        { icon: House, label: 'Home', view: 'community' },
+        { icon: LayoutGrid, label: role === 'admin' ? 'Admin console' : 'My dashboard', view: 'portal' },
         { icon: Mail, label: 'Messages', view: 'messages' }
       ]
     }
@@ -135,40 +137,30 @@ function activeView(groups: Group[], current: string) {
   return '';
 }
 
-export const SidebarNav: React.FC<{ currentView: string; onNavigate: (v: string) => void; compact?: boolean }> = ({ currentView, onNavigate, compact }) => {
-  const auth = useAuth();
-  const user = auth.user;
+export const SidebarNav: React.FC<{ currentView: string; onNavigate: (v: string) => void }> = ({ currentView, onNavigate }) => {
+  const { user } = useAuth();
   if (!user) return null;
   const groups = sidebarGroups(user);
   const active = activeView(groups, currentView);
-
   return (
     <nav aria-label="Account" className="flex flex-col gap-5">
       {groups.map((g) => (
-        <div key={g.title}>
-          <p className="px-3 mb-1.5 text-[11px] uppercase tracking-[0.08em] text-slate-400">{g.title}</p>
+        <div key={g.title || 'main'}>
+          {g.title && <p className="px-3.5 mb-1.5 text-[13px] text-white/60">{g.title}</p>}
           <ul className="space-y-0.5">
-            {g.items.map(({ icon: Icon, label, view, badge }, i) => {
+            {g.items.map(({ icon: Icon, label, view, badge }) => {
               const on = active === view;
               return (
                 <li key={view + label}>
-                  <Rise delay={i * 0.04}>
                   <button
                     onClick={() => onNavigate(view)}
                     aria-current={on ? 'page' : undefined}
-                    className={`w-full flex items-center gap-3 px-3 ${compact ? 'h-11' : 'h-10'} rounded-xl text-[13px] text-left transition-colors ${
-                      on ? 'bg-ink text-white' : 'text-slate-600 hover:bg-white hover:text-ink'
-                    }`}
+                    className={`w-full min-h-11 px-3.5 flex items-center gap-3.5 rounded-xl text-[15px] text-left transition-colors ${on ? 'bg-lime text-ink font-semibold' : 'text-white/90 font-medium hover:bg-white/10'}`}
                   >
-                    <Icon className={`w-4 h-4 shrink-0 ${on ? 'text-lime' : ''}`} aria-hidden="true" />
-                    <span className="flex-1 truncate">{label}</span>
-                    {badge ? (
-                      <span className="min-w-5 h-5 px-1.5 rounded-full text-[11px] font-medium inline-flex items-center justify-center bg-lime text-ink">
-                        {badge > 99 ? '99+' : badge}
-                      </span>
-                    ) : null}
+                    <Icon className="w-5 h-5 shrink-0" strokeWidth={1.8} aria-hidden="true" />
+                    <span className="flex-1 min-w-0">{label}</span>
+                    {badge ? <span className="min-w-6 h-6 px-1.5 rounded-full text-[12.5px] font-semibold inline-flex items-center justify-center bg-lime text-ink">{badge > 99 ? '99+' : badge}</span> : null}
                   </button>
-                  </Rise>
                 </li>
               );
             })}
@@ -179,39 +171,128 @@ export const SidebarNav: React.FC<{ currentView: string; onNavigate: (v: string)
   );
 };
 
-/** Left sidebar shown on every signed-in page (desktop). On smaller screens the same links live in the top menu. */
-export const Sidebar: React.FC<{ currentView: string; onNavigate: (v: string) => void }> = ({ currentView, onNavigate }) => {
-  const auth = useAuth();
-  const user = auth.user;
+const Brand: React.FC<{ onClick: () => void; rail?: boolean }> = ({ onClick, rail }) => (
+  <button onClick={onClick} aria-label="Agro Inspo front page" className="min-h-11 flex items-center gap-2.5 text-white">
+    <BrandMark className="w-[30px] h-[30px] text-lime" />
+    {!rail && <span className="font-display text-[19px] tracking-[-0.02em]">Agro Inspo</span>}
+  </button>
+);
+
+const RAIL: Item[] = [
+  { icon: House, label: 'Home', view: 'community' }, { icon: Mail, label: 'Messages', view: 'messages' }, { icon: Video, label: 'Experts', view: 'specialists' },
+  { icon: Briefcase, label: 'Jobs', view: 'jobs' }, { icon: CalendarDays, label: 'Events', view: 'events' }, { icon: Store, label: 'Suppliers', view: 'suppliers' },
+  { icon: BookOpen, label: 'Bookstore', view: 'books' }
+];
+const isOn = (current: string, view: string) => current.split(':')[0] === view;
+
+interface MenuProps { currentView: string; onNavigate: (v: string) => void; onMenu: () => void }
+
+/** Green menu on the left: every link on a laptop, the main ones (plus More) on a tablet. */
+export const Sidebar: React.FC<MenuProps> = ({ currentView, onNavigate, onMenu }) => {
+  const { user } = useAuth();
   if (!user) return null;
   return (
-    <aside className="hidden lg:block w-64 shrink-0 border-r border-stone-200/80 bg-mist/40">
-      <div className="h-full overflow-y-auto px-3 py-6 flex flex-col">
-        <button
-          onClick={() => onNavigate('settings')}
-          className="flex items-center gap-3 px-3 py-3 mb-5 rounded-2xl bg-white border border-stone-200 text-left hover:border-ink transition-colors"
-        >
-          <Avatar name={user.name} src={user.avatarUrl} size={36} className="!bg-lime" />
-          <span className="min-w-0">
-            <span className="block text-[13px] font-medium truncate">{user.name}</span>
-            <span className="block text-[11px] text-slate-500 truncate">
-              {ROLE_LABEL[user.role] ?? user.role}{user.country ? ` · ${user.country}` : ''}
-            </span>
-          </span>
-        </button>
-        <SidebarNav currentView={currentView} onNavigate={onNavigate} />
-        <div className="mt-6 pt-3 border-t border-stone-200/80">
-          <button
-            onClick={async () => {
-              await auth.logout();
-              onNavigate('landing');
-            }}
-            className="w-full flex items-center gap-3 px-3 h-10 rounded-xl text-[13px] text-slate-600 hover:bg-white hover:text-ink"
-          >
-            <LogOut className="w-4 h-4" aria-hidden="true" /> Log out
+    <>
+      <aside className="hidden lg:flex w-[248px] shrink-0 bg-ink flex-col">
+        <div className="px-5 pt-[14px] pb-3"><Brand onClick={() => onNavigate('landing')} /></div>
+        <div className="flex-1 min-h-0 overflow-y-auto px-3 pb-6 [scrollbar-color:#526058_transparent]"><SidebarNav currentView={currentView} onNavigate={onNavigate} /></div>
+      </aside>
+      <aside className="hidden md:flex lg:hidden w-[104px] shrink-0 bg-ink flex-col items-center overflow-y-auto px-2.5 pt-[14px] pb-4">
+        <Brand rail onClick={() => onNavigate('landing')} />
+        <nav aria-label="Main" className="mt-3 flex flex-col gap-1">
+          {[...RAIL, { icon: Menu, label: 'More', view: '' }].map(({ icon: Icon, label, view }) => {
+            const on = Boolean(view) && isOn(currentView, view);
+            return (
+              <button key={label} onClick={() => (view ? onNavigate(view) : onMenu())} aria-current={on ? 'page' : undefined}
+                className={`w-[84px] min-h-[60px] rounded-xl flex flex-col items-center justify-center gap-1 text-[13px] ${on ? 'bg-lime text-ink font-semibold' : 'text-white/90 font-medium hover:bg-white/10'}`}>
+                <Icon className="w-[22px] h-[22px]" strokeWidth={1.8} aria-hidden="true" />{label}
+              </button>
+            );
+          })}
+        </nav>
+      </aside>
+    </>
+  );
+};
+
+/** Tabs along the bottom of a phone. "Me" opens the full menu. */
+export const BottomTabs: React.FC<MenuProps> = ({ currentView, onNavigate, onMenu }) => {
+  const tabs: Item[] = [RAIL[0], RAIL[2], RAIL[3], RAIL[4], { icon: CircleUserRound, label: 'Me', view: '' }];
+  const main = tabs.some((t) => t.view && isOn(currentView, t.view));
+  return (
+    <nav aria-label="Main" className="md:hidden shrink-0 border-t border-stone-200 bg-white px-1.5 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] flex">
+      {tabs.map(({ icon: Icon, label, view }) => {
+        const on = view ? isOn(currentView, view) : !main;
+        return (
+          <button key={label} onClick={() => (view ? onNavigate(view) : onMenu())} aria-current={on && view ? 'page' : undefined} aria-haspopup={view ? undefined : 'dialog'}
+            className={`flex-1 min-w-0 min-h-14 flex flex-col items-center justify-center gap-1 text-[13px] ${on ? 'font-semibold text-ink' : 'font-medium text-slate-500'}`}>
+            <span className={`w-[52px] h-[30px] rounded-[11px] inline-flex items-center justify-center ${on ? 'bg-lime' : ''}`}><Icon className="w-[21px] h-[21px]" strokeWidth={1.8} aria-hidden="true" /></span>
+            {label}
           </button>
-        </div>
-      </div>
-    </aside>
+        );
+      })}
+    </nav>
+  );
+};
+
+export const CurrencySwitch: React.FC = () => {
+  const { currency, setCurrency } = useCurrency();
+  return (
+    <div role="group" aria-label="Show prices in" className="inline-flex p-1 rounded-xl border border-current/25 text-[14px] font-medium">
+      {(['NGN', 'USD'] as const).map((c) => (
+        <button key={c} onClick={() => setCurrency(c)} aria-pressed={currency === c} className={`min-h-9 px-3.5 rounded-[10px] ${currency === c ? 'bg-lime text-ink' : ''}`}>{c === 'NGN' ? '₦ Naira' : '$ Dollar'}</button>
+      ))}
+    </div>
+  );
+};
+
+/** The full account menu: every page this member can open, plus currency and log out. */
+export const MemberMenu: React.FC<{ open: boolean; onClose: () => void; currentView: string; onNavigate: (v: string) => void }> = ({ open, onClose, currentView, onNavigate }) => {
+  const auth = useAuth();
+  const user = auth.user;
+  const closeRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const before = document.activeElement as HTMLElement | null;
+    closeRef.current?.focus();
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      before?.focus?.();
+    };
+  }, [open]);
+  const go = (v: string) => {
+    onClose();
+    onNavigate(v);
+  };
+  return (
+    <AnimatePresence>
+      {open && user && (
+        <motion.div className="fixed inset-0 z-50 bg-black/45 flex justify-end" onClick={onClose} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.18 }}>
+          <motion.div role="dialog" aria-modal="true" aria-label="Menu" onClick={(e) => e.stopPropagation()}
+            initial={{ x: 40 }} animate={{ x: 0 }} exit={{ x: 40 }} transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+            className="w-full max-w-[360px] h-full overflow-y-auto bg-ink text-white px-4 pt-3 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
+            <div className="flex items-center gap-3 pb-4">
+              <button onClick={() => go('settings')} className="flex-1 min-w-0 flex items-center gap-3 p-2 rounded-xl text-left hover:bg-white/10">
+                <Avatar name={user.name} src={user.avatarUrl} size={44} className="!bg-lime" />
+                <span className="min-w-0">
+                  <span className="block text-[16px] font-semibold truncate">{user.name}</span>
+                  <span className="block text-[13.5px] text-white/70 truncate">{ROLE_LABEL[user.role] ?? user.role}{user.country ? ` · ${user.country}` : ''}</span>
+                </span>
+              </button>
+              <button ref={closeRef} onClick={onClose} aria-label="Close menu" className="w-12 h-12 shrink-0 rounded-xl inline-flex items-center justify-center hover:bg-white/10"><X className="w-5 h-5" /></button>
+            </div>
+            <SidebarNav currentView={currentView} onNavigate={go} />
+            <div className="mt-5 pt-5 border-t border-white/15 flex flex-col items-start gap-3">
+              <CurrencySwitch />
+              <button onClick={async () => { onClose(); await auth.logout().catch(() => {}); onNavigate('landing'); }} className="w-full min-h-11 px-3.5 flex items-center gap-3.5 rounded-xl text-[15px] font-medium hover:bg-white/10">
+                <LogOut className="w-5 h-5" strokeWidth={1.8} aria-hidden="true" /> Log out
+              </button>
+            </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 };

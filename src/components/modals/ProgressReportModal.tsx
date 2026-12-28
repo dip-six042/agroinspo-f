@@ -22,7 +22,7 @@ export const ProgressReportModal: React.FC<ProgressReportModalProps> = ({ report
               <span className="font-display font-medium text-base text-slate-900">
                 Verified Progress Report #{report.id}
               </span>
-              <span className="px-2 py-0.5 rounded text-[11px] font-medium bg-emerald-100 text-emerald-800 border border-emerald-200">
+              <span className="px-2 py-0.5 rounded text-[12.5px] font-medium bg-emerald-100 text-emerald-800 border border-emerald-200">
                 On Track · 65% Completed
               </span>
             </div>
@@ -69,7 +69,7 @@ export const ProgressReportModal: React.FC<ProgressReportModalProps> = ({ report
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
               {report.productionMetrics.map((metric, i) => (
                 <div key={i} className="p-3 rounded-xl bg-white border border-stone-200 shadow-xs">
-                  <span className="text-[11px] text-slate-500 block truncate">{metric.label}</span>
+                  <span className="text-[12.5px] text-slate-500 block truncate">{metric.label}</span>
                   <div className="flex items-baseline gap-1 mt-1">
                     <span className="text-lg font-semibold font-mono-numbers text-slate-900">
                       {metric.value}
@@ -103,14 +103,14 @@ export const ProgressReportModal: React.FC<ProgressReportModalProps> = ({ report
                 <div key={i} className="relative rounded-xl overflow-hidden border border-stone-200 aspect-video group">
                   <img src={img} alt={`Evidence ${i + 1}`} className="w-full h-full object-cover" />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-2.5">
-                    <span className="text-[11px] text-white font-medium drop-shadow">
+                    <span className="text-[12.5px] text-white font-medium drop-shadow">
                       {i === 0 ? 'Planting Block Orthomosaic' : 'Solar Pump Head Pressure Check'}
                     </span>
                   </div>
                 </div>
               ))}
             </div>
-            <p className="text-[11px] text-slate-500 mt-2">
+            <p className="text-[12.5px] text-slate-500 mt-2">
               {report.evidenceNotes}
             </p>
           </div>
@@ -120,7 +120,7 @@ export const ProgressReportModal: React.FC<ProgressReportModalProps> = ({ report
             <ShieldCheck className="w-5 h-5 text-emerald-700 shrink-0 mt-0.5" />
             <div className="text-xs text-emerald-950">
               <span className="font-medium block">Independent Platform Compliance Verification</span>
-              <p className="text-[11px] text-emerald-800 mt-0.5">
+              <p className="text-[12.5px] text-emerald-800 mt-0.5">
                 Report examined, geolocated, and formally signed off by {report.approvedBy} on {report.submittedAt}.
               </p>
             </div>

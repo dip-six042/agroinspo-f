@@ -39,7 +39,7 @@ export const EnquiryModal: React.FC<{
     <Modal title={`Contact ${businessName}`} onClose={onClose}>
       {!user ? (
         <>
-          <p className="text-[14px]">Create a free account or log in to contact businesses. Your enquiry goes straight to them and appears in your messages.</p>
+          <p className="text-[15.5px]">Create a free account or log in to contact businesses. Your enquiry goes straight to them and appears in your messages.</p>
           <div className="mt-4 flex gap-2"><Button variant="lime" onClick={() => onNavigate('auth:signup')}>Join free</Button><Button variant="outline" onClick={() => onNavigate('auth:login')}>Log in</Button></div>
         </>
       ) : sentTo ? (
@@ -49,12 +49,12 @@ export const EnquiryModal: React.FC<{
         </>
       ) : (
         <form onSubmit={send} className="space-y-3">
-          {subject && <p className="text-[13px] text-slate-600">About: <span className="font-medium text-ink">{subject}</span></p>}
-          <label htmlFor="enq-msg" className="text-[13px] font-medium">Your message</label>
+          {subject && <p className="text-[14.5px] text-slate-600">About: <span className="font-medium text-ink">{subject}</span></p>}
+          <label htmlFor="enq-msg" className="text-[14.5px] font-medium">Your message</label>
           <textarea id="enq-msg" rows={4} className={textareaClass} value={message} onChange={(e) => setMessage(e.target.value)} placeholder="Quantity, location, when you need it" required minLength={10} />
-          <label htmlFor="enq-phone" className="text-[13px] font-medium">Phone number <span className="font-normal text-slate-500">(optional, shared only with this business)</span></label>
+          <label htmlFor="enq-phone" className="text-[14.5px] font-medium">Phone number <span className="font-normal text-slate-500">(optional, shared only with this business)</span></label>
           <input id="enq-phone" className={inputClass} value={phone} onChange={(e) => setPhone(e.target.value)} inputMode="tel" placeholder="+234" />
-          <p className="text-[11px] text-slate-500">Agree prices and delivery directly with the business. Agro Inspo checks who businesses are, but doesn’t guarantee their products or handle these payments.</p>
+          <p className="text-[12.5px] text-slate-500">Agree prices and delivery directly with the business. Agro Inspo checks who businesses are, but doesn’t guarantee their products or handle these payments.</p>
           {error && <Notice tone="error">{error}</Notice>}
           <Button type="submit" variant="lime" busy={busy}>Send enquiry</Button>
         </form>
@@ -100,14 +100,14 @@ export const SponsoredSlot: React.FC<{ placement: 'feed' | 'events' | 'jobs'; to
       <div className={compact ? '' : 'sm:flex'}>
         {ad.imageUrl && <img src={ad.imageUrl} alt="" className={`object-cover bg-stone-200 ${compact ? 'w-full h-32' : 'w-full h-40 sm:w-48 sm:h-auto shrink-0'}`} loading="lazy" />}
         <div className="p-5 flex-1 min-w-0">
-          <p className="text-[11px] font-medium uppercase tracking-wider text-slate-500">Sponsored · {ad.advertiser.name}</p>
-          <p className="mt-2 text-[15px] font-medium leading-snug">{ad.headline}</p>
-          <p className="mt-1.5 text-[13px] text-slate-600 leading-relaxed">{ad.body}</p>
+          <p className="text-[12.5px] font-medium uppercase tracking-wider text-slate-500">Sponsored · {ad.advertiser.name}</p>
+          <p className="mt-2 text-[16.5px] font-medium leading-snug">{ad.headline}</p>
+          <p className="mt-1.5 text-[14.5px] text-slate-600 leading-relaxed">{ad.body}</p>
           <div className="mt-3 flex flex-wrap items-center gap-2">
             <Button variant="outline" className="h-9" onClick={act}>
               {ad.cta === 'website' ? <>Visit website <ArrowUpRight className="w-3.5 h-3.5" /></> : <><MessageCircle className="w-3.5 h-3.5" /> Enquire</>}
             </Button>
-            <button className="text-[12px] text-slate-500 underline underline-offset-2" onClick={() => onNavigate(ad.advertiser.role === 'specialist' ? `specialists:${ad.advertiser.id}` : `suppliers:${ad.advertiser.id}`)}>About this advertiser</button>
+            <button className="text-[13.5px] text-slate-500 underline underline-offset-2" onClick={() => onNavigate(ad.advertiser.role === 'specialist' ? `specialists:${ad.advertiser.id}` : `suppliers:${ad.advertiser.id}`)}>About this advertiser</button>
           </div>
         </div>
       </div>

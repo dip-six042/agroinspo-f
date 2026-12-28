@@ -65,15 +65,15 @@ export const OpportunitiesView: React.FC = () => {
       <Rise>
       <Kicker>Opportunities · Investment portal</Kicker>
       <div className="mt-4 flex flex-wrap items-center gap-2">
-        <span className="inline-flex items-center gap-2 h-8 px-3 rounded-full bg-ink text-lime text-[12px] font-medium">
+        <span className="inline-flex items-center gap-2 h-8 px-3 rounded-xl bg-ink text-lime text-[13.5px] font-medium">
           <ShieldCheck className="w-3.5 h-3.5" /> Coming soon
         </span>
-        <span className="inline-flex items-center h-8 px-3 rounded-full border border-stone-300 text-[12px]">Join the waiting list</span>
+        <span className="inline-flex items-center h-8 px-3 rounded-xl border border-stone-300 text-[13.5px]">Join the waiting list</span>
       </div>
       <h1 className="mt-5 font-display text-[clamp(1.7rem,3.2vw,2.5rem)] font-normal leading-[1.05] tracking-[-0.03em] max-w-4xl">
-        Agro Inspo Investment Portal — coming soon.
+        Farm investment, coming soon
       </h1>
-      <p className="mt-5 max-w-2xl text-[15px] leading-relaxed text-slate-600">
+      <p className="mt-5 max-w-2xl text-[16.5px] leading-relaxed text-slate-600">
         {portal?.announcement ||
           'Interested in future agricultural investment opportunities in any country? Join the waiting list to hear when the portal is being prepared. Nothing on this page takes money.'}
       </p>
@@ -81,25 +81,25 @@ export const OpportunitiesView: React.FC = () => {
 
       <div className="mt-8 grid lg:grid-cols-2 gap-4">
         <div className="rounded-3xl border border-stone-200 bg-white p-6">
-          <p className="text-[13px] font-medium">When it can open</p>
-          <p className="mt-2 text-[14px] leading-relaxed text-slate-600">
+          <p className="text-[14.5px] font-medium">When it can open</p>
+          <p className="mt-2 text-[15.5px] leading-relaxed text-slate-600">
             The two-year waiting period starts on the official public launch of Agro Inspo, not on the day development began.
             {portal?.officialLaunchAt
               ? ` Launch is recorded as ${dateLabel(portal.officialLaunchAt)}. The earliest planned review date is ${portal.plannedOpenAt ? dateLabel(portal.plannedOpenAt) : 'not calculated yet'}.`
               : ' An administrator has not recorded the official launch date yet, so the two-year clock has not started.'}
           </p>
-          <p className="mt-3 text-[14px] leading-relaxed text-slate-600">
+          <p className="mt-3 text-[15.5px] leading-relaxed text-slate-600">
             Reaching that date does not open the portal. An authorised administrator has to turn investment features on only after the legal, regulatory, financial and operational checks are done.
           </p>
         </div>
-        <div className="rounded-3xl border border-amber-200 bg-amber-50 p-6 text-[14px] leading-relaxed text-amber-950">
+        <div className="rounded-3xl border border-amber-200 bg-amber-50 p-6 text-[15.5px] leading-relaxed text-amber-950">
           Joining this list is not an investment, a reservation, an offer, or a guarantee that you will be able to take part. Agro Inspo is not accepting deposits, subscriptions or funding commitments on this page.
         </div>
       </div>
 
       <div className="mt-10 max-w-xl">
         <h2 className="font-display text-[28px] font-normal tracking-[-0.02em]">Register your interest</h2>
-        <p className="mt-2 text-[13px] text-slate-500">
+        <p className="mt-2 text-[14.5px] text-slate-500">
           We store your name, contact details, sector and location so the team can tell you about the portal. Administrators can see this list. We don’t sell it.
           {form.updatesOptIn ? ' You can opt out of emails below.' : ''}
         </p>
@@ -126,11 +126,11 @@ export const OpportunitiesView: React.FC = () => {
               <Field id="wl-country" label="Country"><input id="wl-country" className={inputClass} value={form.country} onChange={set('country')} required /></Field>
               <Field id="wl-location" label="State or location"><input id="wl-location" className={inputClass} value={form.location} onChange={set('location')} required /></Field>
             </div>
-            <label className="flex items-start gap-3 text-[13px] leading-relaxed">
+            <label className="flex items-start gap-3 text-[14.5px] leading-relaxed">
               <input type="checkbox" className="mt-1" checked={form.updatesOptIn} onChange={set('updatesOptIn')} />
               Email me when Agro Inspo has an approved update about this portal.
             </label>
-            <label className="flex items-start gap-3 text-[13px] leading-relaxed">
+            <label className="flex items-start gap-3 text-[14.5px] leading-relaxed">
               <input type="checkbox" className="mt-1" checked={form.consent} onChange={set('consent')} required />
               I understand that joining is not an investment, reservation, offer or guarantee of access.
             </label>

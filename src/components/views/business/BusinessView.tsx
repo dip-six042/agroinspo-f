@@ -55,7 +55,7 @@ export const BusinessView: React.FC<{ sub?: string; businessId?: string; onNavig
   const reload = () => api.get<MyBusiness>('/me/business').then(setD).catch(() => {});
 
   if (!user) return <div className={`${WRAP} py-20`}><Notice>Log in to manage a business.</Notice></div>;
-  if (!mem) return <div className={`${WRAP} py-20 text-[13px] text-slate-500`}>{error || 'Loading…'}</div>;
+  if (!mem) return <div className={`${WRAP} py-20 text-[14.5px] text-slate-500`}>{error || 'Loading…'}</div>;
 
   const invitesPanel = (
     <InvitesPanel invites={mem.invites} emailVerified={mem.emailVerified}
@@ -87,7 +87,7 @@ export const BusinessView: React.FC<{ sub?: string; businessId?: string; onNavig
           <h1 className="mt-4 font-display text-[clamp(1.7rem,3.2vw,2.35rem)] font-normal leading-[1.05] tracking-[-0.03em]">{user.role === 'specialist' && !isStaff ? 'Adverts & sponsorship' : d?.profile.name || active.name}</h1>
         </div>
         {(mem.businesses.length > 1 || isStaff) && (
-          <div className="flex flex-wrap items-center gap-2 text-[13px]">
+          <div className="flex flex-wrap items-center gap-2 text-[14.5px]">
             <label htmlFor="biz-switch" className="text-slate-600">Working for</label>
             <select id="biz-switch" className={`${selectClass} h-10`} value={active.id} onChange={(e) => onNavigate(`business:${tab}:${e.target.value}`)}>
               {mem.businesses.map((b) => <option key={b.id} value={b.id}>{b.id === user.id ? `${b.name} (you)` : b.name}</option>)}
@@ -99,8 +99,8 @@ export const BusinessView: React.FC<{ sub?: string; businessId?: string; onNavig
           </div>
         )}
       </div>
-      {isStaff && <p className="mt-3 text-[12px] text-slate-500">You’re acting for {active.name}. What you do here is recorded under your name.</p>}
-      <div className="mt-8 flex border-b border-stone-200 gap-6 text-[13px] font-medium overflow-x-auto whitespace-nowrap [scrollbar-width:none]" role="tablist">
+      {isStaff && <p className="mt-3 text-[13.5px] text-slate-500">You’re acting for {active.name}. What you do here is recorded under your name.</p>}
+      <div className="mt-8 flex border-b border-stone-200 gap-6 text-[14.5px] font-medium overflow-x-auto whitespace-nowrap [scrollbar-width:none]" role="tablist">
         {tabs.map((t) => (
           <button key={t.id} role="tab" aria-selected={tab === t.id} onClick={() => go(t.id)} className={`pb-3 ${tab === t.id ? 'text-ink border-b-2 border-ink' : 'text-slate-500 hover:text-ink'}`}>{t.label}</button>
         ))}

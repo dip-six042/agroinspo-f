@@ -16,7 +16,7 @@ const DateBlock: React.FC<{ iso: string }> = ({ iso }) => {
   const d = new Date(iso);
   return (
     <div className="w-14 shrink-0 text-center rounded-2xl bg-mist py-2">
-      <p className="text-[11px] uppercase tracking-wider text-slate-500">{d.toLocaleString('en-NG', { month: 'short' })}</p>
+      <p className="text-[12.5px] uppercase tracking-wider text-slate-500">{d.toLocaleString('en-NG', { month: 'short' })}</p>
       <p className="font-display text-[24px] leading-none mt-0.5 font-mono-numbers">{d.getDate()}</p>
     </div>
   );
@@ -74,13 +74,13 @@ const EventDetail: React.FC<{ event: EventItem; onClose: () => void; onChanged: 
         <Pill>{e.priceNgn ? naira(e.priceNgn) : 'Free'}</Pill>
         {e.recording && <Pill tone="warn">Recorded</Pill>}
       </div>
-      <div className="mt-5 grid sm:grid-cols-3 gap-3 text-[13px]">
+      <div className="mt-5 grid sm:grid-cols-3 gap-3 text-[14.5px]">
         <div className="rounded-2xl bg-mist p-4"><Calendar className="w-4 h-4" /><p className="mt-2 font-medium">{formatEventDate(e.startsAt)}</p><p className="text-slate-500">Your local time</p></div>
         <div className="rounded-2xl bg-mist p-4"><Clock className="w-4 h-4" /><p className="mt-2 font-medium">{e.durationMin} minutes</p><p className="text-slate-500">Live video in your browser</p></div>
         <div className="rounded-2xl bg-mist p-4"><Users className="w-4 h-4" /><p className="mt-2 font-medium font-mono-numbers">{e.registeredCount} registered</p><p className="text-slate-500">{e.spotsLeft === null ? 'No limit' : `${e.spotsLeft} spots left`}</p></div>
       </div>
-      <p className="mt-6 text-[14px] leading-relaxed whitespace-pre-wrap">{e.description}</p>
-      <p className="mt-4 text-[13px] text-slate-600">Hosted by <span className="font-medium text-ink">{e.host.name}</span>{e.host.title ? ` · ${e.host.title}` : ''}{e.speakers ? ` · Speakers: ${e.speakers}` : ''}</p>
+      <p className="mt-6 text-[15.5px] leading-relaxed whitespace-pre-wrap">{e.description}</p>
+      <p className="mt-4 text-[14.5px] text-slate-600">Hosted by <span className="font-medium text-ink">{e.host.name}</span>{e.host.title ? ` · ${e.host.title}` : ''}{e.speakers ? ` · Speakers: ${e.speakers}` : ''}</p>
       {e.recording && <Notice className="mt-4">This session is recorded. You’ll be asked to agree before joining. Replays are available to {e.replayAccess === 'members' ? 'all members' : 'people who registered'}.</Notice>}
 
       {error && <Notice tone="error" className="mt-4">{error}</Notice>}
@@ -95,11 +95,11 @@ const EventDetail: React.FC<{ event: EventItem; onClose: () => void; onChanged: 
           ) : e.status === 'cancelled' ? null : registered ? (
             <>
               {e.canJoin ? <Button variant="lime" onClick={() => onNavigate(`events:room:${e.id}`)}><Video className="w-4 h-4" /> Join the room</Button>
-                : <Pill tone="good" className="h-11 px-5 text-[13px]">You’re registered</Pill>}
+                : <Pill tone="good" className="h-11 px-5 text-[14.5px]">You’re registered</Pill>}
               {!e.priceNgn && <Button variant="ghost" busy={busy} onClick={() => run(() => api.post(`/events/${e.id}/unregister`), 'Registration cancelled.')}>Cancel registration</Button>}
             </>
           ) : e.spotsLeft === 0 ? (
-            <Pill className="h-11 px-5 text-[13px]">This event is full</Pill>
+            <Pill className="h-11 px-5 text-[14.5px]">This event is full</Pill>
           ) : (
             <Button variant="lime" busy={busy} onClick={register}>{e.priceNgn ? `Get a ticket · ${naira(e.priceNgn)}` : 'Register free'}</Button>
           )}
@@ -110,7 +110,7 @@ const EventDetail: React.FC<{ event: EventItem; onClose: () => void; onChanged: 
       {/* Host tools */}
       {e.isHost && (
         <div className="mt-6 rounded-3xl border border-stone-200 p-5">
-          <p className="text-[14px] font-medium">Host tools</p>
+          <p className="text-[15.5px] font-medium">Host tools</p>
           <div className="mt-3 flex flex-wrap gap-2">
             {(e.status === 'scheduled' || e.status === 'live') && (
               <Button variant="lime" className="h-10" onClick={() => onNavigate(`events:room:${e.id}`)}><Video className="w-4 h-4" /> Open the room</Button>
@@ -133,7 +133,7 @@ const EventDetail: React.FC<{ event: EventItem; onClose: () => void; onChanged: 
             </div>
           )}
           {attendees && (
-            <ul className="mt-4 text-[13px] border-t border-stone-100">
+            <ul className="mt-4 text-[14.5px] border-t border-stone-100">
               {attendees.length === 0 && <li className="py-3 text-slate-500">No registrations yet.</li>}
               {attendees.map((a) => (
                 <li key={a.id} className="py-2.5 border-b border-stone-100 flex justify-between gap-3">
@@ -203,13 +203,13 @@ export const EventsView: React.FC<{ sub?: string; id?: string; onNavigate: (v: s
         <div>
           <Kicker>Live sessions & webinars</Kicker>
           <h1 className="mt-4 font-display text-[clamp(1.7rem,3.2vw,2.35rem)] font-normal leading-[1.05] tracking-[-0.03em] max-w-3xl">
-            Consultants and agricultural businesses host live sessions here. Replays stay in the library when recording was agreed.
+            Live talks for farmers
           </h1>
         </div>
         {canHost && <Button variant="ink" onClick={() => onNavigate('events:new')} className="self-start lg:self-auto"><Plus className="w-4 h-4" /> Schedule a webinar</Button>}
       </Rise>
 
-      <div className="mt-8 flex border-b border-stone-200 gap-6 text-[13px] font-medium overflow-x-auto whitespace-nowrap" role="tablist">
+      <div className="mt-8 flex border-b border-stone-200 gap-6 text-[14.5px] font-medium overflow-x-auto whitespace-nowrap" role="tablist">
         {tabs.map((t) => (
           <button key={t.id} role="tab" aria-selected={tab === t.id} onClick={() => setTab(t.id)}
             className={`pb-3 ${tab === t.id ? 'text-ink border-b-2 border-ink' : 'text-slate-500 hover:text-ink'}`}>{t.label}</button>
@@ -217,8 +217,8 @@ export const EventsView: React.FC<{ sub?: string; id?: string; onNavigate: (v: s
       </div>
 
       <form className="mt-6 flex flex-col sm:flex-row gap-3" onSubmit={(e) => { e.preventDefault(); load(); }}>
-        <input className="h-11 flex-1 px-4 rounded-full border border-stone-300 text-[14px]" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search title, host or topic" aria-label="Search webinars" />
-        <select className="h-11 px-4 rounded-full border border-stone-300 text-[14px] bg-white" value={topic} onChange={(e) => setTopic(e.target.value)} aria-label="Category">
+        <input className="h-12 shrink-0 sm:flex-1 min-w-0 px-4 rounded-xl border-[1.5px] border-stone-200 text-[16px]" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search title, host or topic" aria-label="Search webinars" />
+        <select className="h-12 px-4 rounded-xl border-[1.5px] border-stone-200 text-[15.5px] bg-white" value={topic} onChange={(e) => setTopic(e.target.value)} aria-label="Category">
           <option value="">All categories</option>
           {Object.entries(TOPIC_LABELS).map(([k, label]) => <option key={k} value={k}>{label}</option>)}
         </select>
@@ -242,11 +242,11 @@ export const EventsView: React.FC<{ sub?: string; id?: string; onNavigate: (v: s
                 <DateBlock iso={e.startsAt} />
                 <div className="min-w-0">
                   <div className="flex flex-wrap gap-1.5">{statusPill(e)}<Pill>{TOPIC_LABELS[e.topic] ?? e.topic}</Pill></div>
-                  <p className="mt-2 text-[15px] font-medium leading-snug">{e.title}</p>
+                  <p className="mt-2 text-[16.5px] font-medium leading-snug">{e.title}</p>
                 </div>
               </div>
-              <p className="mt-4 text-[13px] text-slate-500 line-clamp-2">{e.description}</p>
-              <div className="mt-auto pt-4 flex flex-wrap items-center justify-between gap-2 text-[12px]">
+              <p className="mt-4 text-[14.5px] text-slate-500 line-clamp-2">{e.description}</p>
+              <div className="mt-auto pt-4 flex flex-wrap items-center justify-between gap-2 text-[13.5px]">
                 <span className="text-slate-600">{e.host.name} · {new Date(e.startsAt).toLocaleTimeString('en-NG', { hour: 'numeric', minute: '2-digit' })}</span>
                 <span className="font-medium font-mono-numbers">
                   {e.myRegistration === 'registered' ? 'Registered' : e.isHost ? 'You’re hosting' : e.priceNgn ? naira(e.priceNgn) : 'Free'}

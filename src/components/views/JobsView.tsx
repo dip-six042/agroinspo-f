@@ -28,22 +28,22 @@ export const JobsView: React.FC<{ sub?: string; id?: string; onNavigate: (v: str
         <div>
           <Kicker>Jobs</Kicker>
           <h1 className="mt-4 font-display text-[clamp(1.7rem,3.2vw,2.35rem)] font-normal leading-[1.05] tracking-[-0.03em] max-w-3xl">
-            Agricultural jobs in every country. Always free to apply.
+            Farm jobs. Always free to apply.
           </h1>
         </div>
         {!user ? (
-          <button onClick={() => onNavigate('auth:signup:enthusiast')} className="self-start lg:self-auto h-11 px-5 rounded-full bg-lime hover:bg-lime-deep text-[13px] font-medium">
+          <button onClick={() => onNavigate('auth:signup:enthusiast')} className="self-start lg:self-auto h-11 px-5 rounded-xl bg-lime hover:bg-lime-deep text-[14.5px] font-medium">
             Create a free jobseeker account
           </button>
         ) : isEmployer && tab === 'browse' ? (
-          <button onClick={() => onNavigate('jobs:new')} className="self-start lg:self-auto h-11 px-5 rounded-full bg-ink text-white text-[13px] font-medium">
+          <button onClick={() => onNavigate('jobs:new')} className="self-start lg:self-auto h-11 px-5 rounded-xl bg-ink text-white text-[14.5px] font-medium">
             Post a job
           </button>
         ) : null}
       </Rise>
 
       {tabs.length > 1 && (
-        <div className="mt-8 flex border-b border-stone-200 gap-6 text-[13px] font-medium overflow-x-auto whitespace-nowrap" role="tablist">
+        <div className="mt-8 flex border-b border-stone-200 gap-6 text-[14.5px] font-medium overflow-x-auto whitespace-nowrap" role="tablist">
           {tabs.map((t) => (
             <button key={t.id} role="tab" aria-selected={tab === t.id} onClick={() => onNavigate(t.view)}
               className={`pb-3 transition-colors ${tab === t.id ? 'text-ink border-b-2 border-ink' : 'text-slate-500 hover:text-ink'}`}>
