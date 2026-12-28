@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { Eye, EyeOff } from 'lucide-react';
 import { initials } from '../lib/api';
 
-export const WRAP = 'max-w-[1320px] mx-auto px-4 sm:px-8 lg:px-12';
+export const WRAP = 'max-w-[1320px] mx-auto px-5 sm:px-7 lg:px-8';
 
 export const Avatar: React.FC<{ name: string; src?: string; size?: number; className?: string }> = ({ name, src, size = 40, className = '' }) =>
   src ? (
@@ -26,22 +26,22 @@ export const Field: React.FC<{
   children: React.ReactNode;
 }> = ({ id, label, hint, error, children }) => (
   <div>
-    <label htmlFor={id} className="block text-[13px] font-medium mb-1.5">
+    <label htmlFor={id} className="block text-[14.5px] font-medium mb-1.5">
       {label}
     </label>
     {children}
     {error ? (
-      <p id={`${id}-error`} className="mt-1.5 text-[12px] text-rose-700">
+      <p id={`${id}-error`} className="mt-1.5 text-[13.5px] text-rose-700">
         {error}
       </p>
     ) : hint ? (
-      <p className="mt-1.5 text-[12px] text-slate-500">{hint}</p>
+      <p className="mt-1.5 text-[13.5px] text-slate-500">{hint}</p>
     ) : null}
   </div>
 );
 
 export const inputClass =
-  'w-full h-11 px-4 rounded-full border border-stone-300 bg-white text-[14px] text-ink placeholder:text-slate-400 focus:outline-none focus:border-ink transition-colors disabled:bg-stone-100';
+  'w-full h-[52px] px-4 rounded-xl border-[1.5px] border-stone-200 bg-white text-[16px] text-ink placeholder:text-slate-400 focus:outline-none focus:border-ink transition-colors disabled:bg-stone-100';
 /** A password field with an eye button that shows or hides what was typed. */
 export const PasswordInput: React.FC<Omit<React.InputHTMLAttributes<HTMLInputElement>, 'type'>> = ({ className = inputClass, ...props }) => {
   const [visible, setVisible] = useState(false);
@@ -54,7 +54,7 @@ export const PasswordInput: React.FC<Omit<React.InputHTMLAttributes<HTMLInputEle
         aria-label={visible ? 'Hide password' : 'Show password'}
         aria-pressed={visible}
         aria-controls={props.id}
-        className="absolute right-1.5 top-1/2 -translate-y-1/2 w-9 h-9 inline-flex items-center justify-center rounded-full text-slate-500 hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-ink"
+        className="absolute right-1.5 top-1/2 -translate-y-1/2 w-11 h-11 inline-flex items-center justify-center rounded-xl text-slate-500 hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-ink"
       >
         {visible ? <EyeOff className="w-4 h-4" aria-hidden="true" /> : <Eye className="w-4 h-4" aria-hidden="true" />}
       </button>
@@ -62,15 +62,15 @@ export const PasswordInput: React.FC<Omit<React.InputHTMLAttributes<HTMLInputEle
   );
 };
 export const textareaClass =
-  'w-full px-4 py-3 rounded-2xl border border-stone-300 bg-white text-[14px] text-ink placeholder:text-slate-400 focus:outline-none focus:border-ink transition-colors resize-y';
+  'w-full px-4 py-3 rounded-2xl border border-stone-300 bg-white text-[15.5px] text-ink placeholder:text-slate-400 focus:outline-none focus:border-ink transition-colors resize-y';
 
 export const Button: React.FC<
   React.ButtonHTMLAttributes<HTMLButtonElement> & { variant?: 'lime' | 'ink' | 'outline' | 'ghost' | 'danger'; busy?: boolean }
 > = ({ variant = 'ink', busy, className = '', children, disabled, ...rest }) => {
   const styles = {
     lime: 'bg-lime hover:bg-lime-deep text-ink',
-    ink: 'bg-ink hover:bg-black text-white',
-    outline: 'border border-stone-300 hover:border-ink text-ink bg-transparent',
+    ink: 'bg-ink hover:bg-ink-soft text-white',
+    outline: 'border-[1.5px] border-ink text-ink hover:bg-mist',
     ghost: 'text-ink hover:bg-stone-100',
     danger: 'bg-rose-700 hover:bg-rose-800 text-white'
   }[variant];
@@ -78,7 +78,7 @@ export const Button: React.FC<
     <button
       {...rest}
       disabled={disabled || busy}
-      className={`inline-flex items-center justify-center gap-2 h-11 px-5 rounded-full text-[13px] font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed ${styles} ${className}`}
+      className={`inline-flex items-center justify-center gap-2 h-12 px-5 rounded-xl text-[15.5px] font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed ${styles} ${className}`}
     >
       {busy && <span className="w-3.5 h-3.5 rounded-full border-2 border-current border-r-transparent animate-spin" aria-hidden="true" />}
       {children}
@@ -97,7 +97,7 @@ export const Notice: React.FC<{ tone?: 'info' | 'error' | 'success'; children: R
     success: 'bg-emerald-50 text-emerald-700 border border-emerald-200'
   }[tone];
   return (
-    <div role={tone === 'error' ? 'alert' : 'status'} className={`rounded-2xl px-4 py-3 text-[13px] leading-relaxed ${styles} ${className}`}>
+    <div role={tone === 'error' ? 'alert' : 'status'} className={`rounded-2xl px-4 py-3 text-[14.5px] leading-relaxed ${styles} ${className}`}>
       {children}
     </div>
   );
@@ -108,8 +108,8 @@ export const Chip: React.FC<{ selected: boolean; onClick: () => void; children: 
     type="button"
     aria-pressed={selected}
     onClick={onClick}
-    className={`h-9 px-4 rounded-full border text-[13px] transition-colors ${
-      selected ? 'bg-lime border-lime text-ink' : 'border-stone-300 hover:border-ink text-ink'
+    className={`min-h-11 px-4 rounded-xl border-[1.5px] text-[15px] font-medium transition-colors ${
+      selected ? 'bg-ink border-ink text-white' : 'border-stone-300 hover:border-ink text-ink'
     }`}
   >
     {children}
@@ -172,7 +172,7 @@ const PILL_TONES = {
   ink: 'bg-ink text-white'
 };
 export const Pill: React.FC<{ tone?: keyof typeof PILL_TONES; children: React.ReactNode; className?: string }> = ({ tone = 'neutral', children, className = '' }) => (
-  <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium whitespace-nowrap ${PILL_TONES[tone]} ${className}`}>{children}</span>
+  <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[12.5px] font-medium whitespace-nowrap ${PILL_TONES[tone]} ${className}`}>{children}</span>
 );
 
 export const Toast: React.FC<{ message: string; onClose: () => void }> = ({ message, onClose }) => {
@@ -181,11 +181,11 @@ export const Toast: React.FC<{ message: string; onClose: () => void }> = ({ mess
     return () => clearTimeout(t);
   }, [message]);
   return (
-    <div role="status" className="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] bg-ink text-white text-[13px] px-5 py-3 rounded-full shadow-xl max-w-[calc(100vw-2rem)]">
+    <div role="status" className="fixed bottom-24 md:bottom-6 left-1/2 -translate-x-1/2 z-[60] bg-ink text-white text-[14.5px] px-5 py-3 rounded-full shadow-xl max-w-[calc(100vw-2rem)]">
       {message}
     </div>
   );
 };
 
 export const naira = (n: number) => `₦\u2002${Math.round(n).toLocaleString('en-NG')}`;
-export const selectClass = 'h-11 px-4 rounded-full border border-stone-300 bg-white text-[14px] focus:outline-none focus:border-ink';
+export const selectClass = 'h-12 px-4 rounded-xl border-[1.5px] border-stone-200 bg-white text-[15.5px] focus:outline-none focus:border-ink';

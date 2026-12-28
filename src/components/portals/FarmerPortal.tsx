@@ -52,7 +52,7 @@ export const FarmerPortal: React.FC<FarmerPortalProps> = ({
           <div>
             <div className="flex items-center gap-2">
               <h1 className="font-display font-normal text-[22px] tracking-[-0.015em] text-ink">{currentUser.name}</h1>
-              <span className="px-2 py-0.5 rounded text-[11px] font-medium bg-amber-50 text-amber-900 border border-amber-200">
+              <span className="px-2 py-0.5 rounded text-[12.5px] font-medium bg-amber-50 text-amber-900 border border-amber-200">
                 {currentUser.verificationBadgeText}
               </span>
             </div>
@@ -81,7 +81,7 @@ export const FarmerPortal: React.FC<FarmerPortalProps> = ({
       </div>
 
       {/* Navigation Tabs */}
-      <div className="flex border-b border-stone-200 gap-6 text-[13px] font-medium overflow-x-auto whitespace-nowrap [scrollbar-width:none]" role="tablist">
+      <div className="flex border-b border-stone-200 gap-6 text-[14.5px] font-medium overflow-x-auto whitespace-nowrap [scrollbar-width:none]" role="tablist">
         <button
           onClick={() => setActiveTab('consultations')}
           className={`pb-3 transition-colors ${
@@ -141,27 +141,27 @@ export const FarmerPortal: React.FC<FarmerPortalProps> = ({
                     />
                     <div>
                       <h4 className="font-medium text-xs text-slate-900">{bk.specialistName}</h4>
-                      <p className="text-[11px] text-slate-500">{bk.specialistTitle}</p>
-                      <div className="flex items-center gap-1.5 text-[11px] text-amber-900 font-mono-numbers mt-0.5">
+                      <p className="text-[12.5px] text-slate-500">{bk.specialistTitle}</p>
+                      <div className="flex items-center gap-1.5 text-[12.5px] text-amber-900 font-mono-numbers mt-0.5">
                         <Calendar className="w-3 h-3" />
                         <span>{bk.scheduledDate} at {bk.scheduledTime}</span>
                       </div>
                     </div>
                   </div>
-                  <span className="px-2 py-0.5 rounded text-[10px] font-semibold uppercase tracking-wider bg-emerald-50 text-emerald-800 border border-emerald-200">
+                  <span className="px-2 py-0.5 rounded text-[12px] font-semibold uppercase tracking-wider bg-emerald-50 text-emerald-800 border border-emerald-200">
                     {bk.status}
                   </span>
                 </div>
 
                 <div className="p-3 bg-stone-50 rounded-xl border border-stone-200/80 text-xs text-slate-700 space-y-1">
-                  <span className="font-medium text-slate-900 block text-[11px] uppercase tracking-wider text-slate-400">
+                  <span className="font-medium text-slate-900 block text-[12.5px] uppercase tracking-wider text-slate-400">
                     Clinical / Agronomic Focus:
                   </span>
                   <p className="leading-relaxed">{bk.objective}</p>
                 </div>
 
                 {bk.sessionNotes && (
-                  <div className="text-[11px] text-slate-600 italic bg-amber-50/50 p-2.5 rounded-lg border border-amber-200/60">
+                  <div className="text-[12.5px] text-slate-600 italic bg-amber-50/50 p-2.5 rounded-lg border border-amber-200/60">
                     <strong>Specialist Notes:</strong> {bk.sessionNotes}
                   </div>
                 )}
@@ -195,7 +195,7 @@ export const FarmerPortal: React.FC<FarmerPortalProps> = ({
                 >
                   <div className="space-y-1">
                     <span className="font-medium text-xs text-slate-900 block truncate">{spec.name}</span>
-                    <span className="text-[11px] text-slate-500 block truncate">{spec.title}</span>
+                    <span className="text-[12.5px] text-slate-500 block truncate">{spec.title}</span>
                     <span className="text-xs font-mono-numbers text-amber-900 font-semibold block pt-1">
                       {formatMoney(spec.hourlyRateNGN)} / 45m
                     </span>
@@ -240,7 +240,7 @@ export const FarmerPortal: React.FC<FarmerPortalProps> = ({
                       <h4 className="font-display font-medium text-base text-slate-900">
                         {report.farmName} — {report.reportingPeriod}
                       </h4>
-                      <span className="px-2 py-0.5 rounded text-[10px] font-semibold uppercase bg-emerald-50 text-emerald-800 border border-emerald-200">
+                      <span className="px-2 py-0.5 rounded text-[12px] font-semibold uppercase bg-emerald-50 text-emerald-800 border border-emerald-200">
                         {report.overallStatus.replace('_', ' ')}
                       </span>
                     </div>
@@ -261,7 +261,7 @@ export const FarmerPortal: React.FC<FarmerPortalProps> = ({
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
                   {report.productionMetrics.map((m, idx) => (
                     <div key={idx} className="p-3 rounded-xl bg-stone-50 border border-stone-200">
-                      <span className="text-[11px] text-slate-500 block">{m.label}</span>
+                      <span className="text-[12.5px] text-slate-500 block">{m.label}</span>
                       <span className="text-base font-semibold font-mono-numbers text-slate-900">
                         {m.value} {m.unit}
                       </span>
@@ -298,19 +298,19 @@ export const FarmerPortal: React.FC<FarmerPortalProps> = ({
             <div className="p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-1">
               <span className="text-slate-400 block font-medium uppercase">Total Acreage</span>
               <span className="text-lg font-semibold font-mono-numbers text-slate-900">120 Hectares</span>
-              <p className="text-[11px] text-slate-500">85 Ha Mechanized Yellow Maize · 35 Ha Cassava</p>
+              <p className="text-[12.5px] text-slate-500">85 Ha Mechanized Yellow Maize · 35 Ha Cassava</p>
             </div>
 
             <div className="p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-1">
               <span className="text-slate-400 block font-medium uppercase">Mechanization</span>
               <span className="text-lg font-semibold text-slate-900">3 Tractors & Implements</span>
-              <p className="text-[11px] text-slate-500">Ploughs, harrows, boom sprayers & ridge planters</p>
+              <p className="text-[12.5px] text-slate-500">Ploughs, harrows, boom sprayers & ridge planters</p>
             </div>
 
             <div className="p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-1">
               <span className="text-slate-400 block font-medium uppercase">Irrigation Source</span>
               <span className="text-lg font-semibold text-slate-900">Solar Deep-Well Drip</span>
-              <p className="text-[11px] text-slate-500">24 cubic meters/hr solar pumping capacity</p>
+              <p className="text-[12.5px] text-slate-500">24 cubic meters/hr solar pumping capacity</p>
             </div>
           </div>
 

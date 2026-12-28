@@ -47,11 +47,11 @@ export const AdminPortal: React.FC<{ tab?: string }> = ({ tab }) => {
         <div className="w-12 h-12 rounded-2xl bg-ink text-lime flex items-center justify-center"><Shield className="w-6 h-6" /></div>
         <div>
           <h1 className="font-display font-normal text-[26px] tracking-[-0.02em] text-ink">Admin console</h1>
-          <p className="text-[12px] text-slate-500">Moderation, money, verification and support. Every action here is recorded in the audit log.</p>
+          <p className="text-[13.5px] text-slate-500">Moderation, money, verification and support. Every action here is recorded in the audit log.</p>
         </div>
       </div>
 
-      <div className="flex border-b border-stone-200 gap-6 text-[13px] font-medium overflow-x-auto whitespace-nowrap [scrollbar-width:none]" role="tablist">
+      <div className="flex border-b border-stone-200 gap-6 text-[14.5px] font-medium overflow-x-auto whitespace-nowrap [scrollbar-width:none]" role="tablist">
         {TABS.map(([id, label]) => (
           <button key={id} role="tab" aria-selected={activeTab === id} onClick={() => setActiveTab(id)}
             className={`pb-3 transition-colors ${activeTab === id ? 'text-ink border-b-2 border-ink' : 'text-slate-500 hover:text-slate-900'}`}>

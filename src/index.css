@@ -1,50 +1,50 @@
 @import "tailwindcss";
+@import '@fontsource-variable/onest';
 
 /*
- * Agro Inspo design tokens — styled after the Farmora reference:
- * neutral off-white canvas, near-black ink, one lime accent, light large type,
- * flat surfaces with hairline borders, generous radii.
+ * Agro Inspo design tokens: forest green, one lime accent, white pages, soft green panels
+ * and the leaf shape from the logo. Font: Onest.
  *
- * The stock Tailwind palettes used throughout the portals (slate, stone, emerald)
- * are remapped here so every screen inherits the same look without per-class edits.
+ * The stock Tailwind palettes used throughout the pages (slate, stone, emerald, sky, purple)
+ * are remapped here so every screen shares the same look without per-class edits.
  */
 @theme {
-  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-display: 'Inter Tight', 'Inter', ui-sans-serif, system-ui, sans-serif;
-  --font-mono: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Onest Variable', 'Onest', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Onest Variable', 'Onest', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'Onest Variable', 'Onest', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   /* Brand */
   --color-lime: #d4f63d;
   --color-lime-deep: #c3e52c;
-  --color-ink: #141414;
-  --color-ink-soft: #1c1c1c;
-  --color-canvas: #fbfbf9;
-  --color-mist: #f1f1ee;
+  --color-ink: #123524;
+  --color-ink-soft: #1c4632;
+  --color-canvas: #ffffff;
+  --color-mist: #f2f5ec;
 
   /* Neutral greys (replaces the blue-tinted slate) */
-  --color-slate-50: #f7f7f5;
-  --color-slate-100: #efefec;
-  --color-slate-200: #e3e3df;
-  --color-slate-300: #cbcbc6;
-  --color-slate-400: #9d9d98;
-  --color-slate-500: #73736e;
-  --color-slate-600: #575753;
-  --color-slate-700: #3d3d3a;
-  --color-slate-800: #262624;
-  --color-slate-900: #161615;
-  --color-slate-950: #0d0d0c;
+  --color-slate-50: #f7f9f3;
+  --color-slate-100: #edf1e7;
+  --color-slate-200: #dde4d9;
+  --color-slate-300: #c3cdbf;
+  --color-slate-400: #66766b;
+  --color-slate-500: #526058;
+  --color-slate-600: #43524a;
+  --color-slate-700: #2f4238;
+  --color-slate-800: #1c4632;
+  --color-slate-900: #123524;
+  --color-slate-950: #0c2518;
 
-  --color-stone-50: #f8f8f6;
-  --color-stone-100: #f1f1ee;
-  --color-stone-200: #e6e6e1;
-  --color-stone-300: #d2d2cc;
-  --color-stone-400: #a3a39d;
-  --color-stone-500: #787873;
-  --color-stone-600: #5a5a56;
-  --color-stone-700: #40403d;
-  --color-stone-800: #292927;
-  --color-stone-900: #181817;
-  --color-stone-950: #0e0e0d;
+  --color-stone-50: #f7f9f3;
+  --color-stone-100: #edf1e7;
+  --color-stone-200: #d5ddd2;
+  --color-stone-300: #bcc8b8;
+  --color-stone-400: #8aa595;
+  --color-stone-500: #526058;
+  --color-stone-600: #43524a;
+  --color-stone-700: #2f4238;
+  --color-stone-800: #1c4632;
+  --color-stone-900: #123524;
+  --color-stone-950: #0c2518;
 
   /* Emerald becomes an olive/lime family that sits with the lime accent */
   --color-emerald-50: #f6fbe3;
@@ -55,9 +55,9 @@
   --color-emerald-500: #86a420;
   --color-emerald-600: #668317;
   --color-emerald-700: #4c6413;
-  --color-emerald-800: #1f1f1d;
-  --color-emerald-900: #0f0f0e;
-  --color-emerald-950: #0a0a09;
+  --color-emerald-800: #1c4632;
+  --color-emerald-900: #123524;
+  --color-emerald-950: #0c2518;
 
   /* Role accents (sky = specialist, purple = business) fold into the single
      lime/olive accent so no screen introduces a second brand colour. */
@@ -69,9 +69,9 @@
   --color-sky-500: #86a420;
   --color-sky-600: #4c6413;
   --color-sky-700: #3a4d0e;
-  --color-sky-800: #1f1f1d;
-  --color-sky-900: #141414;
-  --color-sky-950: #0a0a09;
+  --color-sky-800: #1c4632;
+  --color-sky-900: #123524;
+  --color-sky-950: #0c2518;
 
   --color-purple-50: #f6fbe3;
   --color-purple-100: #ecf6c6;
@@ -80,14 +80,15 @@
   --color-purple-400: #aac838;
   --color-purple-500: #86a420;
   --color-purple-600: #4c6413;
-  --color-purple-700: #1f1f1d;
-  --color-purple-800: #141414;
-  --color-purple-900: #0f0f0e;
-  --color-purple-950: #0a0a09;
+  --color-purple-700: #1c4632;
+  --color-purple-800: #1c4632;
+  --color-purple-900: #123524;
+  --color-purple-950: #0c2518;
 
   /* Radii a touch tighter, shadows near-flat */
-  --radius-2xl: 1rem;
-  --radius-3xl: 1.25rem;
+  --radius-xl: 0.875rem;
+  --radius-2xl: 1.125rem;
+  --radius-3xl: 1.375rem;
   --shadow-xs: 0 0 #0000;
   --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.03);
   --shadow-md: 0 2px 8px -2px rgb(0 0 0 / 0.06);
@@ -106,7 +107,6 @@
     font-family: var(--font-sans);
     background: var(--color-canvas);
     color: var(--color-ink);
-    font-feature-settings: 'cv11', 'ss01';
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -120,13 +120,22 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-ink);
+    outline: 3px solid #7fa51a;
     outline-offset: 2px;
   }
 }
 
 .font-display {
   font-family: var(--font-display);
+  font-weight: 600;
+}
+
+/* Space taken by the top bar, plus the bottom tabs that members get on a phone. */
+:root { --chrome: 4.5rem; }
+@media (max-width: 767px) {
+  .has-tabs { --chrome: 8.75rem; }
+  /* Safari zooms the page when a focused field's text is smaller than 16px. */
+  input, select, textarea { font-size: 16px !important; }
 }
 
 .font-body {

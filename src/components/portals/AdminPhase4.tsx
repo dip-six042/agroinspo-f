@@ -7,7 +7,7 @@ import { Button, inputClass, naira, Notice, Pill, textareaClass } from '../ui';
 const Filter: React.FC<{ value: string; options: [string, string][]; onChange: (v: string) => void }> = ({ value, options, onChange }) => (
   <div className="flex flex-wrap gap-1.5" role="group" aria-label="Filter">
     {options.map(([v, l]) => (
-      <button key={v} onClick={() => onChange(v)} aria-pressed={value === v} className={`h-8 px-3 rounded-full text-[12px] border ${value === v ? 'bg-ink text-white border-ink' : 'border-stone-300 hover:border-ink'}`}>{l}</button>
+      <button key={v} onClick={() => onChange(v)} aria-pressed={value === v} className={`h-8 px-3 rounded-xl text-[13.5px] border ${value === v ? 'bg-ink text-white border-ink' : 'border-stone-300 hover:border-ink'}`}>{l}</button>
     ))}
   </div>
 );
@@ -38,28 +38,28 @@ export const AdminBusinesses: React.FC = () => {
     <div className="space-y-4">
       <Filter value={status} onChange={setStatus} options={[['pending', 'Waiting for checks'], ['verified', 'Verified'], ['rejected', 'Not approved'], ['unverified', 'Not submitted']]} />
       {msg && <Notice tone={msg.tone}>{msg.text}</Notice>}
-      {list?.length === 0 && <p className="text-[13px] text-slate-500">Nothing here.</p>}
+      {list?.length === 0 && <p className="text-[14.5px] text-slate-500">Nothing here.</p>}
       <ul className="space-y-3">
         {list?.map((b) => (
           <li key={b.id} className="rounded-2xl border border-stone-200 bg-white p-5">
             <div className="flex flex-wrap justify-between gap-2">
               <div>
-                <p className="text-[15px] font-medium">{b.legalName || b.accountName}</p>
-                <p className="text-[12px] text-slate-500">Trading as {b.tradingName || '—'} · account {b.accountName} ({b.email})</p>
+                <p className="text-[16.5px] font-medium">{b.legalName || b.accountName}</p>
+                <p className="text-[13.5px] text-slate-500">Trading as {b.tradingName || '—'} · account {b.accountName} ({b.email})</p>
               </div>
-              {b.submittedAt && <span className="text-[12px] text-slate-500">Submitted {new Date(b.submittedAt).toLocaleDateString('en-NG')}</span>}
+              {b.submittedAt && <span className="text-[13.5px] text-slate-500">Submitted {new Date(b.submittedAt).toLocaleDateString('en-NG')}</span>}
             </div>
-            <dl className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1.5 text-[13px]">
+            <dl className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1.5 text-[14.5px]">
               {([['CAC number', b.rcNumber], ['Address', b.address], ['State', b.region], ['Serves', b.serviceArea], ['Authorised contact', `${b.contactName ?? ''}${b.contactRole ? `, ${b.contactRole}` : ''}`], ['Phone', b.phone], ['Website', b.website]] as [string, string | undefined][]).map(([l, v]) => (
                 <div key={l} className="flex gap-2"><dt className="text-slate-500 w-36 shrink-0">{l}</dt><dd className="break-words min-w-0">{v || '—'}</dd></div>
               ))}
             </dl>
             <div className="mt-3 flex flex-wrap gap-2">
-              {b.evidence?.map((e) => <a key={e.fileId} href={`/api/files/${e.fileId}`} className="inline-flex items-center gap-1.5 h-8 px-3 rounded-full border border-stone-300 text-[12px] hover:border-ink"><FileText className="w-3.5 h-3.5" /> {e.label}</a>)}
+              {b.evidence?.map((e) => <a key={e.fileId} href={`/api/files/${e.fileId}`} className="inline-flex items-center gap-1.5 h-8 px-3 rounded-xl border border-stone-300 text-[13.5px] hover:border-ink"><FileText className="w-3.5 h-3.5" /> {e.label}</a>)}
             </div>
             {b.verification.status === 'pending' && (
               <div className="mt-4 rounded-2xl bg-mist p-4 space-y-2">
-                <p className="text-[12px] text-slate-600">Check the CAC public search for the name and number, that the contact is a director or has a letter of authority, and any licence their products need. Write exactly what you checked: it’s shown publicly.</p>
+                <p className="text-[13.5px] text-slate-600">Check the CAC public search for the name and number, that the contact is a director or has a letter of authority, and any licence their products need. Write exactly what you checked: it’s shown publicly.</p>
                 <textarea aria-label="What was checked" rows={2} className={textareaClass} placeholder="e.g. CAC registration RC1234567 confirmed on the CAC public search; director’s ID matched." value={scope[b.id] ?? ''} onChange={(e) => setScope({ ...scope, [b.id]: e.target.value })} />
                 <input aria-label="Reason if not approving" className={inputClass} placeholder="Reason, if not approving (sent to the business)" value={note[b.id] ?? ''} onChange={(e) => setNote({ ...note, [b.id]: e.target.value })} />
                 <div className="flex gap-2">
@@ -70,7 +70,7 @@ export const AdminBusinesses: React.FC = () => {
             )}
             {b.verification.status === 'verified' && (
               <div className="mt-4 space-y-2">
-                <p className="text-[13px]"><span className="text-slate-500">Scope shown publicly:</span> {b.verification.scope}</p>
+                <p className="text-[14.5px]"><span className="text-slate-500">Scope shown publicly:</span> {b.verification.scope}</p>
                 <div className="flex gap-2">
                   <input aria-label="Reason for withdrawing" className={`${inputClass} h-9`} placeholder="Reason, if withdrawing verification" value={note[b.id] ?? ''} onChange={(e) => setNote({ ...note, [b.id]: e.target.value })} />
                   <Button variant="danger" className="h-9 shrink-0" onClick={() => decide(b.id, 'unverified')}>Withdraw</Button>
@@ -116,28 +116,28 @@ export const AdminAds: React.FC = () => {
       {msg && <Notice tone={msg.tone}>{msg.text}</Notice>}
       {status === 'sponsorships' ? (
         <ul className="space-y-2">
-          {sponsorships?.length === 0 && <li className="text-[13px] text-slate-500">No sponsorships yet.</li>}
+          {sponsorships?.length === 0 && <li className="text-[14.5px] text-slate-500">No sponsorships yet.</li>}
           {sponsorships?.map((s) => (
-            <li key={s.id} className="rounded-2xl border border-stone-200 bg-white p-4 text-[13px] flex flex-wrap justify-between gap-3">
-              <span><span className="font-medium">{s.displayName}</span> ({s.business.name}) → {s.event.title}<span className="block text-[12px] text-slate-500">{s.package.name} · {naira(s.package.priceNgn)} · {formatEventDate(s.event.startsAt)} · {s.deliverables.filter((d) => d.done).length}/{s.deliverables.length} delivered</span></span>
+            <li key={s.id} className="rounded-2xl border border-stone-200 bg-white p-4 text-[14.5px] flex flex-wrap justify-between gap-3">
+              <span><span className="font-medium">{s.displayName}</span> ({s.business.name}) → {s.event.title}<span className="block text-[13.5px] text-slate-500">{s.package.name} · {naira(s.package.priceNgn)} · {formatEventDate(s.event.startsAt)} · {s.deliverables.filter((d) => d.done).length}/{s.deliverables.length} delivered</span></span>
               <Pill>{SPONSORSHIP_STATUS_LABELS[s.status]}</Pill>
             </li>
           ))}
         </ul>
       ) : (
         <ul className="space-y-3">
-          {ads?.length === 0 && <li className="text-[13px] text-slate-500">Nothing here.</li>}
+          {ads?.length === 0 && <li className="text-[14.5px] text-slate-500">Nothing here.</li>}
           {ads?.map((a) => (
             <li key={a.id} className="rounded-2xl border border-stone-200 bg-white p-5 grid grid-cols-1 sm:grid-cols-[160px_minmax(0,1fr)] gap-4">
               {a.imageUrl ? <img src={a.imageUrl} alt="" className="w-full sm:w-40 h-28 object-cover rounded-xl" /> : <div className="w-full sm:w-40 h-28 rounded-xl bg-mist" />}
               <div>
                 <div className="flex flex-wrap gap-1.5"><Pill>{AD_STATUS_LABELS[a.status]}</Pill><Pill>{a.placement}</Pill>{a.targetTopic && <Pill>{TOPIC_LABELS[a.targetTopic]}</Pill>}<Pill>{naira(a.priceNgn)}</Pill></div>
-                <p className="mt-2 text-[15px] font-medium">{a.headline}</p>
-                <p className="mt-1 text-[13px] text-slate-700">{a.body}</p>
-                <p className="mt-2 text-[12px] text-slate-500">{a.advertiser.name} · {a.startsOn} to {a.endsOn} · button: {a.cta === 'website' ? a.url : 'enquire'}</p>
-                <p className="text-[12px] text-slate-500">Advertiser checks: {a.advertiserVerification}</p>
+                <p className="mt-2 text-[16.5px] font-medium">{a.headline}</p>
+                <p className="mt-1 text-[14.5px] text-slate-700">{a.body}</p>
+                <p className="mt-2 text-[13.5px] text-slate-500">{a.advertiser.name} · {a.startsOn} to {a.endsOn} · button: {a.cta === 'website' ? a.url : 'enquire'}</p>
+                <p className="text-[13.5px] text-slate-500">Advertiser checks: {a.advertiserVerification}</p>
                 {a.flags && a.flags.length > 0 && <Notice tone="error" className="mt-2">Automatic flags: {a.flags.join('; ')}</Notice>}
-                {a.metrics && a.status !== 'in_review' && <p className="mt-2 text-[12px] text-slate-600">{a.metrics.impressions} impressions · {a.metrics.clicks} clicks · {a.metrics.enquiries} enquiries</p>}
+                {a.metrics && a.status !== 'in_review' && <p className="mt-2 text-[13.5px] text-slate-600">{a.metrics.impressions} impressions · {a.metrics.clicks} clicks · {a.metrics.enquiries} enquiries</p>}
                 {['in_review', 'approved', 'paused'].includes(a.status) && (
                   <div className="mt-3 space-y-2">
                     <input aria-label="Note to the advertiser" className={`${inputClass} h-9`} placeholder="Note to the advertiser (required to send back or suspend)" value={note[a.id] ?? ''} onChange={(e) => setNote({ ...note, [a.id]: e.target.value })} />

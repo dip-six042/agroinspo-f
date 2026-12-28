@@ -44,7 +44,7 @@ export const BusinessPortal: React.FC<BusinessPortalProps> = ({ onPostJobModal, 
           <div>
             <div className="flex items-center gap-2">
               <h1 className="font-display font-normal text-[22px] tracking-[-0.015em] text-ink">{currentUser.name}</h1>
-              <span className="px-2 py-0.5 rounded text-[11px] font-medium bg-purple-50 text-purple-900 border border-purple-200 flex items-center gap-1">
+              <span className="px-2 py-0.5 rounded text-[12.5px] font-medium bg-purple-50 text-purple-900 border border-purple-200 flex items-center gap-1">
                 <ShieldCheck className="w-3.5 h-3.5 text-purple-700" />
                 {currentUser.verificationBadgeText}
               </span>
@@ -78,7 +78,7 @@ export const BusinessPortal: React.FC<BusinessPortalProps> = ({ onPostJobModal, 
       </div>
 
       {/* Navigation Tabs */}
-      <div className="flex border-b border-stone-200 gap-6 text-[13px] font-medium overflow-x-auto whitespace-nowrap [scrollbar-width:none]" role="tablist">
+      <div className="flex border-b border-stone-200 gap-6 text-[14.5px] font-medium overflow-x-auto whitespace-nowrap [scrollbar-width:none]" role="tablist">
         <button
           onClick={() => setActiveTab('campaigns')}
           className={`pb-3 transition-colors ${
@@ -145,7 +145,7 @@ export const BusinessPortal: React.FC<BusinessPortalProps> = ({ onPostJobModal, 
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="text-[10px] uppercase font-semibold tracking-wider px-2 py-0.5 rounded bg-purple-50 text-purple-800 border border-purple-200">
+                      <span className="text-[12px] uppercase font-semibold tracking-wider px-2 py-0.5 rounded bg-purple-50 text-purple-800 border border-purple-200">
                         {camp.status}
                       </span>
                       <h4 className="font-display font-medium text-base text-slate-900">
@@ -160,14 +160,14 @@ export const BusinessPortal: React.FC<BusinessPortalProps> = ({ onPostJobModal, 
                     <span className="text-xs font-mono-numbers font-semibold text-slate-900 block">
                       {formatMoney(camp.budgetDailyNGN)} / day
                     </span>
-                    <span className="text-[11px] text-slate-400">Total Spend: {formatMoney(camp.totalSpendNGN)}</span>
+                    <span className="text-[12.5px] text-slate-400">Total Spend: {formatMoney(camp.totalSpendNGN)}</span>
                   </div>
                 </div>
 
                 {/* Performance Analytics Grid */}
                 <div className="grid grid-cols-3 gap-4 pt-2">
                   <div className="p-3.5 rounded-xl bg-stone-50 border border-stone-200">
-                    <div className="flex items-center gap-1.5 text-slate-500 text-[11px] mb-1">
+                    <div className="flex items-center gap-1.5 text-slate-500 text-[12.5px] mb-1">
                       <Eye className="w-3.5 h-3.5" />
                       <span>Impressions</span>
                     </div>
@@ -177,7 +177,7 @@ export const BusinessPortal: React.FC<BusinessPortalProps> = ({ onPostJobModal, 
                   </div>
 
                   <div className="p-3.5 rounded-xl bg-stone-50 border border-stone-200">
-                    <div className="flex items-center gap-1.5 text-slate-500 text-[11px] mb-1">
+                    <div className="flex items-center gap-1.5 text-slate-500 text-[12.5px] mb-1">
                       <MousePointer className="w-3.5 h-3.5" />
                       <span>Verified Clicks</span>
                     </div>
@@ -187,7 +187,7 @@ export const BusinessPortal: React.FC<BusinessPortalProps> = ({ onPostJobModal, 
                   </div>
 
                   <div className="p-3.5 rounded-xl bg-purple-50 border border-purple-200">
-                    <div className="flex items-center gap-1.5 text-purple-800 text-[11px] mb-1">
+                    <div className="flex items-center gap-1.5 text-purple-800 text-[12.5px] mb-1">
                       <Users className="w-3.5 h-3.5" />
                       <span>Direct Farmer Inquiries</span>
                     </div>
@@ -206,7 +206,7 @@ export const BusinessPortal: React.FC<BusinessPortalProps> = ({ onPostJobModal, 
       {activeTab === 'products' && (
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <div className="bg-white rounded-2xl p-5 border border-stone-200 shadow-xs space-y-3">
-            <span className="text-[10px] uppercase font-semibold text-purple-800 bg-purple-50 px-2 py-0.5 rounded">
+            <span className="text-[12px] uppercase font-semibold text-purple-800 bg-purple-50 px-2 py-0.5 rounded">
               Certified Seed Stock
             </span>
             <h4 className="font-display font-medium text-sm text-slate-900">
@@ -217,12 +217,12 @@ export const BusinessPortal: React.FC<BusinessPortalProps> = ({ onPostJobModal, 
             </p>
             <div className="pt-2 border-t border-stone-100 flex items-center justify-between text-xs">
               <span className="font-mono-numbers font-semibold text-slate-900">{formatMoney(32000)} / 20kg</span>
-              <span className="text-[11px] text-emerald-700 font-medium">In Stock</span>
+              <span className="text-[12.5px] text-emerald-700 font-medium">In Stock</span>
             </div>
           </div>
 
           <div className="bg-white rounded-2xl p-5 border border-stone-200 shadow-xs space-y-3">
-            <span className="text-[10px] uppercase font-semibold text-purple-800 bg-purple-50 px-2 py-0.5 rounded">
+            <span className="text-[12px] uppercase font-semibold text-purple-800 bg-purple-50 px-2 py-0.5 rounded">
               Irrigation Hardware
             </span>
             <h4 className="font-display font-medium text-sm text-slate-900">
@@ -233,12 +233,12 @@ export const BusinessPortal: React.FC<BusinessPortalProps> = ({ onPostJobModal, 
             </p>
             <div className="pt-2 border-t border-stone-100 flex items-center justify-between text-xs">
               <span className="font-mono-numbers font-semibold text-slate-900">{formatMoney(680000)}</span>
-              <span className="text-[11px] text-emerald-700 font-medium">Warranty 2 Yrs</span>
+              <span className="text-[12.5px] text-emerald-700 font-medium">Warranty 2 Yrs</span>
             </div>
           </div>
 
           <div className="bg-white rounded-2xl p-5 border border-stone-200 shadow-xs space-y-3">
-            <span className="text-[10px] uppercase font-semibold text-purple-800 bg-purple-50 px-2 py-0.5 rounded">
+            <span className="text-[12px] uppercase font-semibold text-purple-800 bg-purple-50 px-2 py-0.5 rounded">
               Bio-Stimulant
             </span>
             <h4 className="font-display font-medium text-sm text-slate-900">
@@ -249,7 +249,7 @@ export const BusinessPortal: React.FC<BusinessPortalProps> = ({ onPostJobModal, 
             </p>
             <div className="pt-2 border-t border-stone-100 flex items-center justify-between text-xs">
               <span className="font-mono-numbers font-semibold text-slate-900">{formatMoney(18500)} / Liter</span>
-              <span className="text-[11px] text-emerald-700 font-medium">NAFDAC Reg.</span>
+              <span className="text-[12.5px] text-emerald-700 font-medium">NAFDAC Reg.</span>
             </div>
           </div>
         </div>

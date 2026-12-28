@@ -56,7 +56,7 @@ export const SpecialistPortal: React.FC<SpecialistPortalProps> = ({ onPublishBoo
           <div>
             <div className="flex items-center gap-2">
               <h1 className="font-display font-normal text-[22px] tracking-[-0.015em] text-ink">{currentUser.name}</h1>
-              <span className="px-2 py-0.5 rounded text-[11px] font-medium bg-sky-50 text-sky-900 border border-sky-200">
+              <span className="px-2 py-0.5 rounded text-[12.5px] font-medium bg-sky-50 text-sky-900 border border-sky-200">
                 {currentUser.verificationBadgeText}
               </span>
             </div>
@@ -68,7 +68,7 @@ export const SpecialistPortal: React.FC<SpecialistPortalProps> = ({ onPublishBoo
         {/* Financial Quick Metrics */}
         <div className="flex items-center gap-3 shrink-0">
           <div className="p-3.5 bg-sky-50/70 border border-sky-200 rounded-2xl text-left">
-            <span className="text-[10px] text-slate-500 uppercase tracking-wider block font-medium">
+            <span className="text-[12px] text-slate-500 uppercase tracking-wider block font-medium">
               Available Balance
             </span>
             <span className="text-lg font-semibold font-mono-numbers text-sky-950">
@@ -77,7 +77,7 @@ export const SpecialistPortal: React.FC<SpecialistPortalProps> = ({ onPublishBoo
           </div>
 
           <div className="p-3.5 bg-stone-50 border border-stone-200 rounded-2xl text-left">
-            <span className="text-[10px] text-slate-500 uppercase tracking-wider block font-medium">
+            <span className="text-[12px] text-slate-500 uppercase tracking-wider block font-medium">
               Pending earnings
             </span>
             <span className="text-lg font-semibold font-mono-numbers text-slate-800">
@@ -93,7 +93,7 @@ export const SpecialistPortal: React.FC<SpecialistPortalProps> = ({ onPublishBoo
       </div>
 
       {/* Navigation Tabs */}
-      <div className="flex border-b border-stone-200 gap-6 text-[13px] font-medium overflow-x-auto whitespace-nowrap [scrollbar-width:none]" role="tablist">
+      <div className="flex border-b border-stone-200 gap-6 text-[14.5px] font-medium overflow-x-auto whitespace-nowrap [scrollbar-width:none]" role="tablist">
         <button
           onClick={() => setActiveTab('consultations')}
           className={`pb-3 transition-colors ${
@@ -156,7 +156,7 @@ export const SpecialistPortal: React.FC<SpecialistPortalProps> = ({ onPublishBoo
               >
                 <div className="flex items-start justify-between">
                   <div>
-                    <span className="text-[10px] text-slate-400 uppercase font-medium block">
+                    <span className="text-[12px] text-slate-400 uppercase font-medium block">
                       Client / Farm Owner
                     </span>
                     <h4 className="font-display font-medium text-base text-slate-900">
@@ -168,7 +168,7 @@ export const SpecialistPortal: React.FC<SpecialistPortalProps> = ({ onPublishBoo
                     <span className="text-xs font-mono-numbers font-semibold text-sky-900 block">
                       {formatMoney(bk.feeNGN - bk.platformFeeNGN)}
                     </span>
-                    <span className="text-[10px] text-slate-400">Net Payable</span>
+                    <span className="text-[12px] text-slate-400">Net Payable</span>
                   </div>
                 </div>
 
@@ -180,14 +180,14 @@ export const SpecialistPortal: React.FC<SpecialistPortalProps> = ({ onPublishBoo
                 </div>
 
                 <div className="text-xs text-slate-700 bg-stone-50/50 p-3 rounded-xl border border-stone-200/70 space-y-1">
-                  <span className="font-medium text-slate-900 block text-[11px] uppercase tracking-wider text-slate-400">
+                  <span className="font-medium text-slate-900 block text-[12.5px] uppercase tracking-wider text-slate-400">
                     Client Clinical Objective:
                   </span>
                   <p className="leading-relaxed">{bk.objective}</p>
                 </div>
 
                 <div className="pt-2 border-t border-stone-100 flex items-center justify-between">
-                  <span className="text-[11px] text-slate-500">
+                  <span className="text-[12.5px] text-slate-500">
                     Reference: {bk.id}
                   </span>
                   <button
@@ -245,7 +245,7 @@ export const SpecialistPortal: React.FC<SpecialistPortalProps> = ({ onPublishBoo
                       {entry.isCredit ? '+' : '-'}{formatMoney(entry.amountNGN)}
                     </td>
                     <td className="py-3 px-4 text-right">
-                      <span className="px-2 py-0.5 rounded text-[10px] font-semibold uppercase bg-stone-100 text-slate-700">
+                      <span className="px-2 py-0.5 rounded text-[12px] font-semibold uppercase bg-stone-100 text-slate-700">
                         {entry.status}
                       </span>
                     </td>
@@ -281,7 +281,7 @@ export const SpecialistPortal: React.FC<SpecialistPortalProps> = ({ onPublishBoo
               >
                 <div className="space-y-2">
                   <div className="flex items-start justify-between">
-                    <span className="text-[10px] uppercase font-semibold tracking-wider text-sky-800 bg-sky-50 px-2 py-0.5 rounded">
+                    <span className="text-[12px] uppercase font-semibold tracking-wider text-sky-800 bg-sky-50 px-2 py-0.5 rounded">
                       {bk.category}
                     </span>
                     <span className="text-xs font-mono-numbers font-medium text-slate-900">
@@ -348,7 +348,7 @@ export const SpecialistPortal: React.FC<SpecialistPortalProps> = ({ onPublishBoo
                   required
                 />
               </div>
-              <p className="text-[11px] text-slate-500 mt-1">
+              <p className="text-[12.5px] text-slate-500 mt-1">
                 Net earnings after 10% platform commission: {formatMoney(hourlyRateInput * 0.9)}
               </p>
             </div>

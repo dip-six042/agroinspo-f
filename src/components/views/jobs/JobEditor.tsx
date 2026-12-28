@@ -86,7 +86,7 @@ export const JobEditor: React.FC<{ jobId?: string; onNavigate: (v: string) => vo
 
   return (
     <div className="max-w-3xl">
-      <button onClick={() => onNavigate('jobs:mine')} className="inline-flex items-center gap-2 text-[13px] text-slate-600 hover:text-ink">
+      <button onClick={() => onNavigate('jobs:mine')} className="inline-flex items-center gap-2 text-[14.5px] text-slate-600 hover:text-ink">
         <ArrowLeft className="w-4 h-4" /> My job listings
       </button>
       <div className="mt-6"><Kicker>{step === 'details' ? 'Step 1 of 2 · Job details' : 'Step 2 of 2 · Choose a listing'}</Kicker></div>
@@ -132,7 +132,7 @@ export const JobEditor: React.FC<{ jobId?: string; onNavigate: (v: string) => vo
             </Field>
           </div>
           <fieldset className="grid sm:grid-cols-3 gap-4">
-            <legend className="text-[13px] font-medium mb-1.5 col-span-full">Pay (₦) <span className="font-normal text-slate-500">· listings with pay get more applicants</span></legend>
+            <legend className="text-[14.5px] font-medium mb-1.5 col-span-full">Pay (₦) <span className="font-normal text-slate-500">· listings with pay get more applicants</span></legend>
             <label className="sr-only" htmlFor="j-min">Minimum pay</label>
             <input id="j-min" type="number" min={0} inputMode="numeric" placeholder="Minimum" className={inputClass} value={f.payMin} onChange={set('payMin')} />
             <label className="sr-only" htmlFor="j-max">Maximum pay</label>
@@ -147,11 +147,11 @@ export const JobEditor: React.FC<{ jobId?: string; onNavigate: (v: string) => vo
             <Field id="j-close" label="Closing date"><input id="j-close" type="date" min={minDate} max={maxDate} className={inputClass} value={f.closingDate} onChange={set('closingDate')} required /></Field>
           </div>
           <fieldset>
-            <legend className="text-[13px] font-medium mb-2">How should people apply?</legend>
+            <legend className="text-[14.5px] font-medium mb-2">How should people apply?</legend>
             <div className="flex flex-wrap gap-2">
               {[['platform', 'On Agro Inspo (recommended)'], ['external', 'On our own website']].map(([v, l]) => (
-                <label key={v} className={`flex items-center gap-2 h-10 px-4 rounded-full border text-[13px] cursor-pointer ${f.applyMethod === v ? 'border-ink' : 'border-stone-300'}`}>
-                  <input type="radio" name="apply" value={v} checked={f.applyMethod === v} onChange={set('applyMethod')} className="accent-[#141414]" />{l}
+                <label key={v} className={`flex items-center gap-2 h-10 px-4 rounded-xl border text-[14.5px] cursor-pointer ${f.applyMethod === v ? 'border-ink' : 'border-stone-300'}`}>
+                  <input type="radio" name="apply" value={v} checked={f.applyMethod === v} onChange={set('applyMethod')} className="accent-ink" />{l}
                 </label>
               ))}
             </div>
@@ -170,13 +170,13 @@ export const JobEditor: React.FC<{ jobId?: string; onNavigate: (v: string) => vo
               <button key={p.id} role="radio" aria-checked={plan === p.id} onClick={() => setPlan(p.id)}
                 className={`relative text-left rounded-3xl border p-6 transition-colors ${plan === p.id ? 'border-ink bg-white' : 'border-stone-200 bg-white hover:border-stone-400'}`}>
                 {plan === p.id && <span className="absolute top-4 right-4 w-6 h-6 rounded-full bg-lime flex items-center justify-center"><Check className="w-3.5 h-3.5" /></span>}
-                <p className="text-[15px] font-medium">{p.label}</p>
+                <p className="text-[16.5px] font-medium">{p.label}</p>
                 <p className="mt-3 font-display text-[34px] leading-none font-mono-numbers">{naira(p.priceNgn)}</p>
-                <p className="mt-3 text-[13px] text-slate-500 leading-relaxed">{p.description}</p>
+                <p className="mt-3 text-[14.5px] text-slate-500 leading-relaxed">{p.description}</p>
               </button>
             ))}
           </div>
-          <div className="mt-6 rounded-2xl bg-mist p-5 text-[13px] leading-relaxed text-slate-700">
+          <div className="mt-6 rounded-2xl bg-mist p-5 text-[14.5px] leading-relaxed text-slate-700">
             <p><span className="font-medium text-ink">What happens next:</span> you pay securely through Kora, we review the listing (usually within one working day), and it goes live for {plans.find((p) => p.id === plan)?.days ?? 30} days from approval.</p>
             <p className="mt-2">If we ask for changes, you can edit and resubmit at no extra cost. If we can’t publish it, contact support about a refund.</p>
           </div>

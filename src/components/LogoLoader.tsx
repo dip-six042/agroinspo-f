@@ -34,7 +34,7 @@ export const LogoLoader: React.FC<{ label?: string }> = ({ label = 'Loading' }) 
           transition={{ repeat: Infinity, duration: 1.15, ease: 'linear' }}
         />
         <motion.span
-          className="w-14 h-14 rounded-[18px] bg-[#1c1c1c] flex items-center justify-center"
+          className="w-14 h-14 rounded-[18px] bg-ink-soft flex items-center justify-center"
           animate={reduce ? undefined : { scale: [1, 1.07, 1] }}
           transition={{ repeat: Infinity, duration: 1.6, ease: 'easeInOut' }}
         >

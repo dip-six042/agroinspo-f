@@ -68,7 +68,7 @@ const Card: React.FC<{ title: string; action?: { label: string; onClick: () => v
     <div className="flex items-center justify-between gap-3">
       <h2 className="font-display text-[18px] font-normal tracking-[-0.01em]">{title}</h2>
       {action && (
-        <button onClick={action.onClick} className="inline-flex items-center gap-1 text-[12px] text-slate-500 hover:text-ink">
+        <button onClick={action.onClick} className="inline-flex items-center gap-1 text-[13.5px] text-slate-500 hover:text-ink">
           {action.label} <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
         </button>
       )}
@@ -77,21 +77,21 @@ const Card: React.FC<{ title: string; action?: { label: string; onClick: () => v
   </section>
 );
 
-const Empty: React.FC<{ children: React.ReactNode }> = ({ children }) => <p className="py-6 text-[13px] text-slate-500">{children}</p>;
+const Empty: React.FC<{ children: React.ReactNode }> = ({ children }) => <p className="py-6 text-[14.5px] text-slate-500">{children}</p>;
 
 const Stat: React.FC<{ icon: LucideIcon; label: string; value: string; hint?: string; onClick: () => void; accent?: boolean }> = ({
   icon: Icon, label, value, hint, onClick, accent
 }) => (
   <button
     onClick={onClick}
-    className={`flex flex-col items-start justify-start text-left rounded-3xl p-5 border transition-colors ${accent ? 'bg-ink text-white border-ink hover:bg-ink-soft' : 'bg-white border-stone-200 hover:border-ink'}`}
+    className={`w-full h-full flex flex-col items-start justify-start text-left rounded-3xl p-5 border transition-colors ${accent ? 'bg-ink text-white border-ink hover:bg-ink-soft' : 'bg-white border-stone-200 hover:border-ink'}`}
   >
     <span className={`inline-flex w-9 h-9 rounded-full items-center justify-center ${accent ? 'bg-lime text-ink' : 'bg-mist text-ink'}`}>
       <Icon className="w-4 h-4" aria-hidden="true" />
     </span>
     <span className="mt-4 block font-mono-numbers text-[28px] leading-none tracking-[-0.02em]">{value}</span>
-    <span className={`mt-2 block text-[13px] ${accent ? 'text-white/70' : 'text-slate-500'}`}>{label}</span>
-    {hint && <span className={`mt-0.5 block text-[11px] ${accent ? 'text-white/50' : 'text-slate-400'}`}>{hint}</span>}
+    <span className={`mt-2 block text-[14.5px] ${accent ? 'text-white/70' : 'text-slate-500'}`}>{label}</span>
+    {hint && <span className={`mt-0.5 block text-[12.5px] ${accent ? 'text-white/50' : 'text-slate-400'}`}>{hint}</span>}
   </button>
 );
 
@@ -154,7 +154,7 @@ export const DashboardView: React.FC<{ onNavigate: (v: string) => void }> = ({ o
       {/* Greeting */}
       <Rise className="flex flex-wrap items-end justify-between gap-5">
         <div>
-          <p className="text-[13px] text-slate-500">
+          <p className="text-[14.5px] text-slate-500">
             {new Date().toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' })}
             {user.country ? ` · ${user.country}` : ''}
           </p>
@@ -167,7 +167,7 @@ export const DashboardView: React.FC<{ onNavigate: (v: string) => void }> = ({ o
             <button
               key={view}
               onClick={() => onNavigate(view)}
-              className={`h-11 px-5 rounded-full text-[13px] font-medium transition-colors ${i === 0 ? 'bg-lime hover:bg-lime-deep text-ink' : 'border border-stone-300 hover:border-ink'}`}
+              className={`h-11 px-5 rounded-xl text-[14.5px] font-medium transition-colors ${i === 0 ? 'bg-lime hover:bg-lime-deep text-ink' : 'border border-stone-300 hover:border-ink'}`}
             >
               {label}
             </button>
@@ -178,7 +178,7 @@ export const DashboardView: React.FC<{ onNavigate: (v: string) => void }> = ({ o
       {missing.length > 0 && (
         <button
           onClick={() => onNavigate('settings')}
-          className="mt-6 w-full flex items-center gap-3 rounded-2xl border border-dashed border-stone-300 bg-white/60 px-5 py-3.5 text-left text-[13px] hover:border-ink"
+          className="mt-6 w-full flex items-center gap-3 rounded-2xl border border-dashed border-stone-300 bg-white/60 px-5 py-3.5 text-left text-[14.5px] hover:border-ink"
         >
           <Sparkles className="w-4 h-4 shrink-0" aria-hidden="true" />
           <span className="flex-1">
@@ -207,14 +207,14 @@ export const DashboardView: React.FC<{ onNavigate: (v: string) => void }> = ({ o
                 <li key={a.id}>
                   <button onClick={() => onNavigate(a.go)} className="w-full flex items-center gap-4 py-3 text-left group">
                     <span className="w-14 shrink-0 text-center">
-                      <span className="block text-[11px] uppercase tracking-wide text-slate-400">{new Date(a.when).toLocaleDateString(undefined, { month: 'short' })}</span>
+                      <span className="block text-[12.5px] uppercase tracking-wide text-slate-400">{new Date(a.when).toLocaleDateString(undefined, { month: 'short' })}</span>
                       <span className="block font-display text-[24px] leading-none">{new Date(a.when).getDate()}</span>
                     </span>
                     <span className="min-w-0 flex-1">
-                      <span className="flex items-center gap-2 text-[14px] font-medium truncate group-hover:underline underline-offset-4">
+                      <span className="flex items-center gap-2 text-[15.5px] font-medium truncate group-hover:underline underline-offset-4">
                         <a.icon className="w-3.5 h-3.5 shrink-0 text-slate-500" aria-hidden="true" />{a.title}
                       </span>
-                      <span className="block text-[12px] text-slate-500 truncate">{dayTime(a.when)} · {a.sub}</span>
+                      <span className="block text-[13.5px] text-slate-500 truncate">{dayTime(a.when)} · {a.sub}</span>
                     </span>
                     <Pill tone={a.live ? 'good' : 'neutral'}>{a.tag}</Pill>
                   </button>
@@ -233,9 +233,9 @@ export const DashboardView: React.FC<{ onNavigate: (v: string) => void }> = ({ o
                 <li key={n.id} className="flex gap-3">
                   <span className={`mt-1.5 w-1.5 h-1.5 rounded-full shrink-0 ${n.read ? 'bg-stone-300' : 'bg-ink'}`} />
                   <span className="min-w-0">
-                    <span className={`block text-[13px] ${n.read ? 'text-slate-600' : 'font-medium'}`}>{n.title}</span>
-                    <span className="block text-[12px] text-slate-500 line-clamp-2">{n.body}</span>
-                    <span className="block text-[11px] text-slate-400 mt-0.5">{timeAgo(n.createdAt)}</span>
+                    <span className={`block text-[14.5px] ${n.read ? 'text-slate-600' : 'font-medium'}`}>{n.title}</span>
+                    <span className="block text-[13.5px] text-slate-500 line-clamp-2">{n.body}</span>
+                    <span className="block text-[12.5px] text-slate-400 mt-0.5">{timeAgo(n.createdAt)}</span>
                   </span>
                 </li>
               ))}
@@ -248,7 +248,7 @@ export const DashboardView: React.FC<{ onNavigate: (v: string) => void }> = ({ o
         {/* Role panel */}
         {role === 'specialist' && d.balances && (
           <Card title="Earnings" action={{ label: 'Statement', onClick: () => onNavigate('earnings') }}>
-            <dl className="grid grid-cols-2 gap-4 text-[13px]">
+            <dl className="grid grid-cols-2 gap-4 text-[14.5px]">
               {[
                 ['Earned (gross)', d.balances.grossNgn], ['Platform fee (10%)', d.balances.platformFeesNgn],
                 ['Pending', d.balances.pendingNgn], ['Paid out', d.balances.paidOutNgn]
@@ -268,8 +268,8 @@ export const DashboardView: React.FC<{ onNavigate: (v: string) => void }> = ({ o
                 {d.jobs.slice(0, 4).map((j) => (
                   <li key={j.id} className="py-3 flex items-center justify-between gap-3">
                     <span className="min-w-0">
-                      <span className="block text-[14px] font-medium truncate">{j.title}</span>
-                      <span className="block text-[12px] text-slate-500">{j.applicantCount ?? 0} applicant{j.applicantCount === 1 ? '' : 's'} · {j.location}</span>
+                      <span className="block text-[15.5px] font-medium truncate">{j.title}</span>
+                      <span className="block text-[13.5px] text-slate-500">{j.applicantCount ?? 0} applicant{j.applicantCount === 1 ? '' : 's'} · {j.location}</span>
                     </span>
                     <Pill tone={j.status === 'live' ? 'good' : 'neutral'}>{JOB_STATUS_LABELS[j.status] ?? j.status}</Pill>
                   </li>
@@ -285,8 +285,8 @@ export const DashboardView: React.FC<{ onNavigate: (v: string) => void }> = ({ o
                 {d.applications.slice(0, 4).map((a) => (
                   <li key={a.id} className="py-3 flex items-center justify-between gap-3">
                     <span className="min-w-0">
-                      <span className="block text-[14px] font-medium truncate">{a.title}</span>
-                      <span className="block text-[12px] text-slate-500">{a.employer} · {timeAgo(a.createdAt)}</span>
+                      <span className="block text-[15.5px] font-medium truncate">{a.title}</span>
+                      <span className="block text-[13.5px] text-slate-500">{a.employer} · {timeAgo(a.createdAt)}</span>
                     </span>
                     <Pill>{APPLICATION_STATUS_LABELS[a.status] ?? a.status}</Pill>
                   </li>
@@ -302,8 +302,8 @@ export const DashboardView: React.FC<{ onNavigate: (v: string) => void }> = ({ o
                 {d.leads.slice(0, 4).map((l) => (
                   <li key={l.id} className="py-3 flex items-center justify-between gap-3">
                     <span className="min-w-0">
-                      <span className="block text-[14px] font-medium truncate">{l.from.name}</span>
-                      <span className="block text-[12px] text-slate-500 truncate">{l.source.label} · {timeAgo(l.createdAt)}</span>
+                      <span className="block text-[15.5px] font-medium truncate">{l.from.name}</span>
+                      <span className="block text-[13.5px] text-slate-500 truncate">{l.source.label} · {timeAgo(l.createdAt)}</span>
                     </span>
                     <Pill tone={l.status === 'new' ? 'warn' : 'neutral'}>{l.status}</Pill>
                   </li>
@@ -320,10 +320,10 @@ export const DashboardView: React.FC<{ onNavigate: (v: string) => void }> = ({ o
               {d.posts.map((p) => (
                 <li key={p.id}>
                   <button onClick={() => onNavigate('community')} className="w-full text-left group">
-                    <span className="flex items-center gap-2 text-[12px] text-slate-500">
+                    <span className="flex items-center gap-2 text-[13.5px] text-slate-500">
                       <span className="font-medium text-ink">{p.author.name}</span> · {TOPIC_LABELS[p.topic] ?? p.topic} · {timeAgo(p.createdAt)}
                     </span>
-                    <span className="mt-1 block text-[13px] text-slate-700 line-clamp-2 group-hover:text-ink">{p.body}</span>
+                    <span className="mt-1 block text-[14.5px] text-slate-700 line-clamp-2 group-hover:text-ink">{p.body}</span>
                   </button>
                 </li>
               ))}
@@ -334,8 +334,8 @@ export const DashboardView: React.FC<{ onNavigate: (v: string) => void }> = ({ o
         {/* Explore nudge for members without a role panel above */}
         {role === 'specialist' ? null : role === 'enthusiast' && (
           <Card title="Get advice from an expert">
-            <p className="text-[13px] text-slate-600">Agronomists, vets and engineers from every country. See their rates first, then meet by video or audio.</p>
-            <button onClick={() => onNavigate('specialists')} className="mt-4 inline-flex items-center gap-2 h-10 px-4 rounded-full bg-ink text-white text-[13px]">
+            <p className="text-[14.5px] text-slate-600">Agronomists, vets and engineers from every country. See their rates first, then meet by video or audio.</p>
+            <button onClick={() => onNavigate('specialists')} className="mt-4 inline-flex items-center gap-2 h-10 px-4 rounded-xl bg-ink text-white text-[14.5px]">
               <UserSearch className="w-4 h-4" aria-hidden="true" /> Find an expert
             </button>
           </Card>

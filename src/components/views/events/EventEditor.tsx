@@ -57,12 +57,12 @@ export const EventEditor: React.FC<{ eventId?: string; onNavigate: (v: string) =
 
   return (
     <div className="max-w-3xl">
-      <button onClick={() => onNavigate('events:hosting')} className="inline-flex items-center gap-2 text-[13px] text-slate-600 hover:text-ink">
+      <button onClick={() => onNavigate('events:hosting')} className="inline-flex items-center gap-2 text-[14.5px] text-slate-600 hover:text-ink">
         <ArrowLeft className="w-4 h-4" /> Events you’re hosting
       </button>
       <div className="mt-6"><Kicker>Host</Kicker></div>
       <h1 className="mt-3 font-display text-[30px] sm:text-[40px] font-normal leading-[1.1] tracking-[-0.02em]">{eventId ? 'Edit webinar' : 'Schedule a webinar'}</h1>
-      <p className="mt-3 text-[13px] text-slate-500">Agricultural consultants and businesses can host. Set a capacity if the session is only for registered people. Recording asks everyone to agree before they join.</p>
+      <p className="mt-3 text-[14.5px] text-slate-500">Agricultural consultants and businesses can host. Set a capacity if the session is only for registered people. Recording asks everyone to agree before they join.</p>
       <div className="mt-5"><EmailVerifyBanner /></div>
       <form onSubmit={submit} className="mt-8 space-y-5">
         <Field id="ev-title" label="Title"><input id="ev-title" className={inputClass} value={f.title} onChange={set('title')} maxLength={140} required /></Field>
@@ -89,13 +89,13 @@ export const EventEditor: React.FC<{ eventId?: string; onNavigate: (v: string) =
           <input id="ev-price" type="number" min={0} step={100} className={inputClass} value={f.priceNgn} onChange={set('priceNgn')} />
         </Field>
         <div className="rounded-2xl bg-mist p-5 space-y-3">
-          <label className="flex items-start gap-3 text-[13px]">
-            <input type="checkbox" className="mt-1 w-4 h-4 accent-[#141414]" checked={f.recording} onChange={(e) => setF({ ...f, recording: e.target.checked })} />
+          <label className="flex items-start gap-3 text-[14.5px]">
+            <input type="checkbox" className="mt-1 w-4 h-4 accent-ink" checked={f.recording} onChange={(e) => setF({ ...f, recording: e.target.checked })} />
             <span><span className="font-medium">Record this event</span> · attendees are told before they join and must agree. You can publish a replay afterwards.</span>
           </label>
           {f.recording && (
             <div className="pl-7">
-              <label htmlFor="ev-replay-access" className="text-[13px] font-medium">Who can watch the replay</label>
+              <label htmlFor="ev-replay-access" className="text-[14.5px] font-medium">Who can watch the replay</label>
               <select id="ev-replay-access" className={`${selectClass} w-full mt-1.5`} value={f.replayAccess} onChange={set('replayAccess')}>
                 <option value="registrants">People who registered{Number(f.priceNgn) > 0 ? ' (ticket holders)' : ''}</option>
                 <option value="members">All signed-in members</option>

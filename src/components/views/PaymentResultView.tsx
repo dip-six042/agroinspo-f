@@ -58,14 +58,14 @@ export const PaymentResultView: React.FC<{ reference: string; onNavigate: (v: st
           {ok ? 'Payment received' : failed ? 'Payment didn’t go through' : s === 'under_review' ? 'We’re checking this payment' : 'Confirming your payment…'}
         </h1>
         {payment && (
-          <dl className="mt-6 text-left text-[13px] divide-y divide-stone-100 border-y border-stone-100">
+          <dl className="mt-6 text-left text-[14.5px] divide-y divide-stone-100 border-y border-stone-100">
             <div className="flex justify-between gap-4 py-2.5"><dt className="text-slate-500">For</dt><dd className="text-right">{payment.description}</dd></div>
             <div className="flex justify-between gap-4 py-2.5"><dt className="text-slate-500">Amount</dt><dd className="font-mono-numbers">{naira(payment.amountNgn)}</dd></div>
             <div className="flex justify-between gap-4 py-2.5"><dt className="text-slate-500">Reference</dt><dd className="font-mono-numbers break-all">{payment.reference}</dd></div>
             {payment.paidAt && <div className="flex justify-between gap-4 py-2.5"><dt className="text-slate-500">Paid</dt><dd>{new Date(payment.paidAt).toLocaleString('en-NG')}</dd></div>}
           </dl>
         )}
-        <p className="mt-5 text-[13px] text-slate-500 leading-relaxed">
+        <p className="mt-5 text-[14.5px] text-slate-500 leading-relaxed">
           {ok && payment?.purpose === 'job_listing' && 'Your listing is now in review. We’ll notify you when it’s live.'}
           {ok && payment?.purpose === 'event_ticket' && 'Your ticket is confirmed. We’ll remind you a day and an hour before.'}
           {ok && payment?.purpose === 'consultation' && 'Your consultation is booked. We’ll remind you an hour before, and the call room opens 10 minutes before the start.'}

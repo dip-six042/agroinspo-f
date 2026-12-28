@@ -82,7 +82,7 @@ export const AdminInvestment: React.FC = () => {
     <div className="space-y-8">
       <div>
         <h2 className="font-display text-[22px] font-normal tracking-[-0.02em]">Investment portal</h2>
-        <p className="mt-1 text-[13px] text-slate-500">
+        <p className="mt-1 text-[14.5px] text-slate-500">
           Waiting list only. {portal?.acceptingFunds ? 'Funding is open.' : 'Funding is off, including after the planned date, until you explicitly mark the portal ready. This release still has no checkout.'}
           {portal?.plannedOpenAt ? ` Earliest review date: ${new Date(portal.plannedOpenAt).toLocaleDateString('en-NG', { day: 'numeric', month: 'long', year: 'numeric' })}.` : ' Set the official launch date to calculate the two-year mark.'}
         </p>
@@ -106,12 +106,12 @@ export const AdminInvestment: React.FC = () => {
         <Field id="inv-copy" label="Public announcement">
           <textarea id="inv-copy" rows={4} className={textareaClass} value={announcement} onChange={(e) => setAnnouncement(e.target.value)} />
         </Field>
-        <label className="flex items-start gap-3 text-[13px]">
+        <label className="flex items-start gap-3 text-[14.5px]">
           <input type="checkbox" className="mt-1" checked={ready} onChange={(e) => setReady(e.target.checked)} />
           Mark the portal ready for a later activation review. This does not accept funds.
         </label>
         {ready && (
-          <label className="flex items-start gap-3 text-[13px]">
+          <label className="flex items-start gap-3 text-[14.5px]">
             <input type="checkbox" className="mt-1" checked={confirmed} onChange={(e) => setConfirmed(e.target.checked)} />
             The legal, regulatory, financial and operational checks for this stage are complete.
           </label>
@@ -123,7 +123,7 @@ export const AdminInvestment: React.FC = () => {
         e.preventDefault();
         run(() => api.post('/admin/investment/updates', { subject, message }), 'Update sent to people who opted in.');
       }}>
-        <h3 className="text-[15px] font-medium">Email people who asked for updates</h3>
+        <h3 className="text-[16.5px] font-medium">Email people who asked for updates</h3>
         <Field id="inv-subject" label="Subject"><input id="inv-subject" className={inputClass} value={subject} onChange={(e) => setSubject(e.target.value)} /></Field>
         <Field id="inv-message" label="Message"><textarea id="inv-message" rows={4} className={textareaClass} value={message} onChange={(e) => setMessage(e.target.value)} /></Field>
         <Button type="submit" variant="outline" busy={busy}>Send update</Button>
@@ -143,7 +143,7 @@ export const AdminInvestment: React.FC = () => {
       </div>
 
       <div className="overflow-x-auto rounded-3xl border border-stone-200 bg-white">
-        <table className="w-full text-left text-[13px]">
+        <table className="w-full text-left text-[14.5px]">
           <thead className="text-slate-500 border-b border-stone-200">
             <tr>
               <th className="px-4 py-3 font-medium">Name</th>

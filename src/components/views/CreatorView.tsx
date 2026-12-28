@@ -61,8 +61,8 @@ export const CreatorView: React.FC<{ onNavigate: (v: string) => void }> = ({ onN
     <div className={`${WRAP} py-8 sm:py-10 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_340px] gap-10`}>
       <div>
         <Kicker>Creator screening</Kicker>
-        <h1 className="mt-4 font-display text-[clamp(1.7rem,3.2vw,2.35rem)] font-normal leading-[1.05] tracking-[-0.03em]">Publish articles and books on a topic you know.</h1>
-        <p className="mt-4 text-[15px] text-slate-600 max-w-2xl leading-relaxed">
+        <h1 className="mt-4 font-display text-[clamp(1.7rem,3.2vw,2.35rem)] font-normal leading-[1.05] tracking-[-0.03em]">Write about what you know</h1>
+        <p className="mt-4 text-[16.5px] text-slate-600 max-w-2xl leading-relaxed">
           Pick one topic, answer a short knowledge check and send a writing sample. A reviewer reads every sample. If approved, you get a screened-creator badge for that topic and can publish long-form articles and books on it.
         </p>
         <Notice className="mt-5">Passing is a check of basic knowledge and honest practice. It isn’t a licence, degree or professional accreditation, and your badge will say so.</Notice>
@@ -72,12 +72,12 @@ export const CreatorView: React.FC<{ onNavigate: (v: string) => void }> = ({ onN
             {result.status === 'pending' ? (
               <>
                 <p className="text-[18px] font-medium">You passed: {result.correct} of {result.total} correct.</p>
-                <p className="mt-2 text-[14px] text-slate-600">Your sample is with a reviewer. We’ll notify you when there’s a decision, usually within 3 working days.</p>
+                <p className="mt-2 text-[15.5px] text-slate-600">Your sample is with a reviewer. We’ll notify you when there’s a decision, usually within 3 working days.</p>
               </>
             ) : (
               <>
                 <p className="text-[18px] font-medium">You scored {result.score}%. The pass mark is {result.passPct}%.</p>
-                <p className="mt-2 text-[14px] text-slate-600">You can take the check again for this topic in 7 days. Your sample is saved with the application.</p>
+                <p className="mt-2 text-[15.5px] text-slate-600">You can take the check again for this topic in 7 days. Your sample is saved with the application.</p>
               </>
             )}
             <Button className="mt-4" variant="outline" onClick={() => (setTopic(''), setResult(null))}>Done</Button>
@@ -85,7 +85,7 @@ export const CreatorView: React.FC<{ onNavigate: (v: string) => void }> = ({ onN
         ) : (
           <form onSubmit={submit} className="mt-8 space-y-8">
             <div>
-              <label htmlFor="cr-topic" className="text-[13px] font-medium">Topic</label>
+              <label htmlFor="cr-topic" className="text-[14.5px] font-medium">Topic</label>
               <select id="cr-topic" className={`${selectClass} mt-1.5 w-full sm:w-80 block`} value={topic} onChange={(e) => setTopic(e.target.value)}>
                 <option value="">Choose a topic</option>
                 {Object.entries(TOPIC_LABELS).map(([k, l]) => <option key={k} value={k} disabled={approved.has(k)}>{l}{approved.has(k) ? ' (approved)' : ''}</option>)}
@@ -98,11 +98,11 @@ export const CreatorView: React.FC<{ onNavigate: (v: string) => void }> = ({ onN
                   {quiz.questions.map((q, i) => (
                     <li key={q.id}>
                       <fieldset>
-                        <legend className="text-[14px] font-medium">{i + 1}. {q.q}</legend>
+                        <legend className="text-[15.5px] font-medium">{i + 1}. {q.q}</legend>
                         <div className="mt-2 space-y-1.5">
                           {q.options.map((o, oi) => (
-                            <label key={oi} className={`flex items-start gap-3 rounded-2xl border px-4 py-3 text-[13px] cursor-pointer ${answers[q.id] === oi ? 'border-ink bg-mist' : 'border-stone-200 hover:border-stone-400'}`}>
-                              <input type="radio" name={q.id} className="mt-0.5 accent-[#141414]" checked={answers[q.id] === oi} onChange={() => setAnswers({ ...answers, [q.id]: oi })} />
+                            <label key={oi} className={`flex items-start gap-3 rounded-2xl border px-4 py-3 text-[14.5px] cursor-pointer ${answers[q.id] === oi ? 'border-ink bg-mist' : 'border-stone-200 hover:border-stone-400'}`}>
+                              <input type="radio" name={q.id} className="mt-0.5 accent-ink" checked={answers[q.id] === oi} onChange={() => setAnswers({ ...answers, [q.id]: oi })} />
                               {o}
                             </label>
                           ))}
@@ -112,12 +112,12 @@ export const CreatorView: React.FC<{ onNavigate: (v: string) => void }> = ({ onN
                   ))}
                 </ol>
                 <div>
-                  <label htmlFor="cr-sample" className="text-[13px] font-medium">Writing sample</label>
-                  <p className="text-[12px] text-slate-500">200–5,000 characters. Explain something practical for farmers on this topic, the way you would in an article. {sample.length} characters.</p>
+                  <label htmlFor="cr-sample" className="text-[14.5px] font-medium">Writing sample</label>
+                  <p className="text-[13.5px] text-slate-500">200–5,000 characters. Explain something practical for farmers on this topic, the way you would in an article. {sample.length} characters.</p>
                   <textarea id="cr-sample" rows={8} className={`${textareaClass} mt-1.5`} value={sample} onChange={(e) => setSample(e.target.value)} />
                 </div>
-                <label className="flex items-start gap-3 text-[13px]">
-                  <input type="checkbox" className="mt-1 w-4 h-4 accent-[#141414]" checked={terms} onChange={(e) => setTerms(e.target.checked)} />
+                <label className="flex items-start gap-3 text-[14.5px]">
+                  <input type="checkbox" className="mt-1 w-4 h-4 accent-ink" checked={terms} onChange={(e) => setTerms(e.target.checked)} />
                   <span>I’ll label sponsored content, cite sources for claims, never give unsafe chemical or veterinary advice, and accept that my badge can be removed if I break the Creator Policy.</span>
                 </label>
                 {error && <Notice tone="error">{error}</Notice>}
@@ -130,23 +130,23 @@ export const CreatorView: React.FC<{ onNavigate: (v: string) => void }> = ({ onN
 
       <aside className="space-y-4">
         <div className="rounded-3xl bg-mist p-6">
-          <div className="flex items-center gap-2"><Award className="w-4 h-4" /><h2 className="text-[15px] font-medium">Your topics</h2></div>
+          <div className="flex items-center gap-2"><Award className="w-4 h-4" /><h2 className="text-[16.5px] font-medium">Your topics</h2></div>
           {me?.topics.length ? (
-            <ul className="mt-3 space-y-2 text-[13px]">
+            <ul className="mt-3 space-y-2 text-[14.5px]">
               {me.topics.map((t) => <li key={t.topic} className="flex justify-between"><span>{TOPIC_LABELS[t.topic]}</span><span className="text-slate-500">Review by {t.reviewBy.slice(0, 10)}</span></li>)}
             </ul>
-          ) : <p className="mt-3 text-[13px] text-slate-500">None yet.</p>}
+          ) : <p className="mt-3 text-[14.5px] text-slate-500">None yet.</p>}
           {!!me?.topics.length && <Button className="mt-4 w-full" variant="outline" onClick={() => onNavigate('community')}>Write an article</Button>}
         </div>
         {!!me?.applications.length && (
           <div className="rounded-3xl border border-stone-200 bg-white p-6">
-            <h2 className="text-[15px] font-medium">Applications</h2>
-            <ul className="mt-3 space-y-3 text-[13px]">
+            <h2 className="text-[16.5px] font-medium">Applications</h2>
+            <ul className="mt-3 space-y-3 text-[14.5px]">
               {me.applications.map((a) => (
                 <li key={a.id}>
                   <div className="flex justify-between gap-2"><span>{TOPIC_LABELS[a.topic]} · {a.score}%</span><Pill tone={APP_LABELS[a.status]?.[1]}>{APP_LABELS[a.status]?.[0] ?? a.status}</Pill></div>
-                  {a.note && <p className="mt-1 text-[12px] text-slate-600">{a.note}</p>}
-                  {a.retestAfter && a.status !== 'approved' && <p className="text-[11px] text-slate-500">Can reapply after {a.retestAfter.slice(0, 10)}</p>}
+                  {a.note && <p className="mt-1 text-[13.5px] text-slate-600">{a.note}</p>}
+                  {a.retestAfter && a.status !== 'approved' && <p className="text-[12.5px] text-slate-500">Can reapply after {a.retestAfter.slice(0, 10)}</p>}
                 </li>
               ))}
             </ul>

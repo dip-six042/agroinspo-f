@@ -43,7 +43,7 @@ export const BookingDetail: React.FC<{ id: string; onClose: () => void; onChange
     }
   };
 
-  if (!b) return <Modal title="Consultation" onClose={onClose}>{error ? <Notice tone="error">{error}</Notice> : <p className="text-[13px] text-slate-500">Loading…</p>}</Modal>;
+  if (!b) return <Modal title="Consultation" onClose={onClose}>{error ? <Notice tone="error">{error}</Notice> : <p className="text-[14.5px] text-slate-500">Loading…</p>}</Modal>;
   const spec = b.role === 'specialist';
   const other = spec ? b.client : b.specialist;
   const upcoming = ['confirmed', 'payment_pending'].includes(b.status) && new Date(b.startsAt) > new Date();
@@ -55,28 +55,28 @@ export const BookingDetail: React.FC<{ id: string; onClose: () => void; onChange
         <Pill>{b.mode === 'video' ? <Video className="w-3 h-3" /> : <Phone className="w-3 h-3" />}{b.mode === 'video' ? 'Video' : 'Audio'} · {b.durationMin} min</Pill>
         {b.rescheduled && <Pill tone="warn">Moved by specialist</Pill>}
       </div>
-      <dl className="mt-5 grid sm:grid-cols-3 gap-3 text-[13px]">
-        <div className="rounded-2xl bg-mist p-4"><dt className="text-slate-500 text-[11px]">When</dt><dd className="mt-1 font-medium">{fmtWhen(b.startsAt)}</dd></div>
-        <div className="rounded-2xl bg-mist p-4"><dt className="text-slate-500 text-[11px]">{spec ? 'Client' : 'Specialist'}</dt><dd className="mt-1 font-medium">{other.name}</dd><dd className="text-[11px] text-slate-500">{other.title}</dd></div>
-        <div className="rounded-2xl bg-mist p-4"><dt className="text-slate-500 text-[11px]">{spec ? 'You receive' : 'Paid'}</dt>
+      <dl className="mt-5 grid sm:grid-cols-3 gap-3 text-[14.5px]">
+        <div className="rounded-2xl bg-mist p-4"><dt className="text-slate-500 text-[12.5px]">When</dt><dd className="mt-1 font-medium">{fmtWhen(b.startsAt)}</dd></div>
+        <div className="rounded-2xl bg-mist p-4"><dt className="text-slate-500 text-[12.5px]">{spec ? 'Client' : 'Specialist'}</dt><dd className="mt-1 font-medium">{other.name}</dd><dd className="text-[12.5px] text-slate-500">{other.title}</dd></div>
+        <div className="rounded-2xl bg-mist p-4"><dt className="text-slate-500 text-[12.5px]">{spec ? 'You receive' : 'Paid'}</dt>
           <dd className="mt-1 font-medium font-mono-numbers">{naira(spec ? b.netNgn ?? 0 : b.priceNgn)}</dd>
-          {spec && <dd className="text-[11px] text-slate-500 font-mono-numbers">{naira(b.priceNgn)} less {naira(b.commissionNgn ?? 0)} commission</dd>}
-          {b.payment?.refundedNgn ? <dd className="text-[11px] text-slate-500">Refunded {naira(b.payment.refundedNgn)}</dd> : null}
+          {spec && <dd className="text-[12.5px] text-slate-500 font-mono-numbers">{naira(b.priceNgn)} less {naira(b.commissionNgn ?? 0)} commission</dd>}
+          {b.payment?.refundedNgn ? <dd className="text-[12.5px] text-slate-500">Refunded {naira(b.payment.refundedNgn)}</dd> : null}
         </div>
       </dl>
-      <p className="mt-5 text-[12px] text-slate-500">What the client needs</p>
-      <p className="mt-1 text-[14px] leading-relaxed whitespace-pre-wrap">{b.objective}</p>
+      <p className="mt-5 text-[13.5px] text-slate-500">What the client needs</p>
+      <p className="mt-1 text-[15.5px] leading-relaxed whitespace-pre-wrap">{b.objective}</p>
       {b.cancelReason && <Notice className="mt-4">{b.cancelledBy ? `Cancelled by ${b.cancelledBy}` : 'Note'}: {b.cancelReason}</Notice>}
 
       {(spec || b.notes) && (
         <div className="mt-5">
-          <label htmlFor="bk-notes" className="text-[13px] font-medium">Session notes {spec ? '(shared with the client)' : 'from your specialist'}</label>
+          <label htmlFor="bk-notes" className="text-[14.5px] font-medium">Session notes {spec ? '(shared with the client)' : 'from your specialist'}</label>
           {spec ? (
             <>
               <textarea id="bk-notes" rows={4} className={`${textareaClass} mt-1.5`} value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="Diagnosis, recommendations, products and rates, follow-up" />
               <Button className="mt-2 h-9" variant="outline" busy={busy} onClick={() => run(() => api.patch(`/bookings/${b.id}/notes`, { notes }), 'Notes saved.')}>Save notes</Button>
             </>
-          ) : <p id="bk-notes" className="mt-1.5 rounded-2xl bg-mist p-4 text-[13px] whitespace-pre-wrap">{b.notes}</p>}
+          ) : <p id="bk-notes" className="mt-1.5 rounded-2xl bg-mist p-4 text-[14.5px] whitespace-pre-wrap">{b.notes}</p>}
         </div>
       )}
 
@@ -100,11 +100,11 @@ export const BookingDetail: React.FC<{ id: string; onClose: () => void; onChange
 
       {panel === 'cancel' && (
         <div className="mt-5 rounded-2xl border border-stone-200 p-5">
-          <p className="text-[13px]">
+          <p className="text-[14.5px]">
             {spec ? 'The client is refunded in full and told why.' : b.freeCancel ? 'You’ll be refunded in full.' : 'This is less than 24 hours before the session, so the fee isn’t refunded.'}
           </p>
           <label htmlFor="bk-reason" className="sr-only">Reason</label>
-          <input id="bk-reason" className="mt-3 w-full h-11 px-4 rounded-full border border-stone-300 text-[13px]" placeholder={spec ? 'Reason (sent to the client)' : 'Reason (optional)'} value={reason} onChange={(e) => setReason(e.target.value)} />
+          <input id="bk-reason" className="mt-3 w-full h-11 px-4 rounded-xl border border-stone-300 text-[14.5px]" placeholder={spec ? 'Reason (sent to the client)' : 'Reason (optional)'} value={reason} onChange={(e) => setReason(e.target.value)} />
           <Button className="mt-3" variant="danger" busy={busy}
             onClick={() => run(() => api.post(`/bookings/${b.id}/cancel`, { reason, acceptNoRefund: needsConfirm || !b.freeCancel }), spec ? 'Cancelled. The client has been refunded.' : 'Booking cancelled.')}>
             {spec ? 'Cancel and refund client' : b.freeCancel ? 'Cancel and get a refund' : 'Cancel without refund'}
@@ -113,14 +113,14 @@ export const BookingDetail: React.FC<{ id: string; onClose: () => void; onChange
       )}
       {panel === 'reschedule' && (
         <div className="mt-5 rounded-2xl border border-stone-200 p-5">
-          <p className="text-[13px]">Pick one of your open slots. The client can still cancel for a full refund if the new time doesn’t suit them.</p>
+          <p className="text-[14.5px]">Pick one of your open slots. The client can still cancel for a full refund if the new time doesn’t suit them.</p>
           <div className="mt-3 flex flex-wrap gap-1.5 max-h-40 overflow-y-auto">
             {slots.filter((s) => s.durationMin >= b.durationMin).map((s) => (
-              <button key={s.id} onClick={() => setSlotId(s.id)} aria-pressed={slotId === s.id} className={`h-9 px-3 rounded-full border text-[12px] ${slotId === s.id ? 'bg-lime border-lime' : 'border-stone-300'}`}>{fmtWhen(s.startsAt)}</button>
+              <button key={s.id} onClick={() => setSlotId(s.id)} aria-pressed={slotId === s.id} className={`h-9 px-3 rounded-xl border text-[13.5px] ${slotId === s.id ? 'bg-lime border-lime' : 'border-stone-300'}`}>{fmtWhen(s.startsAt)}</button>
             ))}
-            {slots.length === 0 && <p className="text-[12px] text-slate-500">Add open slots first under Services & availability.</p>}
+            {slots.length === 0 && <p className="text-[13.5px] text-slate-500">Add open slots first under Services & availability.</p>}
           </div>
-          <input aria-label="Reason" className="mt-3 w-full h-11 px-4 rounded-full border border-stone-300 text-[13px]" placeholder="Reason (sent to the client)" value={reason} onChange={(e) => setReason(e.target.value)} />
+          <input aria-label="Reason" className="mt-3 w-full h-11 px-4 rounded-xl border border-stone-300 text-[14.5px]" placeholder="Reason (sent to the client)" value={reason} onChange={(e) => setReason(e.target.value)} />
           <Button className="mt-3" busy={busy} disabled={!slotId || reason.trim().length < 5} onClick={() => run(() => api.post(`/bookings/${b.id}/reschedule`, { slotId, reason }), 'Moved. The client has been told.')}>Move booking</Button>
         </div>
       )}
@@ -139,7 +139,7 @@ export const BookingDetail: React.FC<{ id: string; onClose: () => void; onChange
       )}
       {panel === 'dispute' && (
         <div className="mt-5 rounded-2xl border border-stone-200 p-5">
-          <p className="text-[13px]">Tell support what went wrong. The specialist’s payment for this session is held until we resolve it.</p>
+          <p className="text-[14.5px]">Tell support what went wrong. The specialist’s payment for this session is held until we resolve it.</p>
           <textarea aria-label="What went wrong" rows={4} className={`${textareaClass} mt-3`} value={reason} onChange={(e) => setReason(e.target.value)} placeholder="At least 20 characters" />
           <Button className="mt-3" busy={busy} onClick={() => run(() => api.post('/support', { category: 'dispute', subjectType: 'booking', subjectId: b.id, title: `Problem with ${b.serviceTitle}`, message: reason }), 'Dispute opened. Support will reply in Help & support.')}>Open dispute</Button>
         </div>

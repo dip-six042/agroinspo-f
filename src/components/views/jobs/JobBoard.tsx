@@ -8,13 +8,9 @@ import {
 } from '../../../lib/api';
 import { Button, Modal, Notice, Pill, selectClass, textareaClass, Toast } from '../../ui';
 import { MotionCard } from '../../motion';
+import { payText } from './payText';
 
-export function payText(job: Job, formatMoney: (n: number) => string) {
-  if (job.payMin == null && job.payMax == null) return 'Pay not stated';
-  const per = job.payPeriod ? ` / ${job.payPeriod}` : '';
-  if (job.payMin != null && job.payMax != null && job.payMin !== job.payMax) return `${formatMoney(job.payMin)}–${formatMoney(job.payMax)}${per}`;
-  return `${formatMoney((job.payMax ?? job.payMin) as number)}${per}`;
-}
+export { payText };
 
 const daysLeft = (date: string) => Math.max(0, Math.ceil((new Date(date + 'T23:59:59').getTime() - Date.now()) / 86400000));
 
@@ -64,21 +60,21 @@ const ApplyDialog: React.FC<{ job: Job; onClose: () => void; onApplied: () => vo
 
   return (
     <Modal title={`Apply: ${job.title}`} onClose={onClose}>
-      <p className="text-[13px] text-slate-500">
+      <p className="text-[14.5px] text-slate-500">
         {job.employer.name} · {job.location}. Applying is free. The employer sees your name, email, career profile and the CV you attach.
       </p>
       <div className="mt-5 rounded-2xl bg-mist p-4">
-        <p className="text-[13px] font-medium">CV</p>
+        <p className="text-[14.5px] font-medium">CV</p>
         {loading ? (
-          <p className="text-[13px] text-slate-500 mt-1">Loading…</p>
+          <p className="text-[14.5px] text-slate-500 mt-1">Loading…</p>
         ) : cv ? (
-          <p className="text-[13px] mt-1">
+          <p className="text-[14.5px] mt-1">
             {cv.filename} <span className="text-slate-500">· will be attached</span>
           </p>
         ) : (
-          <p className="text-[13px] text-slate-500 mt-1">No CV yet. Upload a PDF or Word file, or describe your experience below.</p>
+          <p className="text-[14.5px] text-slate-500 mt-1">No CV yet. Upload a PDF or Word file, or describe your experience below.</p>
         )}
-        <label className="mt-3 inline-flex items-center h-9 px-4 rounded-full border border-stone-300 bg-white text-[12px] cursor-pointer hover:border-ink">
+        <label className="mt-3 inline-flex items-center h-9 px-4 rounded-xl border border-stone-300 bg-white text-[13.5px] cursor-pointer hover:border-ink">
           {cv ? 'Replace CV' : 'Upload CV'}
           <input
             type="file"
@@ -88,7 +84,7 @@ const ApplyDialog: React.FC<{ job: Job; onClose: () => void; onApplied: () => vo
           />
         </label>
       </div>
-      <label htmlFor="cover" className="block mt-5 text-[13px] font-medium">
+      <label htmlFor="cover" className="block mt-5 text-[14.5px] font-medium">
         Why you’re a good fit
       </label>
       <textarea id="cover" rows={5} maxLength={3000} className={`${textareaClass} mt-1.5`} value={note} onChange={(e) => setNote(e.target.value)}
@@ -110,11 +106,11 @@ const ReportJob: React.FC<{ job: Job; onClose: () => void; onDone: (m: string) =
   const [busy, setBusy] = useState(false);
   return (
     <Modal title="Report this job" onClose={onClose}>
-      <label htmlFor="rj-reason" className="text-[13px] font-medium">Reason</label>
+      <label htmlFor="rj-reason" className="text-[14.5px] font-medium">Reason</label>
       <select id="rj-reason" className={`${selectClass} w-full mt-1.5`} value={reason} onChange={(e) => setReason(e.target.value)}>
         {Object.entries(REPORT_REASON_LABELS).map(([k, l]) => <option key={k} value={k}>{l}</option>)}
       </select>
-      <label htmlFor="rj-details" className="block mt-4 text-[13px] font-medium">What happened?</label>
+      <label htmlFor="rj-details" className="block mt-4 text-[14.5px] font-medium">What happened?</label>
       <textarea id="rj-details" rows={3} className={`${textareaClass} mt-1.5`} value={details} onChange={(e) => setDetails(e.target.value)} />
       <div className="mt-5 flex justify-end gap-2">
         <Button variant="outline" onClick={onClose}>Cancel</Button>
@@ -155,29 +151,29 @@ export const JobDetail: React.FC<{ job: Job; onChange: (j: Job) => void; onNavig
         <Pill>{JOB_CATEGORY_LABELS[job.category]}</Pill>
       </div>
       <h2 className="mt-4 font-display text-[28px] sm:text-[34px] font-normal leading-[1.1] tracking-[-0.02em]">{job.title}</h2>
-      <p className="mt-2 text-[14px] flex flex-wrap items-center gap-x-2 gap-y-1 text-slate-600">
+      <p className="mt-2 text-[15.5px] flex flex-wrap items-center gap-x-2 gap-y-1 text-slate-600">
         <span className="font-medium text-ink">{job.employer.name}</span>
         {job.employer.emailVerified && (
-          <span className="inline-flex items-center gap-1 text-[12px] text-emerald-700" title="Employer’s email address is verified. Business verification comes later.">
+          <span className="inline-flex items-center gap-1 text-[13.5px] text-emerald-700" title="Employer’s email address is verified. Business verification comes later.">
             <BadgeCheck className="w-3.5 h-3.5" /> Verified email
           </span>
         )}
         <span className="inline-flex items-center gap-1"><MapPin className="w-3.5 h-3.5" />{job.location}</span>
       </p>
       <div className="mt-5 grid grid-cols-2 sm:grid-cols-3 gap-3">
-        <div className="rounded-2xl bg-mist p-4"><p className="text-[11px] text-slate-500">Pay</p><p className="text-[14px] font-medium mt-1 font-mono-numbers">{payText(job, formatMoney)}</p></div>
-        <div className="rounded-2xl bg-mist p-4"><p className="text-[11px] text-slate-500">Closes</p><p className="text-[14px] font-medium mt-1">{job.closingDate} · {daysLeft(job.closingDate)} days</p></div>
-        <div className="rounded-2xl bg-mist p-4"><p className="text-[11px] text-slate-500">Openings</p><p className="text-[14px] font-medium mt-1 font-mono-numbers">{job.openings}</p></div>
+        <div className="rounded-2xl bg-mist p-4"><p className="text-[12.5px] text-slate-500">Pay</p><p className="text-[15.5px] font-medium mt-1 font-mono-numbers">{payText(job, formatMoney)}</p></div>
+        <div className="rounded-2xl bg-mist p-4"><p className="text-[12.5px] text-slate-500">Closes</p><p className="text-[15.5px] font-medium mt-1">{job.closingDate} · {daysLeft(job.closingDate)} days</p></div>
+        <div className="rounded-2xl bg-mist p-4"><p className="text-[12.5px] text-slate-500">Openings</p><p className="text-[15.5px] font-medium mt-1 font-mono-numbers">{job.openings}</p></div>
       </div>
 
       <div className="mt-6 flex flex-wrap gap-2">
         {mine ? (
           <Button variant="outline" onClick={() => onNavigate('jobs:mine')}>Manage this listing</Button>
         ) : job.myApplication && job.myApplication.status !== 'withdrawn' ? (
-          <Pill tone="good" className="h-11 px-5 text-[13px]">Applied · {APPLICATION_STATUS_LABELS[job.myApplication.status]}</Pill>
+          <Pill tone="good" className="h-11 px-5 text-[14.5px]">Applied · {APPLICATION_STATUS_LABELS[job.myApplication.status]}</Pill>
         ) : job.applyMethod === 'external' ? (
           <a href={job.externalUrl} target="_blank" rel="noopener noreferrer nofollow"
-            className="inline-flex items-center gap-2 h-11 px-5 rounded-full bg-lime hover:bg-lime-deep text-[13px] font-medium">
+            className="inline-flex items-center gap-2 h-11 px-5 rounded-xl bg-lime hover:bg-lime-deep text-[14.5px] font-medium">
             Apply on employer’s site <ExternalLink className="w-4 h-4" />
           </a>
         ) : (
@@ -192,19 +188,19 @@ export const JobDetail: React.FC<{ job: Job; onChange: (j: Job) => void; onNavig
         )}
       </div>
 
-      <div className="mt-8 space-y-6 text-[14px] leading-relaxed">
+      <div className="mt-8 space-y-6 text-[15.5px] leading-relaxed">
         <p className="whitespace-pre-wrap">{job.description}</p>
         {job.responsibilities.length > 0 && (
-          <section><h3 className="text-[15px] font-medium">Responsibilities</h3>
+          <section><h3 className="text-[16.5px] font-medium">Responsibilities</h3>
             <ul className="mt-2 space-y-1.5">{job.responsibilities.map((r) => <li key={r} className="flex gap-2.5"><span className="mt-[9px] w-1 h-1 rounded-full bg-ink shrink-0" />{r}</li>)}</ul></section>
         )}
         {job.qualifications.length > 0 && (
-          <section><h3 className="text-[15px] font-medium">What you need</h3>
+          <section><h3 className="text-[16.5px] font-medium">What you need</h3>
             <ul className="mt-2 space-y-1.5">{job.qualifications.map((r) => <li key={r} className="flex gap-2.5"><span className="mt-[9px] w-1 h-1 rounded-full bg-ink shrink-0" />{r}</li>)}</ul></section>
         )}
       </div>
 
-      <div className="mt-8 pt-5 border-t border-stone-100 flex flex-wrap items-center justify-between gap-3 text-[12px] text-slate-500">
+      <div className="mt-8 pt-5 border-t border-stone-100 flex flex-wrap items-center justify-between gap-3 text-[13.5px] text-slate-500">
         <span className="inline-flex items-center gap-1.5"><Clock className="w-3.5 h-3.5" /> Posted {job.publishedAt ? timeAgo(job.publishedAt) : 'recently'}</span>
         {user && !mine && (
           <button onClick={() => setReporting(true)} className="inline-flex items-center gap-1.5 hover:text-ink"><Flag className="w-3.5 h-3.5" /> Report job</button>
@@ -272,7 +268,7 @@ export const JobBoard: React.FC<{ onNavigate: (v: string) => void; initialJobId?
           <Search className="w-4 h-4 absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" />
           <label htmlFor="job-q" className="sr-only">Search jobs</label>
           <input id="job-q" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Job title, skill, employer or state"
-            className="w-full h-11 pl-10 pr-4 rounded-full border border-stone-300 bg-white text-[14px] focus:outline-none focus:border-ink" />
+            className="w-full h-11 pl-10 pr-4 rounded-xl border border-stone-300 bg-white text-[15.5px] focus:outline-none focus:border-ink" />
         </div>
         <label htmlFor="job-cat" className="sr-only">Category</label>
         <select id="job-cat" className={selectClass} value={category} onChange={(e) => setCategory(e.target.value)}>
@@ -295,9 +291,9 @@ export const JobBoard: React.FC<{ onNavigate: (v: string) => void; initialJobId?
 
       <div className="mt-6 grid grid-cols-1 lg:grid-cols-[minmax(0,420px)_minmax(0,1fr)] gap-6 items-start">
         <ul className="space-y-2" aria-label="Job results">
-          {jobs === null && !error && <li className="text-[13px] text-slate-500 py-6">Loading jobs…</li>}
+          {jobs === null && !error && <li className="text-[14.5px] text-slate-500 py-6">Loading jobs…</li>}
           {jobs?.length === 0 && (
-            <li className="rounded-3xl border border-dashed border-stone-300 p-8 text-center text-[13px] text-slate-500">
+            <li className="rounded-3xl border border-dashed border-stone-300 p-8 text-center text-[14.5px] text-slate-500">
               No jobs match these filters. Try a wider search.
             </li>
           )}
@@ -308,11 +304,11 @@ export const JobBoard: React.FC<{ onNavigate: (v: string) => void; initialJobId?
               <button onClick={() => setSelectedId(j.id)} aria-current={selectedId === j.id}
                 className={`w-full text-left rounded-2xl border p-4 transition-colors ${selectedId === j.id ? 'border-ink bg-white' : 'border-stone-200 bg-white hover:border-stone-400'}`}>
                 <div className="flex items-start justify-between gap-3">
-                  <p className="text-[15px] font-medium leading-snug">{j.title}</p>
+                  <p className="text-[16.5px] font-medium leading-snug">{j.title}</p>
                   {j.featured && <Pill tone="lime">Featured</Pill>}
                 </div>
-                <p className="text-[12px] text-slate-500 mt-1">{j.employer.name} · {j.location}</p>
-                <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px]">
+                <p className="text-[13.5px] text-slate-500 mt-1">{j.employer.name} · {j.location}</p>
+                <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13.5px]">
                   <span className="font-mono-numbers">{payText(j, formatMoney)}</span>
                   <span className="text-slate-400">{JOB_TYPE_LABELS[j.employmentType]}</span>
                   {j.myApplication && <span className="text-emerald-700">Applied</span>}
@@ -325,9 +321,9 @@ export const JobBoard: React.FC<{ onNavigate: (v: string) => void; initialJobId?
             </React.Fragment>
           ))}
         </ul>
-        <div className="hidden lg:block sticky top-28">
+        <div className="hidden lg:block sticky top-6">
           {selected ? <JobDetail job={selected} onChange={update} onNavigate={onNavigate} toast={setToastMsg} />
-            : jobs && jobs.length > 0 && <p className="text-[13px] text-slate-500">Choose a job to see the details.</p>}
+            : jobs && jobs.length > 0 && <p className="text-[14.5px] text-slate-500">Choose a job to see the details.</p>}
         </div>
       </div>
       {toastMsg && <Toast message={toastMsg} onClose={() => setToastMsg('')} />}

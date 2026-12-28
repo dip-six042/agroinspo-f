@@ -33,14 +33,14 @@ export const TicketThread: React.FC<{ id: string; staff?: boolean; onChanged?: (
       setBusy(false);
     }
   };
-  if (!t) return error ? <Notice tone="error">{error}</Notice> : <p className="text-[13px] text-slate-500">Loading…</p>;
+  if (!t) return error ? <Notice tone="error">{error}</Notice> : <p className="text-[14.5px] text-slate-500">Loading…</p>;
   return (
     <div>
       <div className="flex flex-wrap gap-2"><Pill tone={TICKET_STATUS[t.status][1]}>{TICKET_STATUS[t.status][0]}</Pill><Pill>{TICKET_CATEGORY_LABELS[t.category]}</Pill>{t.subjectType && <Pill>{t.subjectType.replace('_', ' ')}</Pill>}</div>
       <ul className="mt-4 space-y-3">
         {t.messages?.map((m) => (
-          <li key={m.id} className={`rounded-2xl p-4 text-[13px] ${m.fromStaff ? 'bg-lime/40' : 'bg-mist'}`}>
-            <p className="text-[11px] text-slate-600">{m.name} · {timeAgo(m.createdAt)}</p>
+          <li key={m.id} className={`rounded-2xl p-4 text-[14.5px] ${m.fromStaff ? 'bg-lime/40' : 'bg-mist'}`}>
+            <p className="text-[12.5px] text-slate-600">{m.name} · {timeAgo(m.createdAt)}</p>
             <p className="mt-1 whitespace-pre-wrap leading-relaxed">{m.body}</p>
           </li>
         ))}
@@ -98,11 +98,11 @@ export const SupportView: React.FC<{ id?: string; onNavigate: (v: string) => voi
       </div>
       <Notice className="mt-6">To dispute a consultation, open it from Consultations and choose “Report a problem”. To ask for a book refund, open the book in your library. That links the request to the payment so we can act on it.</Notice>
       <ul className="mt-8 border-t border-stone-200">
-        {tickets?.length === 0 && <li className="py-6 text-[13px] text-slate-500">No requests yet.</li>}
+        {tickets?.length === 0 && <li className="py-6 text-[14.5px] text-slate-500">No requests yet.</li>}
         {tickets?.map((t) => (
           <li key={t.id}>
             <button onClick={() => onNavigate(`support:${t.id}`)} className="w-full text-left py-4 border-b border-stone-200 flex flex-wrap justify-between gap-3 hover:bg-mist px-2 -mx-2 rounded-lg">
-              <span><span className="text-[14px] font-medium">{t.title}</span><span className="block text-[12px] text-slate-500">{TICKET_CATEGORY_LABELS[t.category]} · updated {timeAgo(t.updatedAt)}</span></span>
+              <span><span className="text-[15.5px] font-medium">{t.title}</span><span className="block text-[13.5px] text-slate-500">{TICKET_CATEGORY_LABELS[t.category]} · updated {timeAgo(t.updatedAt)}</span></span>
               <Pill tone={TICKET_STATUS[t.status][1]}>{TICKET_STATUS[t.status][0]}</Pill>
             </button>
           </li>

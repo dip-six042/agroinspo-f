@@ -43,11 +43,11 @@ export const OnboardingView: React.FC<{ onDone: () => void }> = ({ onDone }) => 
 
   return (
     <Rise className="max-w-[880px] mx-auto px-4 sm:px-8 py-8 sm:py-10">
-      <Kicker>Step 2 of 2 · Set up your account</Kicker>
+      <Kicker>Last step</Kicker>
       <h1 className="mt-4 font-display font-normal text-[clamp(1.7rem,3.2vw,2.35rem)] leading-[1.05] tracking-[-0.03em]">
         Welcome, {firstName(user.name)}. What are you into?
       </h1>
-      <p className="mt-4 text-[15px] text-slate-500 max-w-xl">
+      <p className="mt-4 text-[16.5px] text-slate-500 max-w-xl">
         Your interests shape your feed, event suggestions and job alerts. Your city or state places you in a country, and you can still use resources from every other country.
       </p>
 
@@ -56,8 +56,8 @@ export const OnboardingView: React.FC<{ onDone: () => void }> = ({ onDone }) => 
       </div>
 
       <section className="mt-10">
-        <h2 className="text-[15px] font-medium">Interests</h2>
-        <p className="text-[13px] text-slate-500 mt-1">Choose at least one.</p>
+        <h2 className="text-[16.5px] font-medium">Interests</h2>
+        <p className="text-[14.5px] text-slate-500 mt-1">Choose at least one.</p>
         <div className="mt-4 flex flex-wrap gap-2">
           {Object.entries(TOPIC_LABELS).map(([k, label]) => (
             <Chip key={k} selected={interests.includes(k)} onClick={() => toggle(interests, setInterests, k)}>
@@ -68,8 +68,8 @@ export const OnboardingView: React.FC<{ onDone: () => void }> = ({ onDone }) => 
       </section>
 
       <section className="mt-10">
-        <h2 className="text-[15px] font-medium">Goals</h2>
-        <p className="text-[13px] text-slate-500 mt-1">Optional. Helps us recommend events, experts and jobs.</p>
+        <h2 className="text-[16.5px] font-medium">Goals</h2>
+        <p className="text-[14.5px] text-slate-500 mt-1">Optional. Helps us recommend events, experts and jobs.</p>
         <div className="mt-4 flex flex-wrap gap-2">
           {Object.entries(GOAL_LABELS).map(([k, label]) => (
             <Chip key={k} selected={goals.includes(k)} onClick={() => toggle(goals, setGoals, k)}>
@@ -89,10 +89,10 @@ export const OnboardingView: React.FC<{ onDone: () => void }> = ({ onDone }) => 
       {error && <Notice tone="error" className="mt-8">{error}</Notice>}
 
       <div className="mt-10 pt-8 border-t border-stone-200 flex flex-wrap items-center gap-4">
-        <Button variant="lime" busy={busy} onClick={finish} className="h-12 px-7 text-[14px]">
+        <Button variant="lime" busy={busy} onClick={finish} className="h-12 px-7 text-[15.5px]">
           Finish and open my feed
         </Button>
-        <span className="text-[13px] text-slate-500">{interests.length} interest{interests.length === 1 ? '' : 's'} selected</span>
+        <span className="text-[14.5px] text-slate-500">{interests.length} interest{interests.length === 1 ? '' : 's'} selected</span>
       </div>
     </Rise>
   );
