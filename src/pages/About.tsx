@@ -3,6 +3,7 @@ import { api, Person, useData, Webinar } from '../lib/api';
 import { useAuth } from '../lib/auth';
 import { Prose } from '../lib/prose';
 import { Link, useTitle } from '../lib/router';
+import { Hatch, Rock } from '../motion';
 import { Contacts } from '../Shell';
 import { Area, Face, Failed, Field, Loading, Photo, Problem, TicketCard, useAction } from '../ui';
 
@@ -41,14 +42,14 @@ export const About: React.FC = () => {
       <section className="yolk"><div className="wrap band-top">
         <h1 style={{ fontSize: 'clamp(50px, 8.4vw, 118px)' }}>We teach young people to farm and earn from it</h1>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '36px 72px', alignItems: 'center', marginTop: 'clamp(28px, 4vw, 56px)' }}>
-          <Photo n="uganda" eager style={{ flex: '3 1 440px', width: '100%', minWidth: 0, height: 'clamp(280px, 42vw, 560px)', objectPosition: '50% 30%' }} />
+          <Hatch style={{ flex: '3 1 440px', minWidth: 0 }}><Photo n="uganda" eager style={{ width: '100%', height: 'clamp(280px, 42vw, 560px)', objectPosition: '50% 30%' }} /></Hatch>
           <p style={{ flex: '2 1 320px', minWidth: 0, fontSize: 'clamp(21px, 2.1vw, 27px)', lineHeight: 1.4 }}>Agro Inspo is an agro institute and consulting firm. Our classes are taught by people who farm. We are starting with poultry.</p>
         </div>
       </div></section>
       {teach.length > 0 && (
         <section className="wrap band"><h2 style={{ marginBottom: 36 }}>Our facilitators</h2>
-          <div className="grid" style={{ '--min': '230px', '--gap': '32px' } as React.CSSProperties}>{teach.map((p) => (
-            <article key={p.id} className="col" style={{ gap: 14, textAlign: 'center', alignItems: 'center' }}><div style={{ width: 'min(270px, 48vw)' }}><Face person={p} /></div><div><h3><Link href={`/people/${p.id}`}>{p.name}</Link></h3><p className="muted" style={{ marginTop: 4 }}>{p.specialty}</p></div></article>
+          <div className="grid" style={{ '--min': '230px', '--gap': '32px' } as React.CSSProperties}>{teach.map((p, i) => (
+            <article key={p.id} className="col" style={{ gap: 14, textAlign: 'center', alignItems: 'center' }}><Rock delay={i * 0.12} style={{ width: 'min(270px, 48vw)' }}><Face person={p} /></Rock><div><h3><Link href={`/people/${p.id}`}>{p.name}</Link></h3><p className="muted" style={{ marginTop: 4 }}>{p.specialty}</p></div></article>
           ))}</div>
         </section>
       )}

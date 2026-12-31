@@ -3,6 +3,7 @@ import { api, Book, useData } from '../lib/api';
 import { useAuth } from '../lib/auth';
 import { naira } from '../lib/format';
 import { go, Link, useTitle } from '../lib/router';
+import { StandUp } from '../motion';
 import { BookCover, Failed, Loading, Problem, useAction } from '../ui';
 
 const facts = (b: Book) => [b.pages && `${b.pages} pages`, 'PDF download'].filter(Boolean).join(', ');
@@ -17,9 +18,9 @@ export const Books: React.FC = () => {
         <div className="split" style={{ marginBottom: 36 }}><h1>E-books</h1><p className="lead" style={{ maxWidth: '30ch' }}>PDF guides you can open without data once you have downloaded them.</p></div>
         {data.books.length ? (
           <div className="shelf">
-            {data.books.map((b) => (
+            {data.books.map((b, i) => (
               <article key={b.id}>
-                <Link href={`/books/${b.id}`} className="board" tabIndex={-1} aria-hidden="true"><BookCover {...b} width={206} /></Link>
+                <Link href={`/books/${b.id}`} className="board" tabIndex={-1} aria-hidden="true"><StandUp delay={i * 0.14}><BookCover {...b} width={206} /></StandUp></Link>
                 <div className="under"><h3><Link href={`/books/${b.id}`}>{b.title}</Link></h3><span className="price" style={{ fontSize: 25 }}>{b.owned ? 'Yours' : naira(b.priceNgn)}</span></div>
                 <p className="fine muted" style={{ margin: '6px 4px 0' }}>{facts(b)}</p>
               </article>
@@ -46,7 +47,7 @@ export const BookPage: React.FC<{ id: string }> = ({ id }) => {
   return (
     <>
       <div className="halves">
-        <div className="yolk" style={{ padding: 'clamp(36px, 5vw, 76px) 24px', display: 'flex', justifyContent: 'center', alignItems: 'center' }}><BookCover {...b} width={Math.min(290, window.innerWidth - 110)} /></div>
+        <div className="yolk" style={{ padding: 'clamp(36px, 5vw, 76px) 24px', display: 'flex', justifyContent: 'center', alignItems: 'center' }}><BookCover {...b} turn width={Math.min(290, window.innerWidth - 110)} /></div>
         <div className="col" style={{ padding: 'clamp(32px, 5vw, 76px) clamp(16px, 4.5vw, 72px)', justifyContent: 'center', gap: 22 }}>
           <p><Link href="/books" className="strong">E-books</Link></p>
           <h1 className="h-mid">{b.title}</h1>

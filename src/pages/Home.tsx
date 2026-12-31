@@ -3,6 +3,7 @@ import { Article, Person, Question, useData, Webinar } from '../lib/api';
 import { clock, longDay, naira, plural, price, shortDay } from '../lib/format';
 import { TOPIC_PHOTO } from '../lib/photos';
 import { Link, useTitle } from '../lib/router';
+import { Hatch, m, MLink, Rock } from '../motion';
 import { Face, Photo, Picture, QuestionRow, Tray } from '../ui';
 
 interface HomeData { webinars: Webinar[]; webinarCount: number; articles: Article[]; articleCount: number; books: { count: number; fromNgn: number | null }; questions: Question[]; people: Person[] }
@@ -28,9 +29,9 @@ export const Home: React.FC = () => {
             <Link href="/webinars" className="btn big stack-btn">Join a webinar</Link>
           </div>
         </div>
-        <Tray photos={['trays', 'chick', 'uganda', 'eggs', 'layers']} />
+        <Tray photos={['trays', 'chick', 'uganda', 'eggs', 'layers']} more={['kampala', 'hens', 'nigeria', 'broilers', 'man', 'ghana']} />
       </section>
-      <section className="blue" aria-label="Next webinar">
+      <section className="blue next" aria-label="Next webinar">
         <div className="wrap split" style={{ alignItems: 'center', gap: '22px 40px', paddingBlock: '26px clamp(36px, 4vw, 56px)', minHeight: 200 }}>
           {next ? (
             <>
@@ -47,7 +48,13 @@ export const Home: React.FC = () => {
         </div>
       </section>
       <nav className="wrap" aria-label="What is here" style={{ paddingBlock: 'clamp(48px, 6vw, 88px)' }}>
-        {links.map(([t, d, h]) => <Link key={h} href={h} className="big-link"><b>{t}</b><span>{d}</span></Link>)}
+        {links.map(([t, d, h]) => (
+          <MLink key={h} href={h} className="big-link" whileHover="roll" whileFocus="roll" whileTap="roll">
+            <b><m.i aria-hidden="true" variants={{ roll: { x: 0, rotate: 0 } }} style={{ x: '-150%', rotate: -300 }} transition={{ type: 'spring', stiffness: 130, damping: 16 }} />
+              <m.span variants={{ roll: { x: '0.72em' } }} transition={{ type: 'spring', stiffness: 170, damping: 18 }}>{t}</m.span></b>
+            <span>{d}</span>
+          </MLink>
+        ))}
       </nav>
       {first && (
         <section className="pale"><div className="wrap band">
@@ -77,7 +84,7 @@ export const Home: React.FC = () => {
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '28px 56px' }}>
             {data.people.map((p) => (
               <div key={p.id} className="row" style={{ gap: 20, flexWrap: 'nowrap' }}>
-                <div style={{ flex: 'none', width: 112 }}><Face person={p} style={{ fontSize: 34 }} /></div>
+                <Rock style={{ flex: 'none', width: 112 }}><Face person={p} style={{ fontSize: 34 }} /></Rock>
                 <div><h3><Link href={`/people/${p.id}`} style={{ textDecoration: 'underline' }}>{p.name}</Link></h3><p className="fact" style={{ marginTop: 5, fontWeight: 400 }}>{p.specialty}</p></div>
               </div>
             ))}
@@ -95,7 +102,7 @@ export const Home: React.FC = () => {
           <p style={{ fontSize: 'clamp(28px, 3.2vw, 44px)', fontWeight: 700, fontStretch: '80%', lineHeight: 1.12, textWrap: 'balance' }}>Agro Inspo is an agro institute and consulting firm. We help young people learn farming and agribusiness from practitioners.</p>
           <Link href="/about" className="btn">Who we are</Link>
         </div>
-        <Photo n="man" style={{ height: 'clamp(280px, 42vw, 560px)', width: '100%', objectPosition: '45% 50%' }} />
+        <Hatch><Photo n="man" style={{ height: 'clamp(280px, 42vw, 560px)', width: '100%', objectPosition: '45% 50%' }} /></Hatch>
       </section>
     </>
   );

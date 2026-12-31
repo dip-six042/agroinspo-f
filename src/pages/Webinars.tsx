@@ -3,6 +3,7 @@ import { api, Payment, useData, Webinar } from '../lib/api';
 import { useAuth } from '../lib/auth';
 import { clock, date, naira, price, shortDay, span } from '../lib/format';
 import { go, Link, useTitle } from '../lib/router';
+import { m, useReducedMotion } from '../motion';
 import { ArticleCard, Face, Failed, Field, Icon, Loading, Picture, Problem, seats, TicketCard, useAction } from '../ui';
 import type { Article } from '../lib/api';
 
@@ -156,6 +157,9 @@ export const Ticket: React.FC<{ id: string }> = ({ id }) => {
   const [, tick] = useState(0);
   // The join button opens by itself when the time comes.
   useEffect(() => { const t = window.setInterval(() => tick((n) => n + 1), 15_000); return () => window.clearInterval(t); }, []);
+  // Printed the first time only, so nobody waits for it when a class is starting.
+  const still = useReducedMotion();
+  const [printed] = useState(() => { try { return !!localStorage.getItem(`printed-${id}`); } catch { return true; } });
   const w = data?.webinar;
   useTitle(w && `Your ticket: ${w.title}`);
   if (!w) return error ? <Failed error={error} retry={reload} /> : <Loading />;
@@ -180,7 +184,8 @@ export const Ticket: React.FC<{ id: string }> = ({ id }) => {
       <section className="yolk"><div className="wrap" style={{ paddingBlock: 'clamp(32px, 5vw, 72px)' }}>
         <h1 style={{ marginBottom: 12 }}>{w.state === 'cancelled' ? 'This webinar was cancelled' : w.replayReady ? 'Your replay' : over ? 'This class has finished' : 'Your seat is saved'}</h1>
         <p className="lead" style={{ marginBottom: 36 }}>{w.state === 'cancelled' ? 'If you paid, your money is on its way back to you.' : w.replayReady ? 'Watch it as many times as you like.' : over ? (w.recording ? 'We will email you when the replay is ready.' : 'Thank you for coming.') : 'We have emailed your ticket. We will remind you a day before and an hour before.'}</p>
-        <div className="pass">
+        {/* The ticket comes out of a printer slot. */}
+        <div className="slot"><m.div className="pass" initial={still || printed ? false : { y: '-101%' }} onAnimationComplete={() => { try { localStorage.setItem(`printed-${id}`, '1'); } catch { /* private window */ } }} animate={still || printed ? { y: 0 } : { y: ['-101%', '-68%', '-68%', '-27%', '-27%', '0%'] }} transition={{ duration: 1.3, ease: 'linear', delay: 0.25, times: [0, 0.3, 0.42, 0.74, 0.84, 1] }}>
           <div><h2>{w.title}</h2><p className="row wide-gap fact"><span>{shortDay(w.startsAt)}</span><span>{span(w.startsAt, w.endsAt)}, Nigeria time</span></p></div>
           <div>
             {w.replayReady ? <><h3>Replay</h3><button className="btn" disabled={busy} onClick={() => open('replay')}>Watch the replay</button></>
@@ -188,7 +193,7 @@ export const Ticket: React.FC<{ id: string }> = ({ id }) => {
               : <><h3>Joining link</h3><p className="muted">{joinable ? 'The class opens in Zoom or Google Meet.' : 'This button opens 30 minutes before we start.'}</p><button className="btn" style={{ minHeight: 58, fontSize: 18 }} disabled={!joinable || busy} onClick={() => open('join')}>Join the webinar</button>{w.recording && <p className="fine muted">This class is recorded. By joining you agree to that.</p>}</>}
             <Problem>{problem}</Problem>
           </div>
-        </div>
+        </m.div></div>
         <div className="row mt"><Link href="/account" className="btn line">Go to my account</Link><Link href="/forum" className="btn line">Ask a question on the forum</Link></div>
       </div></section>
       {!!reading?.articles.length && !over && <section className="wrap band"><h2 className="mb">While you wait</h2><div className="grid" style={{ '--min': '280px', '--gap': '28px' } as React.CSSProperties}>{reading.articles.slice(0, 3).map((a) => <ArticleCard key={a.id} a={a} />)}</div></section>}

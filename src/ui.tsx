@@ -4,6 +4,7 @@ import { ago, clock, dayNum, monthYear, plural, price, weekday } from './lib/for
 import { ALT, PhotoName, POSITION, src, TOPIC_PHOTO } from './lib/photos';
 import { shrinkPhoto } from './lib/photo';
 import { go, Link } from './lib/router';
+import { AnimatePresence, DROP, m, Rock, useReducedMotion } from './motion';
 
 /* ---------- pictures ---------- */
 export const Photo: React.FC<{ n: PhotoName; className?: string; style?: React.CSSProperties; sizes?: string; alt?: string; eager?: boolean }> = ({ n, className, style, sizes = '(max-width: 700px) 100vw, 50vw', alt, eager }) => (
@@ -17,28 +18,66 @@ export const Face: React.FC<{ person: Pick<Person, 'name' | 'photoUrl'>; style?:
   person.photoUrl ? <img src={person.photoUrl} alt={person.name} className="egg" style={style} loading="lazy" />
     : <div className="egg blank" aria-hidden="true" style={style}>{person.name.split(/\s+/).map((w) => w[0]).slice(0, 2).join('').toUpperCase()}</div>;
 
-export const Tray: React.FC<{ photos: PhotoName[]; hideOnPhone?: number }> = ({ photos, hideOnPhone = 3 }) => (
-  <div className="tray">
-    {photos.map((n, i) => (
-      <div key={n} className={`cup ${i >= hideOnPhone ? 'desk' : ''}`}>
-        <div><Photo n={n} className="egg" sizes="(max-width: 640px) 33vw, 300px" eager /></div>
-        <svg viewBox="0 0 200 110" preserveAspectRatio="none" aria-hidden="true"><path d="M0 2L9 2C22 34 52 56 100 56S178 34 191 2L200 2V111H0Z" fill="#1a2fb0" /></svg>
-      </div>
-    ))}
-  </div>
+const EggInTray: React.FC<{ n: PhotoName; delay: number }> = ({ n, delay }) => (
+  <AnimatePresence mode="wait">
+    <m.div key={n} initial={{ y: -90, rotate: -16, opacity: 0 }} animate={{ y: 0, rotate: 0, opacity: 1, transition: { ...DROP, delay, opacity: { duration: 0.12, delay } } }} exit={{ y: -70, rotate: 12, opacity: 0, transition: { duration: 0.24, ease: 'easeIn' } }} style={{ transformOrigin: '50% 85%' }}>
+      <Photo n={n} className="egg" sizes="(max-width: 640px) 33vw, 300px" eager />
+    </m.div>
+  </AnimatePresence>
 );
 
+/** Eggs in a tray. With `more`, one egg at a time is lifted out and another photo takes its place. */
+export const Tray: React.FC<{ photos: PhotoName[]; more?: PhotoName[]; hideOnPhone?: number }> = ({ photos, more, hideOnPhone = 3 }) => {
+  const still = useReducedMotion();
+  const [shown, setShown] = useState(photos);
+  const [first, setFirst] = useState(true);
+  const [paused, setPaused] = useState(false);
+  const turn = useRef({ slot: 1, waiting: more ?? [] });
+  useEffect(() => {
+    if (!more || still || paused) return;
+    let gone = false;
+    const t = window.setInterval(async () => {
+      if (document.hidden) return;
+      const { slot, waiting } = turn.current;
+      const [next, ...rest] = waiting;
+      const img = new Image();
+      Object.assign(img, { sizes: '(max-width: 640px) 33vw, 300px', ...src(next) });
+      await img.decode().catch(() => {}); // never swap in a photo that is still loading
+      if (gone) return;
+      setFirst(false);
+      setShown((s) => {
+        turn.current = { slot: (slot + 2) % (window.innerWidth <= 640 ? hideOnPhone : s.length), waiting: [...rest, s[slot]] };
+        return s.map((x, i) => (i === slot ? next : x));
+      });
+    }, 3200);
+    return () => { gone = true; window.clearInterval(t); };
+  }, [paused, still]);
+  return (
+    <div style={{ position: 'relative' }}>
+      <div className="tray">
+        {shown.map((n, i) => (
+          <div key={i} className={`cup ${i >= hideOnPhone ? 'desk' : ''}`}>
+            <div className="seat"><EggInTray n={n} delay={first ? 0.1 + i * 0.11 : 0} /></div>
+            <svg viewBox="0 0 200 110" preserveAspectRatio="none" aria-hidden="true"><path d="M0 2L9 2C22 34 52 56 100 56S178 34 191 2L200 2V111H0Z" fill="#1a2fb0" /></svg>
+          </div>
+        ))}
+      </div>
+      {more && !still && <button className="tray-stop" onClick={() => setPaused(!paused)}>{paused ? 'Play photos' : 'Pause photos'}</button>}
+    </div>
+  );
+};
+
 /** An e-book standing on a shelf. The uploaded cover is wrapped around it. */
-export const BookCover: React.FC<{ id: string; title: string; hasCover: boolean; width: number; version?: string }> = ({ id, title, hasCover, width, version }) => {
+export const BookCover: React.FC<{ id: string; title: string; hasCover: boolean; width: number; version?: string; turn?: boolean }> = ({ id, title, hasCover, width, version, turn }) => {
   const spine = ['#122285', '#a31a11', '#161616'][[...title].reduce((n, c) => n + c.charCodeAt(0), 0) % 3];
   return (
-    <div className="book" role="img" aria-label={`Book cover: ${title}`} style={{ '--w': `${width}px`, '--spine': spine } as React.CSSProperties}>
+    <m.div className="book" role="img" aria-label={`Book cover: ${title}`} style={{ '--w': `${width}px`, '--spine': spine } as React.CSSProperties} whileHover="face">
       <div className="shadow" />
-      <div className="body">
+      <m.div className="body" initial={{ rotateY: turn ? 78 : 31 }} animate={{ rotateY: 31 }} variants={{ face: { rotateY: 9 } }} transition={{ type: 'spring', stiffness: 90, damping: 14 }}>
         <div className="spine">{width > 120 && <span>{title}</span>}</div>
         <div className="face">{hasCover ? <img src={`/api/books/${id}/cover${version ? `?v=${encodeURIComponent(version)}` : ''}`} alt="" /> : <b>{title}</b>}</div>
-      </div>
-    </div>
+      </m.div>
+    </m.div>
   );
 };
 
@@ -50,8 +89,8 @@ export const Icon: React.FC<{ d: string; size?: number }> = ({ d, size = 22 }) =
 export const TicketCard: React.FC<{ w: Webinar }> = ({ w }) => {
   const full = w.seatsLeft === 0 && !w.myTicket;
   return (
-    <article className="ticket">
-      <div className="stub"><b>{dayNum(w.startsAt)}</b>{monthYear(w.startsAt)}<i /><i /></div>
+    <m.article className="ticket" initial={{ x: -46 }} whileInView={{ x: 0 }} viewport={{ once: true, amount: 0.3 }} whileHover="tear" transition={{ type: 'spring', stiffness: 150, damping: 17 }}>
+      <m.div className="stub" style={{ transformOrigin: '100% 100%' }} variants={{ tear: { rotate: -2.5, x: -5 } }} transition={{ type: 'spring', stiffness: 260, damping: 15 }}><b>{dayNum(w.startsAt)}</b>{monthYear(w.startsAt)}<i /><i /></m.div>
       <div className="what">
         <h3><Link href={`/webinars/${w.id}`}>{w.title}</Link></h3>
         <p className="muted">{w.description}</p>
@@ -62,7 +101,7 @@ export const TicketCard: React.FC<{ w: Webinar }> = ({ w }) => {
         {w.myTicket ? <Link className="btn sm" href={`/webinars/${w.id}/ticket`}>My ticket</Link>
           : full ? <span className="strong">Full</span> : <Link className="btn sm" href={`/webinars/${w.id}`}>Get a seat</Link>}
       </div>
-    </article>
+    </m.article>
   );
 };
 export const ArticleCard: React.FC<{ a: Article }> = ({ a }) => (
@@ -75,7 +114,7 @@ export const ArticleCard: React.FC<{ a: Article }> = ({ a }) => (
 );
 export const QuestionRow: React.FC<{ q: Question }> = ({ q }) => (
   <article className="question">
-    <div className="egg-num"><b>{q.commentCount}</b>{q.commentCount === 1 ? 'reply' : 'replies'}</div>
+    <Rock className="egg-num"><b>{q.commentCount}</b>{q.commentCount === 1 ? 'reply' : 'replies'}</Rock>
     <div><h3><Link href={`/forum/${q.id}`}>{q.title}</Link></h3><p>{q.author.name} in {q.section}, {ago(q.createdAt)}</p></div>
   </article>
 );
@@ -223,7 +262,7 @@ export const Loading: React.FC = () => {
     const t = [window.setTimeout(() => set(1), 250), window.setTimeout(() => set(2), 5000)];
     return () => t.forEach(clearTimeout);
   }, []);
-  return <p role="status" className="wrap band lead" style={{ minHeight: '60vh' }}>{stage > 0 && (stage > 1 ? 'Still loading. This can take up to a minute the first time.' : 'Loading…')}</p>;
+  return <div role="status" className="wrap band lead col" style={{ minHeight: '60vh' }}>{stage > 0 && <m.div className="egg-num" aria-hidden="true" style={{ transformOrigin: '50% 90%' }} animate={{ rotate: [0, -13, 11, -8, 5, 0] }} transition={{ duration: 1.1, repeat: Infinity, repeatDelay: 0.5 }} />}{stage > 0 && (stage > 1 ? 'Still loading. This can take up to a minute the first time.' : 'Loading…')}</div>;
 };
 export const Failed: React.FC<{ error: ApiError; retry?: () => void }> = ({ error, retry }) => (
   <section className="wrap band col gap-24" style={{ alignItems: 'flex-start', minHeight: '55vh' }}>

@@ -5,6 +5,7 @@ import { ago, date, naira, plural, shortDay } from '../lib/format';
 import { go, Link, usePath, useTitle } from '../lib/router';
 import { DRAFT_POLICIES } from '../pages/About';
 import { PAY_STATUS } from '../pages/Account';
+import { m } from '../motion';
 import { Mark } from '../Shell';
 import { Area, Confirm, Dialog, Failed, Field, Loading, Problem, SearchBox, useAction } from '../ui';
 import { ArticleForm, ArticleList, BookForm, BookList, PeopleList, PersonForm, WebinarForm, WebinarList } from './Content';
@@ -75,7 +76,7 @@ const Overview: React.FC = () => {
       <div className="grid" style={{ '--min': '380px', '--gap': '56px' } as React.CSSProperties}>
         <div className="col"><h2>To do</h2>{todo.length ? <nav className="menu-list" aria-label="To do">{todo.map(([x, h]) => <Link key={x} href={h} style={{ fontSize: 20 }}>{x}</Link>)}</nav> : <p className="lead">Nothing is waiting for you.</p>}</div>
         <div className="col"><h2>Profit per webinar</h2>
-          {data.profit.length ? data.profit.map((p) => <div className="bar" key={p.id}><p><span>{p.title}</span><span>{naira(p.profitNgn)}</span></p><div><i className={p.profitNgn < 0 ? 'loss' : ''} style={{ width: `${(100 * Math.abs(p.profitNgn)) / most}%` }} /></div></div>) : <p className="lead">This fills in after your first webinar.</p>}
+          {data.profit.length ? data.profit.map((p) => <div className="bar" key={p.id}><p><span>{p.title}</span><span>{naira(p.profitNgn)}</span></p><div><m.i className={p.profitNgn < 0 ? 'loss' : ''} initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true }} transition={{ duration: 0.7, ease: [0.2, 0.8, 0.2, 1] }} style={{ transformOrigin: '0 50%', width: `${(100 * Math.abs(p.profitNgn)) / most}%` }} /></div></div>) : <p className="lead">This fills in after your first webinar.</p>}
           <p className="fine">Ticket sales less refunds, payment charges, the facilitator fee and other costs.</p></div>
       </div>
       <div className="col"><h2>Latest payments</h2><PaymentTable list={(pay?.payments ?? []).slice(0, 5)} /></div>

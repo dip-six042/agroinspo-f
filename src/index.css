@@ -120,16 +120,20 @@ h3 a, .plain { text-decoration: none; }
 .egg-num { flex: none; width: 66px; height: 84px; border-radius: var(--egg); background: var(--yolk); display: flex; flex-direction: column; align-items: center; justify-content: center; padding-top: 8px; font-size: 14px; font-weight: 500; line-height: 1.2; }
 .egg-num b { font-size: 26px; font-weight: 800; font-stretch: 80%; line-height: 1; }
 .egg-ini { flex: none; width: 48px; height: 60px; border-radius: var(--egg); background: var(--yolk); display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 20px; }
-.tray { display: flex; max-width: 1500px; margin: 0 auto; }
+.tray { clip-path: inset(-300px 0 0 0); display: flex; max-width: 1500px; margin: 0 auto; }
 .cup { flex: 1 1 0; min-width: 0; position: relative; }
-.cup > div { padding: 0 7%; }
+.cup > .seat { margin: 0 7%; aspect-ratio: 3 / 4; pointer-events: none; }
+.tray-stop { position: absolute; right: clamp(16px, 3.5vw, 44px); top: 100%; z-index: 1; min-height: 44px; border: 0; background: none; color: #fff; font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
 .cup svg { position: absolute; left: -1px; bottom: -1px; width: calc(100% + 2px); height: 40%; }
 
 /* ---------- home ---------- */
 .big-link { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 32px; padding: clamp(14px, 1.6vw, 22px) 0; border-top: 2px solid var(--ink); text-decoration: none; }
 .big-link:last-child { border-bottom: 2px solid var(--ink); }
 .big-link b { flex: 1 1 340px; font-size: clamp(52px, 8vw, 108px); font-weight: 800; font-stretch: 75%; line-height: .95; letter-spacing: -.02em; }
-.big-link span { flex: 0 1 380px; font-size: 19px; font-weight: 500; line-height: 1.35; }
+.big-link b { position: relative; overflow: hidden; }
+.big-link b i { position: absolute; left: 0; top: .16em; width: .52em; height: .68em; border-radius: var(--egg); background: var(--yolk); }
+.big-link b span { display: inline-block; font: inherit; }
+.big-link > span { flex: 0 1 380px; font-size: 19px; font-weight: 500; line-height: 1.35; }
 .side-story { border-top: 4px solid var(--ink); padding-top: 14px; display: flex; gap: 20px; justify-content: space-between; }
 .side-story .egg { flex: none; width: 92px; height: 122px; }
 
@@ -146,6 +150,8 @@ h3 a, .plain { text-decoration: none; }
 .pass { display: flex; flex-wrap: wrap; border: 2px solid var(--ink); background: #fff; }
 .pass > :first-child { flex: 2 1 400px; min-width: 0; padding: clamp(22px, 4vw, 52px); display: flex; flex-direction: column; gap: 20px; align-items: flex-start; }
 .pass > :last-child { flex: 1 1 280px; min-width: 0; border-left: 2px dashed var(--ink); padding: clamp(22px, 3vw, 44px); display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+.slot { overflow: hidden; border-top: 8px solid var(--ink); }
+.slot .pass { border-top: 0; }
 .play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 62px; height: 78px; border-radius: var(--egg); background: #fff; display: flex; align-items: center; justify-content: center; }
 
 /* ---------- lists ---------- */
@@ -193,7 +199,7 @@ h3 a, .plain { text-decoration: none; }
 .shelf .under { padding: 18px 20px 0 4px; display: flex; justify-content: space-between; gap: 14px; }
 .book { flex: none; position: relative; width: calc(var(--w) * 1.07); height: calc(var(--w) * 1.42); perspective: calc(var(--w) * 6); perspective-origin: 50% 40%; }
 .book .shadow { position: absolute; left: 0; right: 3%; bottom: -3px; height: calc(var(--w) * .07); background: rgba(0, 0, 0, .45); filter: blur(calc(var(--w) * .035)); }
-.book .body { position: absolute; left: calc(var(--w) * .09); top: 0; width: var(--w); height: 100%; transform-style: preserve-3d; transform: rotateY(31deg); }
+.book .body { position: absolute; left: calc(var(--w) * .09); top: 0; width: var(--w); height: 100%; transform-style: preserve-3d; }
 .book .spine { position: absolute; left: 0; top: 0; width: calc(var(--w) * .18); height: 100%; background: var(--spine); transform-origin: 0 50%; transform: rotateY(90deg); display: flex; align-items: center; justify-content: center; }
 .book .spine span { transform: scaleX(-1); writing-mode: vertical-rl; font-size: calc(var(--w) * .075); font-weight: 700; font-stretch: 78%; line-height: 1; white-space: nowrap; color: #fff; max-height: 92%; overflow: hidden; }
 .book .face { position: absolute; inset: 0; overflow: hidden; background: var(--spine); border-radius: 0 3px 3px 0; }
@@ -238,10 +244,19 @@ dialog::backdrop { background: rgba(0, 0, 0, .6); }
 @media (max-width: 800px) { .pass > * { flex-basis: 100% !important; } .pass > :last-child { border-left: 0; border-top: 2px dashed var(--ink); } }
 @media (max-width: 640px) {
   .desk { display: none !important; }
+  .tray + .tray-stop { top: calc(100% - 4px); }
+  .next { padding-top: 24px; }
   .ticket .stub { border-right: 0; border-bottom: 2px dashed var(--ink); }
   .ticket .stub i { display: none; }
   .ticket .btn, .stack-btn { width: 100%; }
   .question { gap: 14px; }
   .reply { gap: 12px; }
 }
-@media (prefers-reduced-motion: no-preference) { .btn, .tabs a { transition: background-color .12s, color .12s; } .faq summary svg { transition: transform .15s; } }
+@media (prefers-reduced-motion: no-preference) {
+  .btn:active { transform: scale(.96); }
+  dialog[open] { animation: open .22s cubic-bezier(.2, .9, .3, 1.2); }
+  @keyframes open { from { transform: scale(.92); } }
+  .faq { interpolate-size: allow-keywords; }
+  .faq details::details-content { height: 0; overflow: hidden; transition: height .25s, content-visibility .25s allow-discrete; }
+  .faq details[open]::details-content { height: auto; }
+  .btn, .tabs a { transition: background-color .12s, color .12s; } .faq summary svg { transition: transform .15s; } }

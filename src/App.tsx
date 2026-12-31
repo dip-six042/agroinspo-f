@@ -1,6 +1,7 @@
 import React, { lazy, Suspense, useEffect } from 'react';
 import { AuthProvider } from './lib/auth';
 import { go, usePath } from './lib/router';
+import { Moves } from './motion';
 import { Footer, Header } from './Shell';
 import { Failed, Loading } from './ui';
 import { ApiError } from './lib/api';
@@ -80,5 +81,5 @@ const Site: React.FC = () => {
 };
 
 export default function App() {
-  return <AuthProvider><Site /></AuthProvider>;
+  return <Moves><AuthProvider><Site /></AuthProvider></Moves>;
 }
