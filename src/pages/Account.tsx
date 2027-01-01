@@ -45,8 +45,8 @@ export const Login: React.FC = () => {
       <Field label="Email address" type="email" autoComplete="email" value={email} onChange={setEmail} required />
       <Password value={pw} onChange={setPw} />
       <Problem>{error}</Problem>
-      <button className="btn full" style={{ minHeight: 60, fontSize: 19 }} disabled={busy}>{busy ? 'Logging in…' : 'Log in'}</button>
-      <p style={{ lineHeight: 1.9 }}><Link href="/forgot">Forgot your password?</Link><br />New here? <Link href={`/signup${next ? `?next=${encodeURIComponent(next)}` : ''}`}>Create a free account</Link></p>
+      <button className="btn yellow full" style={{ minHeight: 60, fontSize: 19 }} disabled={busy}>{busy ? 'Logging in…' : 'Log in'}</button>
+      <p style={{ lineHeight: 1.9 }}><Link href="/forgot" className="blue-link">Forgot your password?</Link><br />New here? <Link className="yellow-link" href={`/signup${next ? `?next=${encodeURIComponent(next)}` : ''}`}>Create a free account</Link></p>
     </AuthPage>
   );
 };
@@ -68,8 +68,8 @@ export const Signup: React.FC = () => {
       <Field label="Email address" type="email" autoComplete="email" value={email} onChange={setEmail} required />
       <Password value={pw} onChange={setPw} fresh />
       <Problem>{error}</Problem>
-      <button className="btn full" style={{ minHeight: 60, fontSize: 19 }} disabled={busy}>{busy ? 'Creating…' : 'Create account'}</button>
-      <p className="fine">By joining you accept our <Link href="/policies">terms and privacy rules</Link>. Have an account? <Link href={`/login${next ? `?next=${encodeURIComponent(next)}` : ''}`}>Log in</Link></p>
+      <button className="btn yellow full" style={{ minHeight: 60, fontSize: 19 }} disabled={busy}>{busy ? 'Creating…' : 'Create account'}</button>
+      <p className="fine">By joining you accept our <Link href="/policies">terms and privacy rules</Link>. Have an account? <Link className="yellow-link" href={`/login${next ? `?next=${encodeURIComponent(next)}` : ''}`}>Log in</Link></p>
     </AuthPage>
   );
 };
@@ -87,7 +87,7 @@ export const Forgot: React.FC = () => {
       ) : (
         <><p className="lead">Type the email address you joined with. We will send you a link.</p><Field label="Email address" type="email" autoComplete="email" value={email} onChange={setEmail} required /><Problem>{error}</Problem><button className="btn full" disabled={busy}>{busy ? 'Sending…' : 'Send the link'}</button></>
       )}
-      <p><Link href="/login">Back to log in</Link></p>
+      <p><Link href="/login" className="yellow-link">Back to log in</Link></p>
     </AuthPage>
   );
 };
@@ -101,7 +101,7 @@ export const Reset: React.FC<{ token: string }> = ({ token }) => {
   return (
     <AuthPage photos={['nigeria', 'trays']} onSubmit={() => run(async () => { await api.post('/auth/reset-password', { token, password: pw }); setUser(null); setDone(true); })}>
       <h1>{done ? 'Password changed' : 'Choose a new password'}</h1>
-      {done ? <Link href="/login" className="btn full">Log in</Link> : <><Password label="New password" value={pw} onChange={setPw} fresh /><Problem>{error}</Problem><button className="btn full" disabled={busy}>Save password</button><p><Link href="/forgot">Send me a new link</Link></p></>}
+      {done ? <Link href="/login" className="btn yellow full">Log in</Link> : <><Password label="New password" value={pw} onChange={setPw} fresh /><Problem>{error}</Problem><button className="btn full" disabled={busy}>Save password</button><p><Link href="/forgot">Send me a new link</Link></p></>}
     </AuthPage>
   );
 };

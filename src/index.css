@@ -63,6 +63,8 @@ h3 a, .plain { text-decoration: none; }
 .btn.line:hover { background: var(--ink); color: #fff; }
 .btn.on-blue, .btn.on-blue:hover { background: var(--yolk); border-color: var(--yolk); color: var(--ink); }
 .btn.on-blue:hover { background: #fff; border-color: #fff; }
+.btn.yellow { background: var(--yolk); border-color: var(--yolk); color: var(--ink); }
+.btn.yellow:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
 .btn.clear { background: transparent; color: var(--ink); border-color: transparent; }
 .btn.clear:hover { text-decoration: underline; background: transparent; }
 .btn.danger { background: #fff; color: #9c170d; border-color: #9c170d; }
@@ -227,6 +229,10 @@ h3 a, .plain { text-decoration: none; }
 .auth { display: flex; flex-wrap: wrap-reverse; min-height: 100vh; }
 .auth > * { flex: 1 1 440px; min-width: 0; }
 .auth main { padding: 20px clamp(16px, 5vw, 80px) 48px; display: flex; flex-direction: column; gap: 36px; }
+.auth .blue-link { color: var(--blue); font-weight: 600; }
+/* Yellow letters can't be read on white, so the yellow goes behind the words. */
+.auth .yellow-link { background: var(--yolk); color: var(--ink); padding: 5px 9px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+.auth .yellow-link:hover { background: var(--ink); color: #fff; }
 .auth form { width: 100%; max-width: 500px; margin: auto; display: flex; flex-direction: column; gap: 20px; }
 .auth h1 { font-size: clamp(50px, 6vw, 80px); }
 .auth .pic { background: var(--yolk); display: flex; flex-direction: column; justify-content: flex-end; min-height: 180px; }
