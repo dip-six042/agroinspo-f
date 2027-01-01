@@ -54,7 +54,7 @@ export const Tray: React.FC<{ photos: PhotoName[]; more?: PhotoName[]; hideOnPho
     return () => { gone = true; window.clearInterval(t); };
   }, [paused, still]);
   return (
-    <div style={{ position: 'relative' }}>
+    <div onPointerEnter={() => setPaused(true)} onPointerLeave={() => setPaused(false)}>{/* photos wait while someone points at them */}
       <div className="tray">
         {shown.map((n, i) => (
           <div key={i} className={`cup ${i >= hideOnPhone ? 'desk' : ''}`}>
@@ -63,7 +63,6 @@ export const Tray: React.FC<{ photos: PhotoName[]; more?: PhotoName[]; hideOnPho
           </div>
         ))}
       </div>
-      {more && !still && <button className="tray-stop" onClick={() => setPaused(!paused)}>{paused ? 'Play photos' : 'Pause photos'}</button>}
     </div>
   );
 };

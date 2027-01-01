@@ -31,7 +31,7 @@ export const Home: React.FC = () => {
         </div>
         <Tray photos={['trays', 'chick', 'uganda', 'eggs', 'layers']} more={['kampala', 'hens', 'nigeria', 'broilers', 'man', 'ghana']} />
       </section>
-      <section className="blue next" aria-label="Next webinar">
+      <section className="blue" aria-label="Next webinar">
         <div className="wrap split" style={{ alignItems: 'center', gap: '22px 40px', paddingBlock: '26px clamp(36px, 4vw, 56px)', minHeight: 200 }}>
           {next ? (
             <>

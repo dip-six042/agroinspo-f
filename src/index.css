@@ -141,7 +141,6 @@ h3 a, .plain { text-decoration: none; }
 .tray { clip-path: inset(-300px 0 0 0); display: flex; max-width: 1500px; margin: 0 auto; }
 .cup { flex: 1 1 0; min-width: 0; position: relative; }
 .cup > .seat { margin: 0 7%; aspect-ratio: 3 / 4; pointer-events: none; }
-.tray-stop { position: absolute; right: clamp(16px, 3.5vw, 44px); top: 100%; z-index: 1; min-height: 44px; border: 0; background: none; color: #fff; font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
 .cup svg { position: absolute; left: -1px; bottom: -1px; width: calc(100% + 2px); height: 40%; }
 
 /* ---------- home ---------- */
@@ -266,8 +265,6 @@ dialog::backdrop { background: rgba(0, 0, 0, .6); }
 @media (max-width: 800px) { .pass > * { flex-basis: 100% !important; } .pass > :last-child { border-left: 0; border-top: 2px dashed var(--ink); } }
 @media (max-width: 640px) {
   .desk { display: none !important; }
-  .tray + .tray-stop { top: calc(100% - 4px); }
-  .next { padding-top: 24px; }
   .ticket .stub { border-right: 0; border-bottom: 2px dashed var(--ink); }
   .ticket .stub i { display: none; }
   .ticket .btn, .stack-btn { width: 100%; }
