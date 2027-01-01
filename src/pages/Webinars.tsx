@@ -185,7 +185,7 @@ export const Ticket: React.FC<{ id: string }> = ({ id }) => {
         <h1 style={{ marginBottom: 12 }}>{w.state === 'cancelled' ? 'This webinar was cancelled' : w.replayReady ? 'Your replay' : over ? 'This class has finished' : 'Your seat is saved'}</h1>
         <p className="lead" style={{ marginBottom: 36 }}>{w.state === 'cancelled' ? 'If you paid, your money is on its way back to you.' : w.replayReady ? 'Watch it as many times as you like.' : over ? (w.recording ? 'We will email you when the replay is ready.' : 'Thank you for coming.') : 'We have emailed your ticket. We will remind you a day before and an hour before.'}</p>
         {/* The ticket comes out of a printer slot. */}
-        <div className="slot"><m.div className="pass" initial={still || printed ? false : { y: '-101%' }} onAnimationComplete={() => { try { localStorage.setItem(`printed-${id}`, '1'); } catch { /* private window */ } }} animate={still || printed ? { y: 0 } : { y: ['-101%', '-68%', '-68%', '-27%', '-27%', '0%'] }} transition={{ duration: 1.3, ease: 'linear', delay: 0.25, times: [0, 0.3, 0.42, 0.74, 0.84, 1] }}>
+        <div className="slot"><m.div className="pass" initial={still || printed ? false : { y: '-101%' }} onAnimationComplete={() => { try { localStorage.setItem(`printed-${id}`, '1'); } catch { /* private window */ } }} animate={{ y: 0 }} transition={{ duration: 1.1, ease: [0.45, 0, 0.15, 1], delay: 0.3 }}>
           <div><h2>{w.title}</h2><p className="row wide-gap fact"><span>{shortDay(w.startsAt)}</span><span>{span(w.startsAt, w.endsAt)}, Nigeria time</span></p></div>
           <div>
             {w.replayReady ? <><h3>Replay</h3><button className="btn" disabled={busy} onClick={() => open('replay')}>Watch the replay</button></>
@@ -212,8 +212,8 @@ export const PaymentResult: React.FC<{ reference: string }> = ({ reference }) =>
     const check = async (n: number) => {
       const r = await api.get<{ payment: Payment }>(`/payments/${encodeURIComponent(reference)}`).catch(() => null);
       if (gone) return;
-      if (r) setP(r.payment);
       if (r?.payment.status === 'successful' && r.payment.purpose === 'event_ticket') return go(`/webinars/${r.payment.subjectId}/ticket`, { replace: true });
+      if (r) setP(r.payment);
       if (r && !['initiated', 'pending'].includes(r.payment.status)) return;
       setTries(n + 1);
       if (n < 20) t = window.setTimeout(() => check(n + 1), 2000);

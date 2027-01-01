@@ -1,4 +1,5 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import { go } from './router';
 import { api, forgetPages, Me, Notice, Site, useData } from './api';
 
 interface Auth {
@@ -18,22 +19,27 @@ interface Auth {
   resend: () => Promise<void>;
   readNotice: (id?: string) => void;
 }
+/** Who is signed in, for code outside React. Undefined until the server has said. */
+export const session: { user?: Me | null; ready: Promise<void> } = {
+  ready: api.get<{ user: Me | null }>('/auth/me').then((r) => { session.user ??= r.user; }, () => { session.user ??= null; })
+};
 const Ctx = createContext<Auth>(null!);
 export const useAuth = () => useContext(Ctx);
 
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [user, setMe] = useState<Me | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [user, setMe] = useState<Me | null>(session.user ?? null);
+  const [loading, setLoading] = useState(session.user === undefined);
   const [devLink, setDevLink] = useState('');
   const [box, setBox] = useState<{ notifications: Notice[]; unread: number }>({ notifications: [], unread: 0 });
   const { data: site, reload: reloadSite } = useData<Site>('/site');
 
   const setUser = useCallback((u: Me | null) => {
     forgetPages(); // pages differ for each member
+    session.user = u;
     setMe(u);
   }, []);
   useEffect(() => {
-    api.get<{ user: Me | null }>('/auth/me').then((r) => setMe(r.user)).catch(() => {}).finally(() => setLoading(false));
+    session.ready.then(() => { setMe(session.user ?? null); setLoading(false); });
   }, []);
 
   useEffect(() => {
@@ -59,6 +65,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     },
     async logout() {
       await api.post('/auth/logout').catch(() => {});
+      await go('/'); // leave the account page before it empties
       setDevLink('');
       setUser(null);
     },

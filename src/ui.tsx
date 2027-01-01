@@ -1,8 +1,9 @@
-import React, { useEffect, useId, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useId, useRef, useState } from 'react';
 import { api, ApiError, Article, Person, Question, Webinar } from './lib/api';
 import { ago, clock, dayNum, monthYear, plural, price, weekday } from './lib/format';
 import { ALT, PhotoName, POSITION, src, TOPIC_PHOTO } from './lib/photos';
 import { shrinkPhoto } from './lib/photo';
+import { opening, RockingEgg } from './loader';
 import { go, Link } from './lib/router';
 import { AnimatePresence, DROP, m, Rock, useReducedMotion } from './motion';
 
@@ -20,7 +21,7 @@ export const Face: React.FC<{ person: Pick<Person, 'name' | 'photoUrl'>; style?:
 
 const EggInTray: React.FC<{ n: PhotoName; delay: number }> = ({ n, delay }) => (
   <AnimatePresence mode="wait">
-    <m.div key={n} initial={{ y: -90, rotate: -16, opacity: 0 }} animate={{ y: 0, rotate: 0, opacity: 1, transition: { ...DROP, delay, opacity: { duration: 0.12, delay } } }} exit={{ y: -70, rotate: 12, opacity: 0, transition: { duration: 0.24, ease: 'easeIn' } }} style={{ transformOrigin: '50% 85%' }}>
+    <m.div key={n} initial={{ y: -80, rotate: -12, opacity: 0 }} animate={{ y: 0, rotate: 0, opacity: 1, transition: { ...DROP, delay, opacity: { duration: 0.28, delay } } }} exit={{ y: -60, rotate: 8, opacity: 0, transition: { duration: 0.4, ease: [0.5, 0, 0.8, 0.4] } }} style={{ transformOrigin: '50% 85%' }}>
       <Photo n={n} className="egg" sizes="(max-width: 640px) 33vw, 300px" eager />
     </m.div>
   </AnimatePresence>
@@ -57,7 +58,7 @@ export const Tray: React.FC<{ photos: PhotoName[]; more?: PhotoName[]; hideOnPho
       <div className="tray">
         {shown.map((n, i) => (
           <div key={i} className={`cup ${i >= hideOnPhone ? 'desk' : ''}`}>
-            <div className="seat"><EggInTray n={n} delay={first ? 0.1 + i * 0.11 : 0} /></div>
+            <div className="seat"><EggInTray n={n} delay={first ? (opening.now ? 0.4 : 0.1) + i * 0.1 : 0} /></div>
             <svg viewBox="0 0 200 110" preserveAspectRatio="none" aria-hidden="true"><path d="M0 2L9 2C22 34 52 56 100 56S178 34 191 2L200 2V111H0Z" fill="#1a2fb0" /></svg>
           </div>
         ))}
@@ -89,8 +90,8 @@ export const Icon: React.FC<{ d: string; size?: number }> = ({ d, size = 22 }) =
 export const TicketCard: React.FC<{ w: Webinar }> = ({ w }) => {
   const full = w.seatsLeft === 0 && !w.myTicket;
   return (
-    <m.article className="ticket" initial={{ x: -46 }} whileInView={{ x: 0 }} viewport={{ once: true, amount: 0.3 }} whileHover="tear" transition={{ type: 'spring', stiffness: 150, damping: 17 }}>
-      <m.div className="stub" style={{ transformOrigin: '100% 100%' }} variants={{ tear: { rotate: -2.5, x: -5 } }} transition={{ type: 'spring', stiffness: 260, damping: 15 }}><b>{dayNum(w.startsAt)}</b>{monthYear(w.startsAt)}<i /><i /></m.div>
+    <m.article className="ticket" initial={{ x: -28 }} whileInView={{ x: 0 }} viewport={{ once: true, amount: 0.3 }} whileHover="tear" transition={{ type: 'spring', stiffness: 110, damping: 20 }}>
+      <m.div className="stub" style={{ transformOrigin: '100% 100%' }} variants={{ tear: { rotate: -2.5, x: -5 } }} transition={{ type: 'spring', stiffness: 180, damping: 18 }}><b>{dayNum(w.startsAt)}</b>{monthYear(w.startsAt)}<i /><i /></m.div>
       <div className="what">
         <h3><Link href={`/webinars/${w.id}`}>{w.title}</Link></h3>
         <p className="muted">{w.description}</p>
@@ -256,13 +257,26 @@ export const Confirm: React.FC<{ title: string; text?: React.ReactNode; yes: str
 };
 
 /* ---------- waiting, errors, nothing here ---------- */
+/** Waits a moment before it says anything, and lets the content fade in when it comes. */
 export const Loading: React.FC = () => {
   const [stage, set] = useState(0);
+  const box = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const t = [window.setTimeout(() => set(1), 250), window.setTimeout(() => set(2), 5000)];
     return () => t.forEach(clearTimeout);
   }, []);
-  return <div role="status" className="wrap band lead col" style={{ minHeight: '60vh' }}>{stage > 0 && <m.div className="egg-num" aria-hidden="true" style={{ transformOrigin: '50% 90%' }} animate={{ rotate: [0, -13, 11, -8, 5, 0] }} transition={{ duration: 1.1, repeat: Infinity, repeatDelay: 0.5 }} />}{stage > 0 && (stage > 1 ? 'Still loading. This can take up to a minute the first time.' : 'Loading…')}</div>;
+  useLayoutEffect(() => {
+    const parent = box.current!.parentElement!;
+    const before = new Set(parent.children);
+    return () => queueMicrotask(() => {
+      for (const el of parent.children) if (!before.has(el)) el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: 'ease-out' });
+    });
+  }, []);
+  return (
+    <div ref={box} role="status" className="loading">
+      {stage > 0 && <><RockingEgg /><p>{stage > 1 ? 'Still loading. This can take up to a minute the first time.' : 'Loading…'}</p></>}
+    </div>
+  );
 };
 export const Failed: React.FC<{ error: ApiError; retry?: () => void }> = ({ error, retry }) => (
   <section className="wrap band col gap-24" style={{ alignItems: 'flex-start', minHeight: '55vh' }}>

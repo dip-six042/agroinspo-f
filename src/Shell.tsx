@@ -40,8 +40,8 @@ export const Header: React.FC = () => {
         <div className="menu" ref={box}>
           <button aria-expanded={open} aria-controls="phone-menu" onClick={() => setOpen(!open)}><Icon d={open ? 'M6 6l12 12M18 6L6 18' : 'M4 7h16M4 12h16M4 17h16'} size={20} />{open ? 'Close' : 'Menu'}</button>
           <AnimatePresence>{open && (
-            <m.nav id="phone-menu" aria-label="Phone menu" onClick={() => setOpen(false)} initial={{ clipPath: 'inset(0 0 100% 0)' }} animate={{ clipPath: 'inset(0 0 0% 0)' }} exit={{ clipPath: 'inset(0 0 100% 0)' }} transition={{ duration: 0.24, ease: [0.3, 0, 0.1, 1] }}>
-              {[...NAV, ...mine].map((x, i) => <m.div key={x[1]} initial={{ x: -34 }} animate={{ x: 0 }} transition={{ type: 'spring', stiffness: 260, damping: 20, delay: i * 0.03 }}>{link(x)}</m.div>)}
+            <m.nav id="phone-menu" aria-label="Phone menu" onClick={() => setOpen(false)} initial={{ clipPath: 'inset(0 0 100% 0)' }} animate={{ clipPath: 'inset(0 0 0% 0)' }} exit={{ clipPath: 'inset(0 0 100% 0)' }} transition={{ duration: 0.3, ease: [0.3, 0, 0.1, 1] }}>
+              {[...NAV, ...mine].map((x, i) => <m.div key={x[1]} initial={{ x: -24 }} animate={{ x: 0 }} transition={{ type: 'spring', stiffness: 220, damping: 26, delay: i * 0.025 }}>{link(x)}</m.div>)}
               <Link href="/webinars" className="btn">Join a webinar</Link>
             </m.nav>
           )}</AnimatePresence>

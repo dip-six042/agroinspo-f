@@ -191,7 +191,7 @@ export const Account: React.FC = () => {
           <h2 style={{ marginTop: 22 }}>Account</h2>
           <nav className="menu-list" aria-label="Account">
             <Link href="/account/details">My details</Link><Link href="/account/payments">Payments and receipts</Link><Link href="/about#contact">Get help</Link>
-            <button onClick={() => { go('/'); logout(); }}>Log out</button>
+            <button onClick={logout}>Log out</button>
           </nav>
         </div>
       </section>

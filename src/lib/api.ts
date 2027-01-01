@@ -32,14 +32,27 @@ export const api = {
 
 /** Pages already opened show their last content at once while a fresh copy loads. */
 const cache = new Map<string, unknown>();
-export const forgetPages = () => cache.clear();
+/** Fetched a moment ago for the page being opened, so that page need not ask again. */
+const fresh = new Set<string>();
+/** Still on its way. A page that opens in the meantime waits for this one instead of asking twice. */
+const coming = new Map<string, Promise<unknown>>();
+export const forgetPages = () => { cache.clear(); fresh.clear(); coming.clear(); };
+export async function preload(path: string) {
+  if (cache.has(path)) return;
+  const asked = coming.get(path) ?? api.get(path);
+  coming.set(path, asked);
+  const mine = () => coming.get(path) === asked && coming.delete(path); // not if someone has logged in or out since
+  await asked.then((data) => { if (mine()) { cache.set(path, data); fresh.add(path); } }, mine); // the page itself explains what went wrong
+}
 
 export function useData<T>(path: string | null) {
   const [state, set] = useState<{ path: string | null; data?: T; error?: ApiError }>({ path, data: path ? (cache.get(path) as T) : undefined });
   const load = useCallback(async () => {
     if (!path) return;
     try {
-      const data = await api.get<T>(path);
+      const early = coming.get(path) as Promise<T> | undefined;
+      coming.delete(path);
+      const data = await (early ?? api.get<T>(path));
       cache.set(path, data);
       set((s) => (s.path === path ? { path, data } : s));
     } catch (error) {
@@ -48,7 +61,7 @@ export function useData<T>(path: string | null) {
   }, [path]);
   useEffect(() => {
     set({ path, data: path ? (cache.get(path) as T) : undefined });
-    load();
+    if (!path || !fresh.delete(path)) load();
   }, [load, path]);
   // Never show the previous address's content under a new address.
   const current = state.path === path ? state : { data: path ? (cache.get(path) as T) : undefined, error: undefined };

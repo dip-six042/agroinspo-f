@@ -91,6 +91,22 @@ h3 a, .plain { text-decoration: none; }
 .yolk .note:not(.bad):not(.good) { background: #fff; }
 .trap { position: absolute; left: -9999px; }
 
+/* ---------- moving between pages ---------- */
+.head-stays .site-head { view-transition-name: site-head; }
+::view-transition-group(*) { animation-duration: .32s; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+/* The old words are nearly gone before the new ones show, so they never sit on top of each other. */
+::view-transition-old(*) { animation-duration: .17s; animation-timing-function: ease-in; }
+::view-transition-new(*) { animation-duration: .3s; animation-delay: .08s; animation-fill-mode: both; animation-timing-function: ease-out; }
+::view-transition-old(site-head), ::view-transition-new(site-head) { animation-duration: .3s; animation-delay: 0s; animation-timing-function: linear; }
+.roller { position: fixed; z-index: 20; inset: 0 0 auto; height: 5px; pointer-events: none; }
+.roller > i { position: absolute; inset: 0; background: var(--ink); transform-origin: 0 50%; }
+.roller > span { position: absolute; left: -30px; top: 3px; }
+.roller svg, .loading svg { display: block; }
+.loading { min-height: 62vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; padding: 40px 20px; text-align: center; font-size: 19px; font-weight: 600; }
+.loading svg { transform-origin: 50% 92%; animation: rock 1.5s ease-in-out infinite; }
+@keyframes rock { 0%, 100% { transform: rotate(0); } 15% { transform: rotate(-13deg); } 35% { transform: rotate(11deg); } 55% { transform: rotate(-7deg); } 75% { transform: rotate(4deg); } }
+@media (prefers-reduced-motion: reduce) { .loading svg { animation: none; } }
+
 /* ---------- header and footer ---------- */
 .site-head { position: relative; z-index: 5; background: #fff; border-bottom: 2px solid var(--ink); }
 .site-head.on-yolk { background: var(--yolk); }

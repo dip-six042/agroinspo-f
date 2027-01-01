@@ -1,8 +1,10 @@
-import React, { lazy, Suspense, useEffect } from 'react';
+import React, { lazy, Suspense } from 'react';
 import { AuthProvider } from './lib/auth';
-import { go, usePath } from './lib/router';
+import { admin, loadAdmin } from './lib/pages';
+import { usePath } from './lib/router';
 import { Moves } from './motion';
 import { Footer, Header } from './Shell';
+import { Roller } from './loader';
 import { Failed, Loading } from './ui';
 import { ApiError } from './lib/api';
 import { About, PersonPage, Policies } from './pages/About';
@@ -14,9 +16,9 @@ import { ArticlePage, Learn } from './pages/Learn';
 import { Checkout, NeedAccount, PaymentResult, Ticket, WebinarPage, Webinars } from './pages/Webinars';
 
 /** The admin is only downloaded when it's opened. After an update an open tab may ask for a file that is gone; one refresh fixes that. */
-const Admin = lazy(async () => {
+const LateAdmin = lazy(async () => {
   try {
-    const m = await import('./admin/Admin');
+    const m = await loadAdmin();
     sessionStorage.removeItem('agro-refreshed');
     return m;
   } catch (err) {
@@ -26,6 +28,7 @@ const Admin = lazy(async () => {
     return new Promise<never>(() => {});
   }
 });
+const Admin: React.FC<{ path: string[] }> = ({ path }) => { const Page = admin.Page || LateAdmin; return <Page path={path} />; };
 
 const mine = (page: React.ReactNode) => <NeedAccount>{page}</NeedAccount>;
 /** Address → page. Pages marked `mine` need an account. */
@@ -57,18 +60,9 @@ function find(path: string, query: URLSearchParams): { page: React.ReactNode; ba
   return null;
 }
 
-/** Links in emails and from the payment company arrive as /?verify=… /?reset=… /?payment=… */
-function incoming(query: URLSearchParams) {
-  const [v, r, p] = ['verify', 'reset', 'payment'].map((k) => query.get(k));
-  return v ? `/verify?token=${encodeURIComponent(v)}` : r ? `/reset?token=${encodeURIComponent(r)}` : p ? `/payment/${encodeURIComponent(p)}` : '';
-}
-
 const Site: React.FC = () => {
   const [path, search] = usePath().split('?');
   const query = new URLSearchParams(search);
-  const to = path === '/' ? incoming(query) : '';
-  useEffect(() => { if (to) go(to, { replace: true }); }, [to]);
-  if (to) return <Loading />;
   const found = find(path, query);
   if (found?.bare) return <Suspense fallback={<Loading />}>{found.page}</Suspense>;
   return (
@@ -81,5 +75,5 @@ const Site: React.FC = () => {
 };
 
 export default function App() {
-  return <Moves><AuthProvider><Site /></AuthProvider></Moves>;
+  return <Moves><AuthProvider><Roller /><Site /></AuthProvider></Moves>;
 }

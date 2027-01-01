@@ -13,9 +13,25 @@
     <meta property="og:type" content="website" />
     <meta property="og:image" content="https://agroinspo.com/share.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
+    <style>
+      /* The first thing on screen, drawn before anything else has downloaded. src/loader.tsx cracks it open. */
+      #egg { position: fixed; inset: 0; z-index: 100; overflow: hidden; }
+      #egg .half { position: absolute; inset: 0; background: #ffc629; display: flex; align-items: center; justify-content: center; will-change: transform; }
+      #egg .top { z-index: 1; clip-path: polygon(0 0, 100% 0, 100% calc(50% - 6px), calc(50% + 44px) calc(50% + -6px), calc(50% + 28px) calc(50% + 6px), calc(50% + 16px) calc(50% + -6px), calc(50% + 4px) calc(50% + 6px), calc(50% + -8px) calc(50% + -6px), calc(50% + -20px) calc(50% + 6px), calc(50% + -32px) calc(50% + -6px), calc(50% + -44px) calc(50% + 6px), 0 calc(50% + 6px)); }
+      #egg .bottom { clip-path: polygon(0 100%, 0 calc(50% + 5px), calc(50% + -44px) calc(50% + 5px), calc(50% + -32px) calc(50% + -7px), calc(50% + -20px) calc(50% + 5px), calc(50% + -8px) calc(50% + -7px), calc(50% + 4px) calc(50% + 5px), calc(50% + 16px) calc(50% + -7px), calc(50% + 28px) calc(50% + 5px), calc(50% + 44px) calc(50% + -7px), 100% calc(50% - 7px), 100% 100%); }
+      #egg svg { overflow: visible; transform-origin: 50% 92%; animation: egg-rock 1.5s ease-in-out infinite; }
+      #egg .shell { fill: #fff; stroke: #161616; stroke-width: 4; }
+      #egg .crack { fill: none; stroke: #161616; stroke-width: 4; stroke-linejoin: round; stroke-dasharray: 150; stroke-dashoffset: 150; }
+      #egg p { position: absolute; z-index: 2; inset: calc(50% + 92px) 20px auto; margin: 0; text-align: center; font: 600 17px Arial, sans-serif; color: #161616; opacity: 0; animation: egg-say .3s 5s forwards; }
+      @keyframes egg-rock { 0%, 100% { transform: rotate(0); } 15% { transform: rotate(-13deg); } 35% { transform: rotate(11deg); } 55% { transform: rotate(-7deg); } 75% { transform: rotate(4deg); } }
+      @keyframes egg-say { to { opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) { #egg svg { animation: none; } }
+    </style>
+    <noscript><style>#egg { display: none; }</style></noscript>
   </head>
   <body>
     <div id="root"></div>
+    <div id="egg" role="status" aria-label="Loading Agro Inspo"><div class="half top"><svg width="96" height="124" viewBox="0 0 96 124"><path class="shell" d="M48 4C74 4 92 45 92 76 92 104 72 120 48 120S4 104 4 76C4 45 22 4 48 4Z"/><path class="crack" d="M4 68L16 56 28 68 40 56 52 68 64 56 76 68 92 56"/></svg></div><div class="half bottom"><svg width="96" height="124" viewBox="0 0 96 124"><path class="shell" d="M48 4C74 4 92 45 92 76 92 104 72 120 48 120S4 104 4 76C4 45 22 4 48 4Z"/><path class="crack" d="M4 68L16 56 28 68 40 56 52 68 64 56 76 68 92 56"/></svg></div><p>Still loading. Your connection may be slow.</p></div>
     <noscript>Agro Inspo needs JavaScript. Please turn it on in your browser.</noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
