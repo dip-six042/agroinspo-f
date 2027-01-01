@@ -5,7 +5,7 @@ import { Prose } from '../lib/prose';
 import { Link, useTitle } from '../lib/router';
 import { Hatch, Rock } from '../motion';
 import { Contacts } from '../Shell';
-import { Area, Face, Failed, Field, Loading, Photo, Problem, TicketCard, useAction } from '../ui';
+import { Area, Face, Failed, Field, Loading, Photo, Problem, TicketCard, useAction, Wait } from '../ui';
 
 const ContactForm: React.FC = () => {
   const { user } = useAuth();
@@ -33,7 +33,7 @@ const ContactForm: React.FC = () => {
 
 export const About: React.FC = () => {
   const { user } = useAuth();
-  const { data } = useData<{ people: Person[] }>('/people');
+  const { data, error, reload } = useData<{ people: Person[] }>('/people');
   useTitle('About us', 'Agro Inspo is an agro institute and consulting firm teaching young people poultry farming.');
   useEffect(() => { if (window.location.hash === '#contact') document.getElementById('contact')?.scrollIntoView(); }, [data]);
   const teach = data?.people.filter((p) => p.kind === 'facilitator') ?? [];
@@ -47,6 +47,7 @@ export const About: React.FC = () => {
           <p style={{ flex: '2 1 320px', minWidth: 0, fontSize: 'clamp(21px, 2.1vw, 27px)', lineHeight: 1.4 }}>Agro Inspo is an agro institute and consulting firm. Our classes are taught by people who farm. We are starting with poultry.</p>
         </div>
       </div></section>
+      {!data && <section className="wrap band"><h2 style={{ marginBottom: 20 }}>Our experts</h2><Wait error={error} retry={reload} /></section>}
       {teach.length > 0 && (
         <section className="wrap band"><h2 style={{ marginBottom: 36 }}>Our experts</h2>
           <div className="grid" style={{ '--min': '230px', '--gap': '32px' } as React.CSSProperties}>{teach.map((p, i) => (

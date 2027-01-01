@@ -3,6 +3,7 @@ import { api, ApiError, Article, Person, Question, Webinar } from './lib/api';
 import { ago, clock, dayNum, monthYear, plural, price, weekday } from './lib/format';
 import { ALT, PhotoName, POSITION, src, TOPIC_PHOTO } from './lib/photos';
 import { shrinkPhoto } from './lib/photo';
+import { working } from './lib/working';
 import { opening, RockingEgg } from './loader';
 import { go, Link } from './lib/router';
 import { AnimatePresence, DROP, m, Rock, useReducedMotion } from './motion';
@@ -154,11 +155,11 @@ export const Select: React.FC<Box & { options: (string | [string, string])[] }> 
 export const Check: React.FC<{ checked: boolean; onChange: (v: boolean) => void; children: React.ReactNode }> = ({ checked, onChange, children }) => (
   <label className="check"><input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} /><span>{children}</span></label>
 );
-export const SearchBox: React.FC<{ label: string; value: string; onSearch: (v: string) => void; onBlue?: boolean }> = ({ label, value, onSearch, onBlue }) => {
+export const SearchBox: React.FC<{ label: string; value: string; onSearch: (v: string) => Promise<unknown>; onBlue?: boolean }> = ({ label, value, onSearch, onBlue }) => {
   const [v, set] = useState(value);
   useEffect(() => set(value), [value]);
   return (
-    <form className="search" role="search" onSubmit={(e) => { e.preventDefault(); onSearch(v.trim()); }}>
+    <form className="search" role="search" onSubmit={(e) => { e.preventDefault(); void onSearch(v.trim()).finally(working()); }}>
       <input type="search" aria-label={label} placeholder={label} value={v} onChange={(e) => set(e.target.value)} />
       <button className={`btn ${onBlue ? 'on-blue' : ''}`}>Search</button>
     </form>
@@ -173,6 +174,7 @@ export function useAction() {
   const run = async (work: () => Promise<unknown>) => {
     if (running.current) return false;
     running.current = true;
+    const done = working();
     setBusy(true);
     setError('');
     try {
@@ -184,6 +186,7 @@ export function useAction() {
       return false;
     } finally {
       running.current = false;
+      done();
       setBusy(false);
     }
   };
@@ -194,13 +197,19 @@ export const Problem: React.FC<{ children?: React.ReactNode }> = ({ children }) 
 /** A file button. Pictures are made smaller before they are sent. */
 export const FileButton: React.FC<{ accept: string; onFile: (f: File) => void; children: React.ReactNode; disabled?: boolean; shrink?: boolean; className?: string }> = ({ accept, onFile, children, disabled, shrink, className = 'btn line sm' }) => {
   const input = useRef<HTMLInputElement>(null);
+  const button = useRef<HTMLButtonElement>(null);
   return (
     <>
-      <button type="button" className={className} disabled={disabled} onClick={() => input.current?.click()}>{children}</button>
+      <button ref={button} type="button" className={className} disabled={disabled} onClick={() => input.current?.click()}>{children}</button>
       <input ref={input} type="file" accept={accept} hidden onChange={async (e) => {
         const f = e.target.files?.[0];
         e.target.value = '';
-        if (f) onFile(shrink ? await shrinkPhoto(f).catch(() => f) : f);
+        if (!f) return;
+        if (!shrink) return onFile(f);
+        const done = working(button.current); // a big photo takes a slow phone a few seconds
+        const small = await shrinkPhoto(f).catch(() => f);
+        done();
+        onFile(small);
       }} />
     </>
   );
@@ -276,6 +285,14 @@ export const Loading: React.FC = () => {
       {stage > 0 && <><RockingEgg /><p>{stage > 1 ? 'Still loading. This can take up to a minute the first time.' : 'Loading…'}</p></>}
     </div>
   );
+};
+/** The same egg, smaller, for one part of a page that comes later than the rest. */
+export const Wait: React.FC<{ error?: ApiError; retry?: () => Promise<unknown>; text?: string }> = ({ error, retry, text = 'Loading…' }) => {
+  const [late, setLate] = useState(false);
+  const { busy, run } = useAction();
+  useEffect(() => { const t = window.setTimeout(() => setLate(true), 250); return () => clearTimeout(t); }, []);
+  if (error) return <div className="row" role="alert"><p>This part didn’t load.</p>{retry && <button type="button" className="btn line sm" disabled={busy} onClick={() => run(retry)}>Try again</button>}</div>;
+  return <div className="wait" role="status">{late && <><RockingEgg width={30} /><p>{text}</p></>}</div>;
 };
 export const Failed: React.FC<{ error: ApiError; retry?: () => void }> = ({ error, retry }) => (
   <section className="wrap band col gap-24" style={{ alignItems: 'flex-start', minHeight: '55vh' }}>

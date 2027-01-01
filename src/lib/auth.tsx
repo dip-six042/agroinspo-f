@@ -1,5 +1,6 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { go } from './router';
+import { working } from './working';
 import { api, forgetPages, Me, Notice, Site, useData } from './api';
 
 interface Auth {
@@ -64,8 +65,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       return r.user;
     },
     async logout() {
+      const done = working();
       await api.post('/auth/logout').catch(() => {});
       await go('/'); // leave the account page before it empties
+      done();
       setDevLink('');
       setUser(null);
     },

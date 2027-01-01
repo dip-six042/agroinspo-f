@@ -5,7 +5,8 @@ import { ago, clock, date, naira, plural, shortDay } from '../lib/format';
 import { PhotoName } from '../lib/photos';
 import { go, Link, safeNext, usePath, useTitle } from '../lib/router';
 import { Mark } from '../Shell';
-import { Area, BookCover, Dialog, Failed, Field, Loading, Problem, Tray, useAction } from '../ui';
+import { Area, BookCover, Dialog, Failed, Field, Loading, Problem, Tray, useAction, Wait } from '../ui';
+import { RockingEgg } from '../loader';
 import { ConfirmEmail } from './Forum';
 
 /* ---------- log in, create an account, passwords ---------- */
@@ -124,6 +125,7 @@ export const Verify: React.FC<{ token: string }> = ({ token }) => {
       <h1 className="h-mid">{state === 'wait' ? 'Confirming your email…' : state === 'ok' ? 'Your email is confirmed' : 'That link didn’t work'}</h1>
       {state === 'ok' && <><p className="lead">You can now ask and answer questions on the forum.</p><div className="row"><Link href={user ? '/account' : '/login'} className="btn">{user ? 'Go to my account' : 'Log in'}</Link><Link href="/forum" className="btn line">Open the forum</Link></div></>}
       {state !== 'ok' && state !== 'wait' && <><p className="lead">{state} You can send a new one from your account.</p><Link href="/account" className="btn">Go to my account</Link></>}
+      {state === 'wait' && <div className="egg-wait"><RockingEgg /></div>}
     </div></section>
   );
 };
@@ -167,8 +169,8 @@ const Page: React.FC<{ title: string; width?: number; action?: React.ReactNode; 
 export const Account: React.FC = () => {
   const { user, notices } = useAuth();
   const { data, error, reload } = useData<{ webinars: Webinar[] }>('/me/webinars');
-  const { data: lib } = useData<{ books: Book[] }>('/me/library');
-  const { data: x } = useData<MyExpert>(user!.role === 'specialist' ? '/me/expert' : null);
+  const { data: lib, error: noLib, reload: reloadLib } = useData<{ books: Book[] }>('/me/library');
+  const { data: x, error: noX, reload: reloadX } = useData<MyExpert>(user!.role === 'specialist' ? '/me/expert' : null);
   useTitle('My account');
   if (!data) return error ? <Failed error={error} retry={reload} /> : <Loading />;
   const { soon: [next, ...later], past } = byTime(data.webinars);
@@ -181,6 +183,7 @@ export const Account: React.FC = () => {
         <div className="col">
           <ConfirmEmail />
           {x && <div className="note split" style={{ alignItems: 'center' }}><p><strong>{x.profile ? 'You are an approved expert.' : x.application?.status === 'waiting' ? 'We are checking your expert details.' : x.application ? 'Your expert profile needs a change.' : 'Finish your expert profile.'}</strong> {x.profile ? 'Suggest a class or see the ones you teach.' : x.application?.status === 'waiting' ? 'We will email you.' : x.application ? 'Read our message and send it again.' : 'Tell us what you can teach so we can approve you.'}</p><Link href="/account/expert" className="btn sm">{x.profile ? 'Teaching' : 'Open'}</Link></div>}
+          {!x && user!.role === 'specialist' && <Wait error={noX} retry={reloadX} />}
           <div className="pass">
             {next ? <><div style={{ gap: 14 }}><p style={{ fontSize: 19 }}>You have a seat for this one:</p><h2>{next.title}</h2></div><div><p className="fact">{shortDay(next.startsAt)}</p><p className="fact">{clock(next.startsAt)}, Nigeria time</p><Link href={`/webinars/${next.id}/ticket`} className="btn">Open my ticket</Link></div></>
               : <><div><h2>You have no classes booked</h2></div><div><Link href="/webinars" className="btn">See the webinars</Link></div></>}
@@ -195,6 +198,7 @@ export const Account: React.FC = () => {
         </div>
         <div className="col" style={{ gap: 20 }}>
           {head('My e-books', '/account/books', (lib?.books.length ?? 0) > 2)}
+          {!lib && <Wait error={noLib} retry={reloadLib} />}
           {lib?.books.slice(0, 2).map((b) => <BookRow key={b.id} b={b} />)}
           {lib && !lib.books.length && none('E-books you buy will show here.', '/books', 'See e-books')}
         </div>
@@ -278,7 +282,7 @@ const AskRefund: React.FC<{ p: Payment; onClose: () => void; onSent: () => void 
 
 export const Payments: React.FC = () => {
   const { data, error, reload } = useData<{ payments: Payment[] }>('/me/payments');
-  const { data: help, reload: reloadHelp } = useData<{ tickets: Help[] }>('/me/support');
+  const { data: help, error: noHelp, reload: reloadHelp } = useData<{ tickets: Help[] }>('/me/support');
   const [ask, setAsk] = useState<Payment | null>(null);
   if (!data) return error ? <Failed error={error} retry={reload} /> : <Loading />;
   const asked = (p: Payment) => help?.tickets.some((t) => t.status !== 'resolved' && t.subjectType === p.purpose && t.subjectId === p.subjectId);
@@ -290,10 +294,11 @@ export const Payments: React.FC = () => {
         <article key={p.reference} className="item">
           <div><h3>{p.description}</h3><p className="muted" style={{ marginTop: 5 }}>{date(p.paidAt || p.createdAt)}, reference {p.reference}</p></div>
           <span className="price" style={{ fontSize: 25 }}>{naira(p.amountNgn)}</span><span className={`tag ${ok ? '' : 'warn'}`}>{label}</span>
-          {p.status === 'successful' && ['event_ticket', 'book_purchase'].includes(p.purpose) && (asked(p) ? <span className="fine">Refund requested</span> : <button className="btn line sm" onClick={() => setAsk(p)}>Ask for a refund</button>)}
+          {help && p.status === 'successful' && ['event_ticket', 'book_purchase'].includes(p.purpose) && (asked(p) ? <span className="fine">Refund requested</span> : <button className="btn line sm" onClick={() => setAsk(p)}>Ask for a refund</button>)}
           {p.status === 'pending' && p.checkoutUrl && <a className="btn line sm" href={p.checkoutUrl}>Finish paying</a>}
         </article>
       ); })}</div>
+      {!help && <Wait error={noHelp} retry={reloadHelp} />}
       {!!help?.tickets.length && <><h2 className="h-sub">My requests</h2><div>{help.tickets.map((t) => <article key={t.id} className="item"><div><h3>{t.title}</h3><p className="muted" style={{ marginTop: 5 }}>{t.status === 'resolved' ? t.resolution : 'We are looking at it.'}</p></div></article>)}</div></>}
       {ask && <AskRefund p={ask} onClose={() => setAsk(null)} onSent={() => { setAsk(null); reloadHelp(); }} />}
     </Page>

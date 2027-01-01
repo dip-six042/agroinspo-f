@@ -5,6 +5,7 @@ import { clock, date, naira, price, shortDay, span } from '../lib/format';
 import { go, Link, useTitle } from '../lib/router';
 import { m, useReducedMotion } from '../motion';
 import { ArticleCard, Face, Failed, Field, Icon, Loading, Picture, Problem, seats, TicketCard, useAction } from '../ui';
+import { RockingEgg } from '../loader';
 import type { Article } from '../lib/api';
 
 const PLAY = 'M8 5l11 7-11 7V5Z';
@@ -234,6 +235,7 @@ export const PaymentResult: React.FC<{ reference: string }> = ({ reference }) =>
         {done ? 'Your e-book is in your account. You can download it now.' : failed ? 'You were not charged for this. You can try again with another card or a bank transfer.' : review ? 'The amount we received doesn’t match. We will contact you.' : 'If you paid by transfer it can take a few minutes. You don’t need to pay again: your ticket or e-book will show in your account.'}
       </p>
       {p && <p>{p.description}, {naira(p.amountNgn)}<br /><span className="muted">Reference {p.reference}, {date(p.createdAt)}</span></p>}
+      {waiting && tries < 20 && <div className="egg-wait"><RockingEgg /></div>}
       <div className="row"><Link href="/account" className="btn">Go to my account</Link>{!done && !review && p && <Link href={retry} className="btn line">Try the payment again</Link>}</div>
     </div></section>
   );

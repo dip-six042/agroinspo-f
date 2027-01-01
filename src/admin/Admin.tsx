@@ -7,7 +7,7 @@ import { DRAFT_POLICIES } from '../pages/About';
 import { PAY_STATUS } from '../pages/Account';
 import { m } from '../motion';
 import { Dash } from '../Dash';
-import { Area, Confirm, Dialog, Failed, Field, Loading, Problem, SearchBox, useAction } from '../ui';
+import { Area, Confirm, Dialog, Failed, Field, Loading, Problem, SearchBox, useAction, Wait } from '../ui';
 import { ArticleForm, ArticleList, BookForm, BookList, PeopleList, PersonForm, WebinarForm, WebinarList } from './Content';
 import { Table, Tag } from './Table';
 
@@ -44,7 +44,7 @@ interface OverviewData {
 }
 const Overview: React.FC = () => {
   const { data, error, reload } = useData<OverviewData>('/admin/institute');
-  const { data: pay } = useData<{ payments: Payment[] }>('/admin/payments');
+  const { data: pay, error: noPay, reload: reloadPay } = useData<{ payments: Payment[] }>('/admin/payments');
   if (!data) return error ? <Failed error={error} retry={reload} /> : <Loading />;
   const t = data.todo;
   const todo = ([
@@ -70,7 +70,7 @@ const Overview: React.FC = () => {
           {data.profit.length ? data.profit.map((p) => <div className="bar" key={p.id}><p><span>{p.title}</span><span>{naira(p.profitNgn)}</span></p><div><m.i className={p.profitNgn < 0 ? 'loss' : ''} initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true }} transition={{ duration: 0.7, ease: [0.2, 0.8, 0.2, 1] }} style={{ transformOrigin: '0 50%', width: `${(100 * Math.abs(p.profitNgn)) / most}%` }} /></div></div>) : <p className="lead">This fills in after your first webinar.</p>}
           <p className="fine">Ticket sales less refunds, payment charges, the expert’s fee and other costs.</p></div>
       </div>
-      <div className="col"><h2>Latest payments</h2><PaymentTable list={(pay?.payments ?? []).slice(0, 5)} /></div>
+      <div className="col"><h2>Latest payments</h2>{pay ? <PaymentTable list={pay.payments.slice(0, 5)} /> : <Wait error={noPay} retry={reloadPay} />}</div>
     </>
   );
 };
@@ -103,9 +103,9 @@ const Answer: React.FC<{ t: Ask; onClose: () => void; onDone: () => void }> = ({
 
 const PaymentsAdmin: React.FC = () => {
   const { data, error, reload } = useData<{ payments: Payment[] }>('/admin/payments');
-  const { data: money, reload: reloadMoney } = useData<{ soldThisMonthNgn: number; owedNgn: number; refundedNgn: number }>('/admin/money');
-  const { data: open, reload: reloadAsks } = useData<{ tickets: Ask[] }>('/admin/support?status=open');
-  const { data: waiting, reload: reloadWaiting } = useData<{ tickets: Ask[] }>('/admin/support?status=waiting_on_user');
+  const { data: money, error: noMoney, reload: reloadMoney } = useData<{ soldThisMonthNgn: number; owedNgn: number; refundedNgn: number }>('/admin/money');
+  const { data: open, error: noOpen, reload: reloadAsks } = useData<{ tickets: Ask[] }>('/admin/support?status=open');
+  const { data: waiting, error: noWaiting, reload: reloadWaiting } = useData<{ tickets: Ask[] }>('/admin/support?status=waiting_on_user');
   const [refund, setRefund] = useState<Payment | null>(null);
   const [answer, setAnswer] = useState<Ask | null>(null);
   if (!data) return error ? <Failed error={error} retry={reload} /> : <Loading />;
@@ -114,6 +114,7 @@ const PaymentsAdmin: React.FC = () => {
   return (
     <>
       <Top title="Payments"><a className="btn line sm" href="/api/admin/payments.csv" download>Download list</a></Top>
+      {(!money || !open || !waiting) && <Wait error={noMoney || noOpen || noWaiting} retry={refresh} />}
       {money && <div className="grid" style={{ '--min': '230px', '--gap': '14px' } as React.CSSProperties}><div className="stat yolk"><b>{naira(money.soldThisMonthNgn)}</b>Sold this month</div><div className="stat pale"><b>{naira(money.owedNgn)}</b>Owed to experts</div><div className="stat pale"><b>{naira(money.refundedNgn)}</b>Refunded in total</div></div>}
       {asks.length > 0 && <div className="col"><h2>Requests to answer</h2>{asks.map((t) => <article key={t.id} className="item"><div><h3>{t.title}</h3><p className="muted" style={{ marginTop: 5 }}>{t.user?.name}, {ago(t.createdAt)}</p><p style={{ marginTop: 8, whiteSpace: 'pre-line' }}>{t.messages[0]?.body}</p></div><button className="btn sm" onClick={() => setAnswer(t)}>Answer</button></article>)}</div>}
       <PaymentTable list={data.payments} onRefund={setRefund} />
@@ -131,7 +132,7 @@ const REASON: Record<string, string> = { spam: 'Advert', scam: 'Scam', harassmen
 const ForumAdmin: React.FC = () => {
   const { user, site, reloadSite } = useAuth();
   const { data, error, reload } = useData<{ reports: ReportRow[] }>('/admin/reports');
-  const { data: ap, reload: reloadAppeals } = useData<{ appeals: Appeal[] }>('/admin/appeals');
+  const { data: ap, error: noAppeals, reload: reloadAppeals } = useData<{ appeals: Appeal[] }>('/admin/appeals');
   const [suspend, setSuspend] = useState<ReportRow | null>(null);
   const [sections, setSections] = useState<string | null>(null);
   const act = useAction();
@@ -157,6 +158,7 @@ const ForumAdmin: React.FC = () => {
           </article>
         ); })}
       </div>
+      {!ap && <Wait error={noAppeals} retry={reloadAppeals} />}
       {!!ap?.appeals.length && <div className="col"><h2>Appeals</h2>{ap.appeals.map((a) => <article key={a.id} className="item"><div><h3>{a.user.name}</h3><p style={{ marginTop: 5 }}>{a.message}</p><p className="fine muted">We said: {a.decision.note}</p></div><div className="row">
         <button className="btn line sm" disabled={act.busy} onClick={() => act.run(() => api.post(`/admin/appeals/${a.id}/decide`, { decision: 'overturned', note: 'We looked again and changed our decision.' }).then(reloadAppeals))}>Put it back</button>
         <button className="btn line sm" disabled={act.busy} onClick={() => act.run(() => api.post(`/admin/appeals/${a.id}/decide`, { decision: 'upheld', note: 'We looked again and our decision stays.' }).then(reloadAppeals))}>Keep our decision</button></div></article>)}</div>}

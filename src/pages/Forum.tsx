@@ -3,7 +3,7 @@ import { api, Question, Reply, useData } from '../lib/api';
 import { useAuth } from '../lib/auth';
 import { ago, plural } from '../lib/format';
 import { go, Link, usePath, useTitle } from '../lib/router';
-import { Area, Confirm, Copy, Dialog, Failed, Field, FileButton, Loading, PHOTO_FILES, Problem, QuestionRow, SearchBox, Select, useAction } from '../ui';
+import { Area, Confirm, Copy, Dialog, Failed, Field, FileButton, Loading, PHOTO_FILES, Problem, QuestionRow, SearchBox, Select, useAction, Wait } from '../ui';
 
 interface List { sections: string[]; questions: Question[]; nextBefore: string | null }
 const hrefFor = (section: string, q: string) => { const p = new URLSearchParams({ ...(section && { section }), ...(q && { q }) }).toString(); return p ? `/forum?${p}` : '/forum'; };
@@ -83,7 +83,7 @@ export const ConfirmEmail: React.FC<{ why?: string }> = ({ why = 'You need to do
 export const Thread: React.FC<{ id: string }> = ({ id }) => {
   const { user } = useAuth();
   const { data, error, reload, setData } = useData<{ question: Question }>(`/forum/${id}`);
-  const { data: r, reload: reloadReplies } = useData<{ comments: Reply[] }>(`/posts/${id}/comments`);
+  const { data: r, error: noReplies, reload: reloadReplies } = useData<{ comments: Reply[] }>(`/posts/${id}/comments`);
   const [text, setText] = useState('');
   const [pop, setPop] = useState<{ what: 'report' | 'delete'; type: 'post' | 'comment'; id: string } | null>(null);
   const post = useAction();
@@ -114,7 +114,8 @@ export const Thread: React.FC<{ id: string }> = ({ id }) => {
         </div>
       </div></section>
       <section className="wrap" style={{ maxWidth: 940, paddingBlock: '44px 76px' }}>
-        <h2 style={{ marginBottom: 22 }}>{replies.length ? plural(replies.length, 'reply', 'replies') : 'No replies yet'}</h2>
+        <h2 style={{ marginBottom: 22 }}>{!r ? 'Replies' : replies.length ? plural(replies.length, 'reply', 'replies') : 'No replies yet'}</h2>
+        {!r && <Wait error={noReplies} retry={reloadReplies} />}
         <Problem>{small.error}</Problem>
         {replies.map((c) => (
           <article key={c.id} className="reply">

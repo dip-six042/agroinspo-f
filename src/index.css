@@ -10,6 +10,7 @@ body { margin: 0; background: #fff; color: var(--ink); font-family: 'Archivo Var
 #root { min-height: 100vh; display: flex; flex-direction: column; overflow-x: clip; }
 main { flex: 1 0 auto; outline: none; }
 img { display: block; max-width: 100%; object-fit: cover; }
+.ph, img.egg, .prose img { background: #f3dfa6; } /* seen until the picture arrives */
 a { color: var(--ink); text-decoration-thickness: 2px; text-underline-offset: 4px; }
 a:hover { color: var(--blue); }
 p, dl, dd, ul, ol { margin: 0; }
@@ -105,9 +106,15 @@ h3 a, .plain { text-decoration: none; }
 .roller > span { position: absolute; left: -30px; top: 3px; }
 .roller svg, .loading svg { display: block; }
 .loading { min-height: 62vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; padding: 40px 20px; text-align: center; font-size: 19px; font-weight: 600; }
-.loading svg { transform-origin: 50% 92%; animation: rock 1.5s ease-in-out infinite; }
+.loading svg, .wait svg, .egg-wait svg, [data-working]::before { transform-origin: 50% 92%; animation: rock 1.5s ease-in-out infinite; }
+.wait { min-height: 64px; display: flex; align-items: center; gap: 14px; font-weight: 600; }
+.wait svg, .egg-wait svg { display: block; flex: none; }
+/* On the button someone pressed, until its work is done. */
+[data-working]::before { content: ''; flex: none; display: inline-block; width: 17px; height: 22px; margin-block: -2px; vertical-align: middle; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 124'%3E%3Cpath d='M48 4C74 4 92 45 92 76 92 104 72 120 48 120S4 104 4 76C4 45 22 4 48 4Z' fill='%23fff' stroke='%23161616' stroke-width='9'/%3E%3C/svg%3E") center / contain no-repeat; }
+[data-working]:not(.btn)::before { margin-right: 9px; }
+.btn[data-working], .btn[data-working]:disabled { opacity: 1; cursor: progress; }
 @keyframes rock { 0%, 100% { transform: rotate(0); } 15% { transform: rotate(-13deg); } 35% { transform: rotate(11deg); } 55% { transform: rotate(-7deg); } 75% { transform: rotate(4deg); } }
-@media (prefers-reduced-motion: reduce) { .loading svg { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .loading svg, .wait svg, .egg-wait svg, [data-working]::before { animation: none; } }
 
 /* ---------- header and footer ---------- */
 .site-head { position: relative; z-index: 5; background: #fff; border-bottom: 2px solid var(--ink); }

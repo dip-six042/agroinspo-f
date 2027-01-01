@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { api, Idea, MyExpert, useData } from '../lib/api';
 import { ago } from '../lib/format';
 import { Link } from '../lib/router';
-import { Area, Dialog, Face, Problem, useAction } from '../ui';
+import { Area, Dialog, Face, Problem, useAction, Wait } from '../ui';
 
 type Waiting = NonNullable<MyExpert['application']> & { userId: string; name: string; email: string; phone: string; already: boolean };
 export interface ExpertInbox { applications: Waiting[]; ideas: (Idea & { name: string; personId: string })[] }
@@ -23,9 +23,9 @@ const Decide: React.FC<{ title: string; yes: string; approve: boolean; onSend: (
 
 /** Experts and class ideas waiting for an answer. Shown above the list of people. */
 export const ExpertsWaiting: React.FC<{ onChange: () => void }> = ({ onChange }) => {
-  const { data, reload } = useData<ExpertInbox>('/admin/experts');
+  const { data, error, reload } = useData<ExpertInbox>('/admin/experts');
   const [pop, setPop] = useState<React.ReactNode>(null);
-  if (!data) return null;
+  if (!data) return <Wait error={error} retry={reload} />;
   const close = () => setPop(null);
   const answer = (path: string, body: object) => async (note: string) => { await api.post(path, { ...body, note }); await reload(); onChange(); };
   return (

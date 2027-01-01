@@ -4,12 +4,12 @@ import { clock, longDay, naira, plural, price, shortDay } from '../lib/format';
 import { TOPIC_PHOTO } from '../lib/photos';
 import { Link, useTitle } from '../lib/router';
 import { Hatch, m, MLink, Rock } from '../motion';
-import { Face, Photo, Picture, QuestionRow, Tray } from '../ui';
+import { Face, Photo, Picture, QuestionRow, Tray, Wait } from '../ui';
 
 interface HomeData { webinars: Webinar[]; webinarCount: number; articles: Article[]; articleCount: number; books: { count: number; fromNgn: number | null }; questions: Question[]; people: Person[] }
 
 export const Home: React.FC = () => {
-  const { data } = useData<HomeData>('/home');
+  const { data, error, reload } = useData<HomeData>('/home');
   useTitle('Learn poultry farming', 'Live online classes with working poultry farmers, free guides, e-books and a forum for young people starting out in farming.');
   const next = data?.webinars[0];
   const [first, ...rest] = data?.articles ?? [];
@@ -44,7 +44,7 @@ export const Home: React.FC = () => {
               <h2 style={{ flex: '1 1 420px' }}>New webinar dates are coming soon</h2>
               <Link href={data.articleCount ? '/learn' : '/forum'} className="btn on-blue stack-btn">{data.articleCount ? 'Read the free articles' : 'Visit the forum'}</Link>
             </>
-          ) : null}
+          ) : <Wait error={error} retry={reload} />}
         </div>
       </section>
       <nav className="wrap" aria-label="What is here" style={{ paddingBlock: 'clamp(48px, 6vw, 88px)' }}>

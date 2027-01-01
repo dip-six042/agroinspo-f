@@ -5,7 +5,7 @@ import { m, useReducedMotion } from './motion';
 
 const SHELL = 'M48 4C74 4 92 45 92 76 92 104 72 120 48 120S4 104 4 76C4 45 22 4 48 4Z';
 const Egg: React.FC<{ width: number; line: number }> = ({ width, line }) => <svg width={width} height={width * 1.29} viewBox="0 0 96 124" aria-hidden="true"><path d={SHELL} fill="#ffc629" stroke="#161616" strokeWidth={line} /></svg>;
-export const RockingEgg = () => <Egg width={62} line={6} />;
+export const RockingEgg: React.FC<{ width?: number }> = ({ width = 62 }) => <Egg width={width} line={width < 50 ? 8 : 6} />;
 
 /** True while the opening egg is still parting, so the first page can hold its own movement for a moment. */
 export const opening = { now: !!document.getElementById('egg') };

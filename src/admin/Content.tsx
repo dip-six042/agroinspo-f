@@ -4,7 +4,7 @@ import { api, Article, Person, ShopBook, useData, Webinar } from '../lib/api';
 import { date, fromInputs, naira, plural, price, shortDay, toInputs } from '../lib/format';
 import { go, Link } from '../lib/router';
 import { ArticleBody } from '../pages/Learn';
-import { Area, BookCover, Check, Confirm, Dialog, Failed, Field, FileButton, Loading, PHOTO_FILES, PictureField, Problem, Select, useAction } from '../ui';
+import { Area, BookCover, Check, Confirm, Dialog, Failed, Field, FileButton, Loading, PHOTO_FILES, PictureField, Problem, Select, useAction, Wait } from '../ui';
 import { Top } from './Admin';
 import { ExpertsWaiting } from './Experts';
 import { Table, Tag } from './Table';
@@ -104,7 +104,7 @@ const Booked: React.FC<{ id: string; onClose: () => void }> = ({ id, onClose }) 
   const { data, error } = useData<{ people: { id: string; name: string; email: string; phone: string; joinedAt: string | null; paidNgn: number }[] }>(`/admin/webinars/${id}/people`);
   return (
     <Dialog title="People booked" onClose={onClose}>
-      {error ? <Problem>{error.message}</Problem> : !data ? <p>Loading…</p> : !data.people.length ? <p>Nobody has booked yet.</p> : <div>{data.people.map((p) => <article key={p.id} className="item" style={{ paddingBlock: 12 }}><div style={{ overflowWrap: 'anywhere' }}><strong>{p.name}</strong><p className="fine muted">{[p.email, p.phone].filter(Boolean).join(', ')}</p></div><span className="fine">{p.joinedAt ? 'Joined' : price(p.paidNgn)}</span></article>)}</div>}
+      {error ? <Problem>{error.message}</Problem> : !data ? <Wait /> : !data.people.length ? <p>Nobody has booked yet.</p> : <div>{data.people.map((p) => <article key={p.id} className="item" style={{ paddingBlock: 12 }}><div style={{ overflowWrap: 'anywhere' }}><strong>{p.name}</strong><p className="fine muted">{[p.email, p.phone].filter(Boolean).join(', ')}</p></div><span className="fine">{p.joinedAt ? 'Joined' : price(p.paidNgn)}</span></article>)}</div>}
       <div><button className="btn line" onClick={onClose}>Close</button></div>
     </Dialog>
   );
