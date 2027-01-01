@@ -120,7 +120,7 @@ export const Thread: React.FC<{ id: string }> = ({ id }) => {
           <article key={c.id} className="reply">
             <span className="egg-ini" aria-hidden="true">{c.author.name[0]?.toUpperCase()}</span>
             <div>
-              <p className="row" style={{ gap: '6px 10px' }}><strong>{c.author.name}</strong>{c.fromFacilitator && <span className="tag solid">Facilitator</span>}<span className="muted">{ago(c.createdAt)}</span></p>
+              <p className="row" style={{ gap: '6px 10px' }}><strong>{c.author.name}</strong>{c.fromFacilitator && <span className="tag solid">Expert</span>}<span className="muted">{ago(c.createdAt)}</span></p>
               <p className="text">{c.body}</p>
               <div className="row" style={{ gap: 8 }}>
                 {user?.id !== c.author.id ? <button className="btn line sm" aria-pressed={c.helpful} disabled={small.busy} onClick={() => (user ? small.run(async () => { await api.post(`/comments/${c.id}/helpful`); await reloadReplies(); }) : login())}>Helpful{c.helpfulCount ? ` (${c.helpfulCount})` : ''}</button>

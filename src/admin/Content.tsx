@@ -6,6 +6,7 @@ import { go, Link } from '../lib/router';
 import { ArticleBody } from '../pages/Learn';
 import { Area, BookCover, Check, Confirm, Dialog, Failed, Field, FileButton, Loading, PHOTO_FILES, PictureField, Problem, Select, useAction } from '../ui';
 import { Top } from './Admin';
+import { ExpertsWaiting } from './Experts';
 import { Table, Tag } from './Table';
 
 const Saved: React.FC<{ on: boolean; children?: React.ReactNode }> = ({ on, children = 'Saved.' }) => (on ? <p className="note good" role="status">{children}</p> : null);
@@ -75,14 +76,14 @@ const WebinarEditor: React.FC<{ w?: Webinar; people: Person[]; reload: () => Pro
         <div className="grid" style={{ '--min': '200px', '--gap': '20px' } as React.CSSProperties}><Field label="Date" type="date" value={d.day} onChange={put('day')} required disabled={over} /><Field label="Start time (Nigeria)" type="time" value={d.time} onChange={put('time')} required disabled={over} /><Select label="Length" value={d.durationMin} onChange={put('durationMin')} options={lengths} /></div>
         <div className="grid" style={{ '--min': '240px', '--gap': '20px' } as React.CSSProperties}><Field label="Price in naira" type="number" min={0} value={d.priceNgn} onChange={put('priceNgn')} hint="Use 0 for a free webinar." /><Field label="Seats" type="number" min={1} value={d.capacity} onChange={put('capacity')} hint="Leave empty for no limit." /></div>
         <div className="grid" style={{ '--min': '300px', '--gap': '20px' } as React.CSSProperties}>
-          <Select label="Facilitator" value={d.facilitatorId ?? ''} onChange={put('facilitatorId')} options={[['', 'Not chosen yet'], ...people.map((p) => [p.id, p.name] as [string, string])]} hint={<Link href="/admin/people/new">Add a new facilitator</Link>} />
+          <Select label="Expert" value={d.facilitatorId ?? ''} onChange={put('facilitatorId')} options={[['', 'Not chosen yet'], ...people.map((p) => [p.id, p.name] as [string, string])]} hint={<Link href="/admin/people/new">Add a new expert</Link>} />
           <Field label="Joining link" type="url" value={d.joinUrl} onChange={put('joinUrl')} placeholder="https://" hint="Paste your Zoom or Google Meet link. Only people with a ticket see it." />
         </div>
         <PictureField label="Picture" url={d.imageUrl} onChange={(imageId, imageUrl) => { put('imageId')(imageId); put('imageUrl')(imageUrl); }} />
         <Check checked={d.recording} onChange={put('recording')}>We will record it and share the replay with ticket holders</Check>
         <fieldset className="pale box col gap-24" style={{ border: 0, margin: 0 }}><h2>Costs</h2><p>Only admins see this. It is used to work out your profit.</p>
-          <div className="grid" style={{ '--min': '240px', '--gap': '20px' } as React.CSSProperties}><Field label="Facilitator fee in naira" type="number" min={0} value={d.facilitatorFeeNgn} onChange={put('facilitatorFeeNgn')} /><Field label="Adverts and other costs in naira" type="number" min={0} value={d.otherCostsNgn} onChange={put('otherCostsNgn')} /></div>
-          <Check checked={d.facilitatorPaid} onChange={put('facilitatorPaid')}>We have paid the facilitator</Check></fieldset>
+          <div className="grid" style={{ '--min': '240px', '--gap': '20px' } as React.CSSProperties}><Field label="Expert fee in naira" type="number" min={0} value={d.facilitatorFeeNgn} onChange={put('facilitatorFeeNgn')} /><Field label="Adverts and other costs in naira" type="number" min={0} value={d.otherCostsNgn} onChange={put('otherCostsNgn')} /></div>
+          <Check checked={d.facilitatorPaid} onChange={put('facilitatorPaid')}>We have paid the expert</Check></fieldset>
         <Problem>{error}</Problem><Saved on={!!saved}>{saved}</Saved>
         <div className="row">
           <button className="btn" disabled={busy}>{busy ? 'Saving…' : w?.published ? 'Save changes' : 'Publish webinar'}</button>
@@ -183,7 +184,7 @@ const ArticleEditor: React.FC<{ a?: Article; topics: string[]; reload: () => Pro
           <Area label="Short summary" rows={2} value={d.summary} onChange={put('summary')} maxLength={300} hint="One sentence. It shows under the title in lists." />
           <div className="col" style={{ gap: 12 }}>
             <div role="group" aria-label="Text tools" className="row" style={{ gap: 8 }}>
-              <button type="button" className="btn line sm" onClick={() => mark('## ', '', 'Heading', true)}>Heading</button><button type="button" className="btn line sm" onClick={() => mark('**', '**', 'bold words')}>Bold</button><button type="button" className="btn line sm" onClick={() => mark('- ', '', 'List item', true)}>List</button><button type="button" className="btn line sm" onClick={() => mark('[', '](https://)', 'words to press')}>Link</button>
+              <button type="button" className="btn line sm" onClick={() => mark('## ', '', 'Heading', true)}>Heading</button><button type="button" className="btn line sm" onClick={() => mark('**', '**', 'bold words')}>Bold</button><button type="button" className="btn line sm" onClick={() => mark('- ', '', 'List item', true)}>List</button><button type="button" className="btn line sm" onClick={() => mark('[ ] ', '', 'Something to tick', true)}>Tick list</button><button type="button" className="btn line sm" onClick={() => mark('> ', '', 'Your tip', true)}>Tip box</button><button type="button" className="btn line sm" onClick={() => mark('= ', '', '35°C | what the number means', true)}>Big number</button><button type="button" className="btn line sm" onClick={() => mark('[', '](https://)', 'words to press')}>Link</button>
               <FileButton accept={PHOTO_FILES} shrink disabled={pic.busy} onFile={(f) => pic.run(async () => { const r = await api.upload<{ imageUrl: string }>('/admin/images', f); mark(`\n\n![Describe this picture](${r.imageUrl})\n\n`); })}>{pic.busy ? 'Adding…' : 'Picture'}</FileButton>
             </div>
             <Problem>{pic.error}</Problem>
@@ -265,8 +266,9 @@ export const PeopleList: React.FC = () => {
   if (!data) return error ? <Failed error={error} retry={reload} /> : <Loading />;
   return (
     <>
-      <Top title="Facilitators and team"><Link href="/admin/people/new" className="btn">Add a person</Link></Top>
-      {data.people.length ? <Table heads={['Name', 'What they do', 'Type', 'On the site', '']} rows={data.people.map((p) => ({ key: p.id, cells: [p.name, p.specialty, p.kind === 'team' ? 'Team' : 'Facilitator', p.visible ? 'Yes' : 'Hidden', <Link href={`/admin/people/${p.id}`} className="btn line sm">Edit</Link>] }))} /> : <p className="note">Add the people who teach your classes and your team. They show on the home page and the About page.</p>}
+      <Top title="Experts and team"><Link href="/admin/people/new" className="btn">Add a person</Link></Top>
+      <ExpertsWaiting onChange={reload} />
+      {data.people.length ? <Table heads={['Name', 'What they do', 'Type', 'On the site', '']} rows={data.people.map((p) => ({ key: p.id, cells: [p.name, p.specialty, p.kind === 'team' ? 'Team' : 'Expert', p.visible ? 'Yes' : 'Hidden', <Link href={`/admin/people/${p.id}`} className="btn line sm">Edit</Link>] }))} /> : <p className="note">Add the people who teach your classes and your team. They show on the home page and the About page.</p>}
     </>
   );
 };
@@ -286,12 +288,12 @@ const PersonEditor: React.FC<{ p?: Person }> = ({ p }) => {
     <>
       <Top title={p ? p.name : 'Add a person'} />
       <form className="form" onSubmit={(e) => { e.preventDefault(); run(async () => { const { photoUrl, ...body } = d; await (p ? api.patch(`/admin/people/${p.id}`, body) : api.post('/admin/people', body)); go('/admin/people'); }); }}>
-        <Select label="Type" value={d.kind} onChange={(v) => put('kind')(v as Person['kind'])} options={[['facilitator', 'Facilitator, teaches classes'], ['team', 'Team member']]} />
+        <Select label="Type" value={d.kind} onChange={(v) => put('kind')(v as Person['kind'])} options={[['facilitator', 'Expert, teaches classes'], ['team', 'Team member']]} />
         <Field label="Name" value={d.name} onChange={put('name')} required minLength={2} />
         <Field label={teaches ? 'What they teach' : 'Their role'} value={d.specialty} onChange={put('specialty')} hint={teaches ? 'Example: Layers and egg production' : 'Example: Member support'} />
         {teaches && <><Area label="About them" rows={5} value={d.bio} onChange={put('bio')} hint="Their farm, how many birds they keep and their years of experience." /><Field label="State" value={d.location} onChange={put('location')} hint="Example: Oyo State" /></>}
         <PictureField label="Photo" egg url={d.photoUrl} onChange={(id, url) => { put('photoId')(id); put('photoUrl')(url); }} />
-        {teaches && <Field label="Their member account (optional)" type="email" value={d.accountEmail} onChange={put('accountEmail')} hint="The email they log in with. Their forum replies get a Facilitator label." />}
+        {teaches && <Field label="Their member account (optional)" type="email" value={d.accountEmail} onChange={put('accountEmail')} hint="The email they log in with. Their forum replies get an Expert label." />}
         <Field label="Order on the page" type="number" min={0} value={d.position} onChange={put('position')} hint="Smaller numbers come first." />
         {teaches && <Check checked={d.checked} onChange={put('checked')}>We have checked their farm and experience. This shows on their profile.</Check>}
         <Check checked={d.visible} onChange={put('visible')}>Show them on the site</Check>

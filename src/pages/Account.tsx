@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { api, Book, Me, Notice, Payment, Question, useData, Webinar } from '../lib/api';
+import { api, MyExpert, Book, Me, Notice, Payment, Question, useData, Webinar } from '../lib/api';
 import { useAuth } from '../lib/auth';
 import { ago, clock, date, naira, plural, shortDay } from '../lib/format';
 import { PhotoName } from '../lib/photos';
@@ -57,18 +57,22 @@ export const Signup: React.FC = () => {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [pw, setPw] = useState('');
+  const [expert, setExpert] = useState(new URLSearchParams(usePath().split('?')[1]).get('as') === 'expert');
   const { busy, error, run } = useAction();
   useTitle('Create your account');
-  useSkipIfIn(next);
+  useSkipIfIn(next ?? (expert ? '/account/expert' : null));
   return (
-    <AuthPage photos={['chick', 'eggs']} onSubmit={() => run(() => signup(name, email, pw))}>
+    <AuthPage photos={['chick', 'eggs']} onSubmit={() => run(() => signup(name, email, pw, expert))}>
       <h1>Create an account</h1>
-      <p style={{ fontSize: 19 }}>It is free. You need one to save a seat, buy an e-book or post on the forum.</p>
+      <fieldset className="choices"><legend>What brings you here?</legend>
+        <label><input type="radio" name="kind" checked={!expert} onChange={() => setExpert(false)} /><span><b>I want to learn</b>Join classes, buy e-books and ask questions.</span></label>
+        <label><input type="radio" name="kind" checked={expert} onChange={() => setExpert(true)} /><span><b>I’m an expert</b>Teach classes. We check every expert first.</span></label>
+      </fieldset>
       <Field label="Full name" autoComplete="name" value={name} onChange={setName} required minLength={2} />
       <Field label="Email address" type="email" autoComplete="email" value={email} onChange={setEmail} required />
       <Password value={pw} onChange={setPw} fresh />
       <Problem>{error}</Problem>
-      <button className="btn yellow full" style={{ minHeight: 60, fontSize: 19 }} disabled={busy}>{busy ? 'Creating…' : 'Create account'}</button>
+      <button className="btn yellow full" style={{ minHeight: 60, fontSize: 19 }} disabled={busy}>{busy ? 'Creating…' : expert ? 'Create expert account' : 'Create account'}</button>
       <p className="fine">By joining you accept our <Link href="/policies">terms and privacy rules</Link>. Have an account? <Link className="yellow-link" href={`/login${next ? `?next=${encodeURIComponent(next)}` : ''}`}>Log in</Link></p>
     </AuthPage>
   );
@@ -128,7 +132,7 @@ export const Verify: React.FC<{ token: string }> = ({ token }) => {
 /** Notices carry short codes from the server ("webinar:id"); this turns them into page addresses. */
 export const noticeHref = (link: string) => {
   const [kind, id] = link.split(':');
-  return kind === 'webinar' || kind === 'event' ? `/webinars/${id}/ticket` : kind === 'post' ? `/forum/${id}` : kind === 'payment' || kind === 'support' ? '/account/payments' : '';
+  return kind === 'webinar' || kind === 'event' ? `/webinars/${id}/ticket` : kind === 'expert' ? '/account/expert' : kind === 'post' ? `/forum/${id}` : kind === 'payment' || kind === 'support' ? '/account/payments' : '';
 };
 const Notices: React.FC<{ list: Notice[] }> = ({ list }) => {
   const { readNotice } = useAuth();
@@ -149,6 +153,8 @@ export const Account: React.FC = () => {
   const { data, error, reload } = useData<{ webinars: Webinar[] }>('/me/webinars');
   const { data: lib } = useData<{ books: Book[] }>('/me/library');
   const { data: qs } = useData<{ mine: Question[]; saved: Question[] }>('/me/questions');
+  const teaching = user!.role === 'specialist';
+  const { data: x } = useData<MyExpert>(teaching ? '/me/expert' : null);
   useTitle('My account');
   if (!data) return error ? <Failed error={error} retry={reload} /> : <Loading />;
   const soon = data.webinars.filter((w) => ['upcoming', 'live'].includes(w.state)).sort((a, b) => a.startsAt.localeCompare(b.startsAt));
@@ -161,6 +167,7 @@ export const Account: React.FC = () => {
         <h1 style={{ marginBottom: 30 }}>Hello, {user!.name.split(' ')[0]}</h1>
         <div className="col">
           <ConfirmEmail />
+          {x && <div className="note split" style={{ alignItems: 'center' }}><p><strong>{x.profile ? 'You are an approved expert.' : x.application?.status === 'waiting' ? 'We are checking your expert details.' : x.application ? 'Your expert profile needs a change.' : 'Finish your expert profile.'}</strong> {x.profile ? 'Suggest a class or see the ones you teach.' : x.application?.status === 'waiting' ? 'We will email you.' : x.application ? 'Read our message and send it again.' : 'Tell us what you can teach so we can approve you.'}</p><Link href="/account/expert" className="btn sm">{x.profile ? 'Teaching' : 'Open'}</Link></div>}
           <div className="pass">
             {next ? <><div style={{ gap: 14 }}><p style={{ fontSize: 19 }}>You have a seat for this one:</p><h2>{next.title}</h2></div><div><p className="fact">{shortDay(next.startsAt)}</p><p className="fact">{clock(next.startsAt)}, Nigeria time</p><Link href={`/webinars/${next.id}/ticket`} className="btn">Open my ticket</Link></div></>
               : <><div><h2>You have no classes booked</h2></div><div><Link href="/webinars" className="btn">See the webinars</Link></div></>}
@@ -190,7 +197,7 @@ export const Account: React.FC = () => {
           {lib && !lib.books.length && none('E-books you buy will show here.', '/books', 'See e-books')}
           <h2 style={{ marginTop: 22 }}>Account</h2>
           <nav className="menu-list" aria-label="Account">
-            <Link href="/account/details">My details</Link><Link href="/account/payments">Payments and receipts</Link><Link href="/about#contact">Get help</Link>
+            <Link href="/account/details">My details</Link><Link href="/account/expert">{teaching ? 'Teaching' : 'Teach with us'}</Link><Link href="/account/payments">Payments and receipts</Link><Link href="/about#contact">Get help</Link>
             <button onClick={logout}>Log out</button>
           </nav>
         </div>

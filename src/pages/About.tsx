@@ -32,6 +32,7 @@ const ContactForm: React.FC = () => {
 };
 
 export const About: React.FC = () => {
+  const { user } = useAuth();
   const { data } = useData<{ people: Person[] }>('/people');
   useTitle('About us', 'Agro Inspo is an agro institute and consulting firm teaching young people poultry farming.');
   useEffect(() => { if (window.location.hash === '#contact') document.getElementById('contact')?.scrollIntoView(); }, [data]);
@@ -47,12 +48,16 @@ export const About: React.FC = () => {
         </div>
       </div></section>
       {teach.length > 0 && (
-        <section className="wrap band"><h2 style={{ marginBottom: 36 }}>Our facilitators</h2>
+        <section className="wrap band"><h2 style={{ marginBottom: 36 }}>Our experts</h2>
           <div className="grid" style={{ '--min': '230px', '--gap': '32px' } as React.CSSProperties}>{teach.map((p, i) => (
             <article key={p.id} className="col" style={{ gap: 14, textAlign: 'center', alignItems: 'center' }}><Rock delay={i * 0.12} style={{ width: 'min(270px, 48vw)' }}><Face person={p} /></Rock><div><h3><Link href={`/people/${p.id}`}>{p.name}</Link></h3><p className="muted" style={{ marginTop: 4 }}>{p.specialty}</p></div></article>
           ))}</div>
         </section>
       )}
+      <section className="blue"><div className="wrap split" style={{ alignItems: 'center', gap: '22px 40px', paddingBlock: 'clamp(36px, 4vw, 56px)' }}>
+        <div className="col" style={{ flex: '1 1 420px', gap: 12 }}><h2>Do you know poultry well?</h2><p style={{ fontSize: 19 }}>Teach a class with us. We check every expert before they teach.</p></div>
+        <Link href={user ? '/account/expert' : '/signup?as=expert'} className="btn on-blue stack-btn">Teach with us</Link>
+      </div></section>
       {team.length > 0 && (
         <section className="pale"><div className="wrap band"><h2 style={{ marginBottom: 30 }}>Our team</h2>
           <div className="grid" style={{ '--min': '280px', '--gap': '28px' } as React.CSSProperties}>{team.map((p) => (
@@ -102,7 +107,7 @@ Be respectful. Do not post adverts, private details or unsafe advice. We can rem
 Our lessons are general guidance. For sick birds, speak to a vet. We cannot promise profits.
 
 ## Your information
-We keep your name, contact details and purchases so we can run your account. Your name shows next to what you post on the forum. Payments are handled by Kora, and we do not see or keep your card details. We never sell your information. To have your account deleted, send us a message.`;
+We keep your name, contact details and purchases so we can run your account. Your name shows next to what you post on the forum. Payments are handled by Kora, and we do not see or keep your card details. We never sell your information. If you apply to teach, we also keep what you send us to check your experience, and only our team sees that. To have your account deleted, send us a message.`;
 
 export const Policies: React.FC = () => {
   const { site } = useAuth();

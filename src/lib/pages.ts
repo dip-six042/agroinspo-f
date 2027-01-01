@@ -9,10 +9,10 @@ export const admin: { Page: AdminPage | null } = { Page: null };
 export const loadAdmin = () => import('../admin/Admin').then((m) => { admin.Page = m.default; return m; });
 
 const ADMIN: Record<string, string[]> = {
-  '': ['/admin/institute', '/admin/payments'], webinars: ['/admin/webinars'], articles: ['/admin/articles'], books: ['/admin/shop'], people: ['/admin/people'],
+  '': ['/admin/institute', '/admin/payments'], webinars: ['/admin/webinars'], articles: ['/admin/articles'], books: ['/admin/shop'], people: ['/admin/people', '/admin/experts'],
   forum: ['/admin/reports', '/admin/appeals'], payments: ['/admin/payments', '/admin/money', '/admin/support?status=open', '/admin/support?status=waiting_on_user'], messages: ['/admin/contact']
 };
-const MINE: Record<string, string[]> = { '': ['/me/webinars', '/me/library', '/me/questions'], payments: ['/me/payments', '/me/support'] };
+const MINE: Record<string, string[]> = { '': ['/me/webinars', '/me/library', '/me/questions'], payments: ['/me/payments', '/me/support'], expert: ['/me/expert'] };
 
 /** `mine` marks pages that need an account. */
 function needs(to: string): { data: string[]; mine?: boolean } {
@@ -32,7 +32,7 @@ function needs(to: string): { data: string[]; mine?: boolean } {
     case 'about': return { data: ['/people'] };
     case 'people': return { data: b ? [`/people/${b}`] : [] };
     case 'payment': return { data: [], mine: true };
-    case 'account': return { data: MINE[b] || [], mine: true };
+    case 'account': return { data: [...(MINE[b] || []), ...(!b && session.user?.role === 'specialist' ? ['/me/expert'] : [])], mine: true };
     case 'admin': {
       if (session.user?.role !== 'admin') return { data: [], mine: true };
       if (b === 'members') { const q = new URLSearchParams(search).get('q'); return { data: [`/admin/members${q ? `?q=${encodeURIComponent(q)}` : ''}`], mine: true }; }

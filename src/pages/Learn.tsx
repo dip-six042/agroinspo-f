@@ -17,7 +17,7 @@ export const Learn: React.FC = () => {
   const others = rest.slice(2);
   return (
     <section className="wrap band-top" style={{ paddingBottom: 80 }}>
-      <div className="split" style={{ marginBottom: 28 }}><h1>Free poultry articles</h1><p className="lead" style={{ maxWidth: '30ch' }}>Written by our team and the people who teach our classes.</p></div>
+      <div className="split" style={{ marginBottom: 28 }}><h1>Free poultry articles</h1><p className="lead" style={{ maxWidth: '30ch' }}>Simple guides to read before you spend money on birds.</p></div>
       {data.articles.length > 0 && (
         <nav className="tabs" aria-label="Topics">{['', ...data.topics.filter((t) => t === topic || data.articles.some((a) => a.topic === t))].map((t) => <Link key={t} href={t ? `/learn?topic=${encodeURIComponent(t)}` : '/learn'} aria-current={t === topic ? 'page' : undefined}>{t || 'All'}</Link>)}</nav>
       )}

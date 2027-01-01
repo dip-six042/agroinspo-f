@@ -83,6 +83,14 @@ export interface Book { id: string; title: string; subtitle: string; description
 export interface ShopBook { id: string; title: string; subtitle: string; description: string; chapters: string; pages: number | null; priceNgn: number; status: string; hasCover: boolean; hasSample: boolean; hasFile: boolean; sold: number; earnedNgn: number; updatedAt: string }
 export interface Question { id: string; title: string; section: string; body: string; imageUrl: string; createdAt: string; author: { id: string; name: string }; commentCount: number; saved: boolean }
 export interface Reply { id: string; parentId: string | null; body: string; createdAt: string; author: { id: string; name: string }; helpfulCount: number; helpful: boolean; fromFacilitator: boolean }
+export interface Idea { id: string; title: string; details: string; status: 'new' | 'accepted' | 'declined'; note: string; createdAt: string }
+/** An expert's own page: what they sent us, their public profile once approved, their classes and ideas. */
+export interface MyExpert {
+  application: { specialty: string; bio: string; location: string; proof: string; photoId: string | null; photoUrl: string; status: 'waiting' | 'approved' | 'declined'; note: string; sentAt: string } | null;
+  profile: { id: string; name: string; specialty: string; bio: string; location: string; photoId: string | null; photoUrl: string; visible: boolean } | null;
+  ideas: Idea[];
+  classes: { id: string; title: string; startsAt: string; state: Webinar['state']; seatsTaken: number; capacity: number | null; feeNgn: number; feePaid: boolean; joinUrl: string }[];
+}
 export interface Payment { reference: string; purpose: string; subjectId: string; description: string; amountNgn: number; refundedNgn: number; status: string; paidAt: string | null; createdAt: string; checkoutUrl: string; user?: { id: string; name: string } }
 export interface Notice { id: string; title: string; body: string; link: string; read: boolean; createdAt: string }
 export interface Site { phone: string; email: string; address: string; policies: string; sections: string[] }

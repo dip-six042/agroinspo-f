@@ -11,7 +11,7 @@ import { Area, Confirm, Dialog, Failed, Field, Loading, Problem, SearchBox, useA
 import { ArticleForm, ArticleList, BookForm, BookList, PeopleList, PersonForm, WebinarForm, WebinarList } from './Content';
 import { Table, Tag } from './Table';
 
-const TABS: [string, string][] = [['Overview', ''], ['Webinars', 'webinars'], ['Articles', 'articles'], ['E-books', 'books'], ['Forum', 'forum'], ['Members', 'members'], ['Payments', 'payments'], ['Messages', 'messages'], ['Facilitators', 'people'], ['Site details', 'site']];
+const TABS: [string, string][] = [['Overview', ''], ['Webinars', 'webinars'], ['Articles', 'articles'], ['E-books', 'books'], ['Forum', 'forum'], ['Members', 'members'], ['Payments', 'payments'], ['Messages', 'messages'], ['Experts', 'people'], ['Site details', 'site']];
 
 export const Top: React.FC<{ title: string; children?: React.ReactNode }> = ({ title, children }) => {
   useTitle(`${title}, admin`);
@@ -50,7 +50,7 @@ export default function Admin({ path: [tab, id] }: { path: string[] }) {
 /* ---------- overview ---------- */
 interface OverviewData {
   next: (Webinar & { incomeNgn: number }) | null; profit: { id: string; title: string; profitNgn: number }[]; testPayments: boolean;
-  todo: { reports: number; appeals: number; requests: number; messages: number; drafts: number; noLink: string | null; contact: boolean; policies: boolean };
+  todo: { reports: number; appeals: number; experts: number; ideas: number; requests: number; messages: number; drafts: number; noLink: string | null; contact: boolean; policies: boolean };
 }
 const Overview: React.FC = () => {
   const { data, error, reload } = useData<OverviewData>('/admin/institute');
@@ -59,6 +59,7 @@ const Overview: React.FC = () => {
   const t = data.todo;
   const todo = ([
     t.noLink && ['Add the joining link for the next webinar', `/admin/webinars/${t.noLink}`], t.reports && [`Check ${plural(t.reports, 'forum report')}`, '/admin/forum'], t.appeals && [`Answer ${plural(t.appeals, 'appeal')}`, '/admin/forum'],
+    t.experts && [`Check ${plural(t.experts, 'expert')}`, '/admin/people'], t.ideas && [`Answer ${plural(t.ideas, 'class idea')}`, '/admin/people'],
     t.requests && [`Answer ${plural(t.requests, 'refund or help request')}`, '/admin/payments'], t.messages && [`Read ${plural(t.messages, 'message')}`, '/admin/messages'], t.drafts && [`Finish ${plural(t.drafts, 'draft article')}`, '/admin/articles'],
     t.contact && ['Add your phone number and email address', '/admin/site'], t.policies && ['Agree the terms and refund rules', '/admin/site']
   ].filter(Boolean)) as [string, string][];
@@ -77,7 +78,7 @@ const Overview: React.FC = () => {
         <div className="col"><h2>To do</h2>{todo.length ? <nav className="menu-list" aria-label="To do">{todo.map(([x, h]) => <Link key={x} href={h} style={{ fontSize: 20 }}>{x}</Link>)}</nav> : <p className="lead">Nothing is waiting for you.</p>}</div>
         <div className="col"><h2>Profit per webinar</h2>
           {data.profit.length ? data.profit.map((p) => <div className="bar" key={p.id}><p><span>{p.title}</span><span>{naira(p.profitNgn)}</span></p><div><m.i className={p.profitNgn < 0 ? 'loss' : ''} initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true }} transition={{ duration: 0.7, ease: [0.2, 0.8, 0.2, 1] }} style={{ transformOrigin: '0 50%', width: `${(100 * Math.abs(p.profitNgn)) / most}%` }} /></div></div>) : <p className="lead">This fills in after your first webinar.</p>}
-          <p className="fine">Ticket sales less refunds, payment charges, the facilitator fee and other costs.</p></div>
+          <p className="fine">Ticket sales less refunds, payment charges, the expert’s fee and other costs.</p></div>
       </div>
       <div className="col"><h2>Latest payments</h2><PaymentTable list={(pay?.payments ?? []).slice(0, 5)} /></div>
     </>
@@ -123,7 +124,7 @@ const PaymentsAdmin: React.FC = () => {
   return (
     <>
       <Top title="Payments"><a className="btn line sm" href="/api/admin/payments.csv" download>Download list</a></Top>
-      {money && <div className="grid" style={{ '--min': '230px', '--gap': '14px' } as React.CSSProperties}><div className="stat yolk"><b>{naira(money.soldThisMonthNgn)}</b>Sold this month</div><div className="stat pale"><b>{naira(money.owedNgn)}</b>Owed to facilitators</div><div className="stat pale"><b>{naira(money.refundedNgn)}</b>Refunded in total</div></div>}
+      {money && <div className="grid" style={{ '--min': '230px', '--gap': '14px' } as React.CSSProperties}><div className="stat yolk"><b>{naira(money.soldThisMonthNgn)}</b>Sold this month</div><div className="stat pale"><b>{naira(money.owedNgn)}</b>Owed to experts</div><div className="stat pale"><b>{naira(money.refundedNgn)}</b>Refunded in total</div></div>}
       {asks.length > 0 && <div className="col"><h2>Requests to answer</h2>{asks.map((t) => <article key={t.id} className="item"><div><h3>{t.title}</h3><p className="muted" style={{ marginTop: 5 }}>{t.user?.name}, {ago(t.createdAt)}</p><p style={{ marginTop: 8, whiteSpace: 'pre-line' }}>{t.messages[0]?.body}</p></div><button className="btn sm" onClick={() => setAnswer(t)}>Answer</button></article>)}</div>}
       <PaymentTable list={data.payments} onRefund={setRefund} />
       {refund && <Confirm title={`Refund ${naira(refund.amountNgn - refund.refundedNgn)}?`} text={<>{refund.user?.name}, {refund.description}. They lose the ticket or e-book this payment bought.</>} reason="Why?" yes="Refund it" danger onClose={() => setRefund(null)} onYes={async (reason) => { await api.post(`/admin/payments/${refund.reference}/refund`, { reason }); await refresh(); }} />}

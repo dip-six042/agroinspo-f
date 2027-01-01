@@ -206,14 +206,14 @@ export const FileButton: React.FC<{ accept: string; onFile: (f: File) => void; c
   );
 };
 export const PHOTO_FILES = 'image/jpeg,image/png,image/webp';
-export const PictureField: React.FC<{ label: string; url: string; onChange: (id: string | null, url: string) => void; egg?: boolean }> = ({ label, url, onChange, egg }) => {
+export const PictureField: React.FC<{ label: string; url: string; onChange: (id: string | null, url: string) => void; egg?: boolean; to?: string }> = ({ label, url, onChange, egg, to = '/admin/images' }) => {
   const { busy, error, run } = useAction();
   return (
     <div className="field">
       <span className="strong" style={{ fontSize: 16 }}>{label}</span>
       <div className="row" style={{ gap: 18 }}>
         {url && <img src={url} alt="" className={egg ? 'egg' : ''} style={egg ? { width: 105 } : { width: 220, height: 130 }} />}
-        <FileButton accept={PHOTO_FILES} shrink disabled={busy} onFile={(f) => run(async () => { const r = await api.upload<{ imageId: string; imageUrl: string }>('/admin/images', f); onChange(r.imageId, r.imageUrl); })}>
+        <FileButton accept={PHOTO_FILES} shrink disabled={busy} onFile={(f) => run(async () => { const r = await api.upload<{ imageId: string; imageUrl: string }>(to, f); onChange(r.imageId, r.imageUrl); })}>
           {busy ? 'Adding…' : url ? 'Change picture' : 'Add a picture'}
         </FileButton>
         {url && <button type="button" className="btn clear sm" onClick={() => onChange(null, '')}>Remove</button>}

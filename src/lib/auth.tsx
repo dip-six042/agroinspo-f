@@ -14,7 +14,7 @@ interface Auth {
   reloadSite: () => void;
   setUser: (u: Me | null) => void;
   login: (email: string, password: string) => Promise<Me>;
-  signup: (name: string, email: string, password: string) => Promise<Me>;
+  signup: (name: string, email: string, password: string, expert: boolean) => Promise<Me>;
   logout: () => Promise<void>;
   resend: () => Promise<void>;
   readNotice: (id?: string) => void;
@@ -57,8 +57,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       setUser(r.user);
       return r.user;
     },
-    async signup(name, email, password) {
-      const r = await api.post<{ user: Me; devVerifyLink?: string }>('/auth/signup', { name, email, password, role: 'farmer', acceptTerms: true });
+    async signup(name, email, password, expert) {
+      const r = await api.post<{ user: Me; devVerifyLink?: string }>('/auth/signup', { name, email, password, role: expert ? 'specialist' : 'farmer', acceptTerms: true });
       setDevLink(r.devVerifyLink || '');
       setUser(r.user);
       return r.user;
