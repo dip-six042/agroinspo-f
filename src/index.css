@@ -99,7 +99,7 @@ h3 a, .plain { text-decoration: none; }
 /* The old words are nearly gone before the new ones show, so they never sit on top of each other. */
 ::view-transition-old(*) { animation-duration: .17s; animation-timing-function: ease-in; }
 ::view-transition-new(*) { animation-duration: .3s; animation-delay: .08s; animation-fill-mode: both; animation-timing-function: ease-out; }
-::view-transition-old(site-head), ::view-transition-new(site-head) { animation-duration: .3s; animation-delay: 0s; animation-timing-function: linear; }
+::view-transition-old(site-head), ::view-transition-new(site-head), ::view-transition-old(dash-side), ::view-transition-new(dash-side), ::view-transition-old(dash-bar), ::view-transition-new(dash-bar) { animation-duration: .3s; animation-delay: 0s; animation-timing-function: linear; }
 .roller { position: fixed; z-index: 20; inset: 0 0 auto; height: 5px; pointer-events: none; }
 .roller > i { position: absolute; inset: 0; background: var(--ink); transform-origin: 0 50%; }
 .roller > span { position: absolute; left: -30px; top: 3px; }
@@ -291,10 +291,35 @@ h3 a, .plain { text-decoration: none; }
 dialog { width: min(560px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); border: 2px solid var(--ink); padding: clamp(22px, 4vw, 36px); color: var(--ink); }
 dialog::backdrop { background: rgba(0, 0, 0, .6); }
 
+/* ---------- after logging in: side menu ---------- */
+.dash > main { min-width: 0; outline: 0; }
+.dash-page { padding-block: clamp(28px, 4vw, 56px) 80px; }
+.dash-side, .dash-drawer > div { background: var(--blue); color: #fff; display: flex; flex-direction: column; gap: 18px; padding: 20px 0 16px; overflow-y: auto; }
+.dash .mark { color: #fff; }
+.dash-side > .mark, .dash-drawer .split { padding-inline: 20px; }
+.dash-side nav a, .dash-drawer nav a { min-height: 48px; padding: 0 20px; display: flex; align-items: center; gap: 14px; color: #fff; font-size: 17px; font-weight: 600; text-decoration: none; }
+.dash nav a[aria-current] { background: var(--yolk); color: var(--ink); font-weight: 700; }
+.dash nav a b { margin-left: auto; min-width: 26px; padding: 2px 7px; border-radius: 13px; background: var(--yolk); color: var(--ink); font-size: 14px; line-height: 22px; text-align: center; }
+.dash nav a[aria-current] b { background: var(--ink); color: #fff; }
+.dash-end { margin-top: auto; padding: 14px 20px 0; border-top: 1px solid rgba(255, 255, 255, .35); display: flex; flex-direction: column; }
+.dash-end p { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-bottom: 4px; }
+.dash-end :is(a, button) { min-height: 40px; padding: 0; border: 0; background: none; color: #fff; display: flex; align-items: center; font-size: 16px; font-weight: 500; text-align: left; text-decoration: none; cursor: pointer; }
+.dash :is(.dash-side, .dash-bar, .dash-drawer) :focus-visible { outline-color: var(--yolk); outline-offset: -3px; }
+.dash nav a[aria-current]:focus-visible { outline-color: var(--ink); }
+.dash-bar { position: sticky; top: 0; z-index: 5; min-height: 64px; padding: 0 16px; background: var(--blue); display: flex; align-items: center; justify-content: space-between; view-transition-name: dash-bar; }
+.dash-bar button { min-height: 46px; padding: 0 16px; border: 0; background: var(--yolk); color: var(--ink); display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 700; cursor: pointer; }
+.dash-x { width: 46px; height: 46px; border: 0; background: none; color: #fff; display: grid; place-items: center; cursor: pointer; }
+.dash-drawer { width: min(310px, 86vw); height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; }
+.dash-drawer > div { min-height: 100%; }
+@media (min-width: 1000px) {
+  .dash { display: grid; grid-template-columns: 248px minmax(0, 1fr); }
+  .dash-side { position: sticky; top: 0; height: 100dvh; view-transition-name: dash-side; }
+  .dash-bar { display: none; }
+}
+@media (max-width: 999.9px) { .dash-side { display: none; } }
+@media (hover: hover) { .dash nav a:not([aria-current]):hover { background: rgba(255, 255, 255, .14); } .dash-end :is(a, button):hover { text-decoration: underline; } }
+
 /* ---------- admin ---------- */
-.admin-nav { display: flex; flex-wrap: wrap; gap: 0 4px; }
-.admin-nav a { min-height: 52px; padding: 0 14px; display: inline-flex; align-items: center; font-weight: 700; text-decoration: none; color: #fff; }
-.admin-nav a[aria-current] { background: #fff; color: var(--ink); }
 .admin h1 { font-size: clamp(44px, 5vw, 66px); }
 .admin h2 { font-size: 38px; }
 .table { overflow-x: auto; }
@@ -322,7 +347,10 @@ dialog::backdrop { background: rgba(0, 0, 0, .6); }
 }
 @media (prefers-reduced-motion: no-preference) {
   .btn:active { transform: scale(.96); }
-  dialog[open] { animation: open .22s cubic-bezier(.2, .9, .3, 1.2); }
+  dialog[open]:not(.dash-drawer) { animation: open .22s cubic-bezier(.2, .9, .3, 1.2); }
+  .dash-drawer { translate: -100% 0; transition: translate .28s cubic-bezier(.3, 0, .1, 1), display .28s allow-discrete, overlay .28s allow-discrete; }
+  .dash-drawer[open] { translate: 0 0; }
+  @starting-style { .dash-drawer[open] { translate: -100% 0; } }
   @keyframes open { from { transform: scale(.92); } }
   .faq { interpolate-size: allow-keywords; }
   .faq details::details-content { height: 0; overflow: hidden; transition: height .25s, content-visibility .25s allow-discrete; }

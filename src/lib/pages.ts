@@ -12,7 +12,7 @@ const ADMIN: Record<string, string[]> = {
   '': ['/admin/institute', '/admin/payments'], webinars: ['/admin/webinars'], articles: ['/admin/articles'], books: ['/admin/shop'], people: ['/admin/people', '/admin/experts'],
   forum: ['/admin/reports', '/admin/appeals'], payments: ['/admin/payments', '/admin/money', '/admin/support?status=open', '/admin/support?status=waiting_on_user'], messages: ['/admin/contact']
 };
-const MINE: Record<string, string[]> = { '': ['/me/webinars', '/me/library', '/me/questions'], payments: ['/me/payments', '/me/support'], expert: ['/me/expert'] };
+const MINE: Record<string, string[]> = { '': ['/me/webinars', '/me/library'], classes: ['/me/webinars'], books: ['/me/library'], questions: ['/me/questions'], payments: ['/me/payments', '/me/support'], expert: ['/me/expert'] };
 
 /** `mine` marks pages that need an account. */
 function needs(to: string): { data: string[]; mine?: boolean } {

@@ -6,12 +6,10 @@ import { go, Link, usePath, useTitle } from '../lib/router';
 import { DRAFT_POLICIES } from '../pages/About';
 import { PAY_STATUS } from '../pages/Account';
 import { m } from '../motion';
-import { Mark } from '../Shell';
+import { Dash } from '../Dash';
 import { Area, Confirm, Dialog, Failed, Field, Loading, Problem, SearchBox, useAction } from '../ui';
 import { ArticleForm, ArticleList, BookForm, BookList, PeopleList, PersonForm, WebinarForm, WebinarList } from './Content';
 import { Table, Tag } from './Table';
-
-const TABS: [string, string][] = [['Overview', ''], ['Webinars', 'webinars'], ['Articles', 'articles'], ['E-books', 'books'], ['Forum', 'forum'], ['Members', 'members'], ['Payments', 'payments'], ['Messages', 'messages'], ['Experts', 'people'], ['Site details', 'site']];
 
 export const Top: React.FC<{ title: string; children?: React.ReactNode }> = ({ title, children }) => {
   useTitle(`${title}, admin`);
@@ -20,7 +18,7 @@ export const Top: React.FC<{ title: string; children?: React.ReactNode }> = ({ t
 
 export default function Admin({ path: [tab, id] }: { path: string[] }) {
   const { user } = useAuth();
-  if (user!.role !== 'admin') return <section className="wrap band col gap-24" style={{ alignItems: 'flex-start' }}><h1 className="h-mid">This page is for the Agro Inspo team</h1><Link href="/" className="btn">Go to the home page</Link></section>;
+  if (user!.role !== 'admin') return <Dash><section className="wrap band col gap-24" style={{ alignItems: 'flex-start' }}><h1 className="h-mid">This page is for the Agro Inspo team</h1><Link href="/" className="btn">Go to the home page</Link></section></Dash>;
   const page = () => {
     switch (tab) {
       case '': return <Overview />;
@@ -36,15 +34,7 @@ export default function Admin({ path: [tab, id] }: { path: string[] }) {
       default: return <p className="note">There is no such page.</p>;
     }
   };
-  return (
-    <div className="admin">
-      <header className="blue"><div className="wrap" style={{ paddingTop: 12 }}>
-        <div className="split" style={{ alignItems: 'center' }}><Mark light /><Link href="/" style={{ color: '#fff', fontWeight: 600 }}>View the site</Link></div>
-        <nav className="admin-nav" aria-label="Admin">{TABS.map(([t, h]) => <Link key={h} href={`/admin${h && `/${h}`}`} aria-current={h === tab ? 'page' : undefined}>{t}</Link>)}</nav>
-      </div></header>
-      <main id="main" tabIndex={-1} className="wrap col gap-36" style={{ paddingBlock: 'clamp(26px, 3.5vw, 48px) 72px' }}>{page()}</main>
-    </div>
-  );
+  return <Dash admin><div className="wrap col gap-36" style={{ paddingBlock: 'clamp(26px, 3.5vw, 48px) 72px' }}>{page()}</div></Dash>;
 }
 
 /* ---------- overview ---------- */

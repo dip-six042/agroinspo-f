@@ -3,12 +3,13 @@ import { AuthProvider } from './lib/auth';
 import { admin, loadAdmin } from './lib/pages';
 import { usePath } from './lib/router';
 import { Moves } from './motion';
+import { Dash } from './Dash';
 import { Footer, Header } from './Shell';
 import { Roller } from './loader';
 import { Failed, Loading } from './ui';
 import { ApiError } from './lib/api';
 import { About, PersonPage, Policies } from './pages/About';
-import { Account, Details, Forgot, Login, Payments, Reset, Signup, Verify } from './pages/Account';
+import { Account, Details, MyBooks, MyClasses, MyQuestions, Forgot, Login, Payments, Reset, Signup, Verify } from './pages/Account';
 import { BookPage, Books } from './pages/Books';
 import { Ask, Forum, Thread } from './pages/Forum';
 import { ExpertPage } from './pages/Expert';
@@ -32,6 +33,8 @@ const LateAdmin = lazy(async () => {
 const Admin: React.FC<{ path: string[] }> = ({ path }) => { const Page = admin.Page || LateAdmin; return <Page path={path} />; };
 
 const mine = (page: React.ReactNode) => <NeedAccount>{page}</NeedAccount>;
+/** The pages behind the side menu. */
+const ACCOUNT: Record<string, React.ReactNode> = { '': <Account />, classes: <MyClasses />, books: <MyBooks />, questions: <MyQuestions />, expert: <ExpertPage />, payments: <Payments />, details: <Details /> };
 /** Address → page. Pages marked `mine` need an account. */
 function find(path: string, query: URLSearchParams): { page: React.ReactNode; bare?: boolean } | null {
   const [a = '', b = '', c = '', extra] = path.split('/').filter(Boolean).map((s) => { try { return decodeURIComponent(s); } catch { return s; } });
@@ -50,7 +53,7 @@ function find(path: string, query: URLSearchParams): { page: React.ReactNode; ba
     case 'people': return b && !c ? { page: <PersonPage key={b} id={b} /> } : null;
     case 'policies': return one(<Policies />);
     case 'payment': return b && !c ? { page: mine(<PaymentResult key={b} reference={b} />) } : null;
-    case 'account': return c ? null : !b ? { page: mine(<Account />) } : b === 'details' ? { page: mine(<Details />) } : b === 'expert' ? { page: mine(<ExpertPage />) } : b === 'payments' ? { page: mine(<Payments />) } : null;
+    case 'account': return !c && Object.hasOwn(ACCOUNT, b) ? { page: mine(<Dash>{ACCOUNT[b]}</Dash>), bare: true } : null;
     case 'login': return b ? null : { page: <Login />, bare: true };
     case 'signup': return b ? null : { page: <Signup />, bare: true };
     case 'forgot': return b ? null : { page: <Forgot />, bare: true };

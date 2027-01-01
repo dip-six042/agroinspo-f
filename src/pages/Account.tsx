@@ -148,19 +148,32 @@ const Notices: React.FC<{ list: Notice[] }> = ({ list }) => {
   );
 };
 
+const none = (text: string, href: string, label: string) => <div className="item"><div><p className="lead">{text}</p></div><Link href={href} className="btn line sm">{label}</Link></div>;
+const ClassRow: React.FC<{ w: Webinar }> = ({ w }) => (
+  <article className="item"><div><h3>{w.title}</h3><p className="muted" style={{ marginTop: 5 }}>{w.state === 'cancelled' ? 'Cancelled' : `${shortDay(w.startsAt)}${w.replayReady ? ', replay ready' : ''}`}</p></div><Link href={`/webinars/${w.id}/ticket`} className="btn line sm">{w.replayReady ? 'Watch replay' : 'Open'}</Link></article>
+);
+const BookRow: React.FC<{ b: Book }> = ({ b }) => <div className="row rule" style={{ paddingTop: 20, gap: 22, flexWrap: 'nowrap' }}><BookCover {...b} width={84} /><div className="col" style={{ gap: 12, alignItems: 'flex-start' }}><h3>{b.title}</h3><a className="btn line sm" href={`/api/books/${b.id}/download`} download>Download</a></div></div>;
+const QuestionLine: React.FC<{ q: Question }> = ({ q }) => <article className="item"><div><h3>{q.title}</h3><p className="muted" style={{ marginTop: 5 }}>{q.commentCount ? plural(q.commentCount, 'reply', 'replies') : 'No replies yet'}</p></div><Link href={`/forum/${q.id}`} className="btn line sm">Read</Link></article>;
+/** Coming classes first, soonest at the top. */
+const byTime = (list: Webinar[]) => {
+  const soon = list.filter((w) => ['upcoming', 'live'].includes(w.state)).sort((a, b) => a.startsAt.localeCompare(b.startsAt));
+  return { soon, past: list.filter((w) => !soon.includes(w)) };
+};
+const Page: React.FC<{ title: string; width?: number; action?: React.ReactNode; children: React.ReactNode }> = ({ title, width = 940, action, children }) => {
+  useTitle(title);
+  return <section className="wrap col gap-36 dash-page"><div className="split"><h1>{title}</h1>{action}</div><div className="col gap-36" style={{ maxWidth: width }}>{children}</div></section>;
+};
+
 export const Account: React.FC = () => {
-  const { user, logout, notices } = useAuth();
+  const { user, notices } = useAuth();
   const { data, error, reload } = useData<{ webinars: Webinar[] }>('/me/webinars');
   const { data: lib } = useData<{ books: Book[] }>('/me/library');
-  const { data: qs } = useData<{ mine: Question[]; saved: Question[] }>('/me/questions');
-  const teaching = user!.role === 'specialist';
-  const { data: x } = useData<MyExpert>(teaching ? '/me/expert' : null);
+  const { data: x } = useData<MyExpert>(user!.role === 'specialist' ? '/me/expert' : null);
   useTitle('My account');
   if (!data) return error ? <Failed error={error} retry={reload} /> : <Loading />;
-  const soon = data.webinars.filter((w) => ['upcoming', 'live'].includes(w.state)).sort((a, b) => a.startsAt.localeCompare(b.startsAt));
-  const past = data.webinars.filter((w) => !soon.includes(w));
-  const [next, ...later] = soon;
-  const none = (text: string, href: string, label: string) => <div className="item"><div><p className="lead">{text}</p></div><Link href={href} className="btn line sm">{label}</Link></div>;
+  const { soon: [next, ...later], past } = byTime(data.webinars);
+  const others = [...later, ...past];
+  const head = (title: string, href: string, more: boolean) => <div className="split" style={{ alignItems: 'center' }}><h2>{title}</h2>{more && <Link href={href} className="strong">See all</Link>}</div>;
   return (
     <>
       <section className="yolk"><div className="wrap" style={{ paddingBlock: 'clamp(28px, 4vw, 56px)' }}>
@@ -175,38 +188,49 @@ export const Account: React.FC = () => {
         </div>
       </div></section>
       <Notices list={notices.filter((n) => !n.read)} />
-      <section className="wrap band grid" style={{ '--min': '400px', '--gap': '64px' } as React.CSSProperties}>
+      <section className="wrap band grid" style={{ '--min': '340px', '--gap': '56px' } as React.CSSProperties}>
         <div className="col" style={{ gap: 20 }}>
-          <h2>My webinars</h2>
-          <div>
-            {[...later, ...past].map((w) => (
-              <article key={w.id} className="item"><div><h3>{w.title}</h3><p className="muted" style={{ marginTop: 5 }}>{w.state === 'cancelled' ? 'Cancelled' : `${shortDay(w.startsAt)}${w.replayReady ? ', replay ready' : ''}`}</p></div><Link href={`/webinars/${w.id}/ticket`} className="btn line sm">{w.replayReady ? 'Watch replay' : 'Open'}</Link></article>
-            ))}
-            {!later.length && !past.length && none(next ? 'Your other classes will show here.' : 'Classes you join will show here.', '/webinars', 'See webinars')}
-          </div>
-          <h2 style={{ marginTop: 22 }}>My questions</h2>
-          <div>
-            {qs?.mine.map((q) => <article key={q.id} className="item"><div><h3>{q.title}</h3><p className="muted" style={{ marginTop: 5 }}>{q.commentCount ? plural(q.commentCount, 'reply', 'replies') : 'No replies yet'}</p></div><Link href={`/forum/${q.id}`} className="btn line sm">Read</Link></article>)}
-            {qs && !qs.mine.length && none('You haven’t asked anything yet.', '/forum/ask', 'Ask a question')}
-          </div>
-          {!!qs?.saved.length && <><h2 style={{ marginTop: 22 }}>Saved questions</h2><div>{qs.saved.map((q) => <article key={q.id} className="item"><div><h3>{q.title}</h3></div><Link href={`/forum/${q.id}`} className="btn line sm">Read</Link></article>)}</div></>}
+          {head('My classes', '/account/classes', others.length > 3)}
+          <div>{others.slice(0, 3).map((w) => <ClassRow key={w.id} w={w} />)}{!others.length && none(next ? 'Your other classes will show here.' : 'Classes you join will show here.', '/webinars', 'See webinars')}</div>
         </div>
         <div className="col" style={{ gap: 20 }}>
-          <h2>My e-books</h2>
-          {lib?.books.map((b) => <div key={b.id} className="row rule" style={{ paddingTop: 20, gap: 22, flexWrap: 'nowrap' }}><BookCover {...b} width={84} /><div className="col" style={{ gap: 12, alignItems: 'flex-start' }}><h3>{b.title}</h3><a className="btn line sm" href={`/api/books/${b.id}/download`} download>Download</a></div></div>)}
+          {head('My e-books', '/account/books', (lib?.books.length ?? 0) > 2)}
+          {lib?.books.slice(0, 2).map((b) => <BookRow key={b.id} b={b} />)}
           {lib && !lib.books.length && none('E-books you buy will show here.', '/books', 'See e-books')}
-          <h2 style={{ marginTop: 22 }}>Account</h2>
-          <nav className="menu-list" aria-label="Account">
-            <Link href="/account/details">My details</Link><Link href="/account/expert">{teaching ? 'Teaching' : 'Teach with us'}</Link><Link href="/account/payments">Payments and receipts</Link><Link href="/about#contact">Get help</Link>
-            <button onClick={logout}>Log out</button>
-          </nav>
         </div>
       </section>
     </>
   );
 };
 
-const Crumb: React.FC = () => <p><Link href="/account" className="strong">My account</Link></p>;
+export const MyClasses: React.FC = () => {
+  const { data, error, reload } = useData<{ webinars: Webinar[] }>('/me/webinars');
+  if (!data) return error ? <Failed error={error} retry={reload} /> : <Loading />;
+  const { soon, past } = byTime(data.webinars);
+  return (
+    <Page title="My classes" action={<Link href="/webinars" className="btn">Find a class</Link>}>
+      <div className="col" style={{ gap: 20 }}><h2>Coming up</h2><div>{soon.map((w) => <ClassRow key={w.id} w={w} />)}{!soon.length && <p className="lead">You have no classes booked.</p>}</div></div>
+      {past.length > 0 && <div className="col" style={{ gap: 20 }}><h2>Finished</h2><div>{past.map((w) => <ClassRow key={w.id} w={w} />)}</div></div>}
+    </Page>
+  );
+};
+
+export const MyBooks: React.FC = () => {
+  const { data, error, reload } = useData<{ books: Book[] }>('/me/library');
+  if (!data) return error ? <Failed error={error} retry={reload} /> : <Loading />;
+  return <Page title="My e-books" action={<Link href="/books" className="btn">See all e-books</Link>}><div className="col" style={{ gap: 24 }}>{data.books.map((b) => <BookRow key={b.id} b={b} />)}{!data.books.length && <p className="lead">E-books you buy will show here.</p>}</div></Page>;
+};
+
+export const MyQuestions: React.FC = () => {
+  const { data, error, reload } = useData<{ mine: Question[]; saved: Question[] }>('/me/questions');
+  if (!data) return error ? <Failed error={error} retry={reload} /> : <Loading />;
+  return (
+    <Page title="My questions" action={<Link href="/forum/ask" className="btn">Ask a question</Link>}>
+      <div>{data.mine.map((q) => <QuestionLine key={q.id} q={q} />)}{!data.mine.length && <p className="lead">You haven’t asked anything yet.</p>}</div>
+      {data.saved.length > 0 && <div className="col" style={{ gap: 20 }}><h2>Saved questions</h2><div>{data.saved.map((q) => <QuestionLine key={q.id} q={q} />)}</div></div>}
+    </Page>
+  );
+};
 
 export const Details: React.FC = () => {
   const { user, setUser } = useAuth();
@@ -217,10 +241,8 @@ export const Details: React.FC = () => {
   const [fresh, setFresh] = useState('');
   const a = useAction();
   const b = useAction();
-  useTitle('My details');
   return (
-    <section className="wrap col gap-36" style={{ maxWidth: 700, paddingBlock: 'clamp(30px, 4vw, 60px) 80px' }}>
-      <Crumb /><h1>My details</h1>
+    <Page title="My details" width={640}>
       <ConfirmEmail />
       {saved && <p className="note good" role="status">{saved}</p>}
       <form className="form" onSubmit={async (e) => { e.preventDefault(); setSaved(''); if (await a.run(async () => setUser((await api.patch<{ user: Me }>('/me', { name, phone })).user))) setSaved('Your details are saved.'); }}>
@@ -234,7 +256,7 @@ export const Details: React.FC = () => {
         <Password label="Password now" value={now} onChange={setNow} /><Password label="New password" value={fresh} onChange={setFresh} fresh />
         <Problem>{b.error}</Problem><div><button className="btn line" disabled={b.busy}>Change password</button></div>
       </form>
-    </section>
+    </Page>
   );
 };
 
@@ -258,13 +280,11 @@ export const Payments: React.FC = () => {
   const { data, error, reload } = useData<{ payments: Payment[] }>('/me/payments');
   const { data: help, reload: reloadHelp } = useData<{ tickets: Help[] }>('/me/support');
   const [ask, setAsk] = useState<Payment | null>(null);
-  useTitle('Payments and receipts');
   if (!data) return error ? <Failed error={error} retry={reload} /> : <Loading />;
   const asked = (p: Payment) => help?.tickets.some((t) => t.status !== 'resolved' && t.subjectType === p.purpose && t.subjectId === p.subjectId);
   const list = data.payments.filter((p) => p.status !== 'initiated');
   return (
-    <section className="wrap col gap-24" style={{ maxWidth: 940, paddingBlock: 'clamp(30px, 4vw, 60px) 80px' }}>
-      <Crumb /><h1>Payments and receipts</h1>
+    <Page title="Payments and receipts">
       {!list.length && <p className="note">You haven’t paid for anything yet.</p>}
       <div>{list.map((p) => { const [label, ok] = PAY_STATUS[p.status] ?? [p.status, false]; return (
         <article key={p.reference} className="item">
@@ -276,6 +296,6 @@ export const Payments: React.FC = () => {
       ); })}</div>
       {!!help?.tickets.length && <><h2 className="h-sub">My requests</h2><div>{help.tickets.map((t) => <article key={t.id} className="item"><div><h3>{t.title}</h3><p className="muted" style={{ marginTop: 5 }}>{t.status === 'resolved' ? t.resolution : 'We are looking at it.'}</p></div></article>)}</div></>}
       {ask && <AskRefund p={ask} onClose={() => setAsk(null)} onSent={() => { setAsk(null); reloadHelp(); }} />}
-    </section>
+    </Page>
   );
 };

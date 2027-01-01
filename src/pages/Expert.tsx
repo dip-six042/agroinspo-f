@@ -69,14 +69,13 @@ export const ExpertPage: React.FC = () => {
   useTitle('Teaching');
   if (!x) return error ? <Failed error={error} retry={reload} /> : <Loading />;
   const sent = (next: MyExpert) => { setData(next); setEdit(false); window.scrollTo(0, 0); };
-  const crumb = <p><Link href="/account" className="strong">My account</Link></p>;
 
   if (!x.profile) {
     const waiting = x.application?.status === 'waiting';
     return (
       <>
         <section className="yolk"><div className="wrap col gap-24" style={{ paddingBlock: 'clamp(28px, 4vw, 56px)' }}>
-          {crumb}<h1>{waiting ? 'We are checking your details' : 'Teach with us'}</h1>
+          <h1>{waiting ? 'We are checking your details' : 'Teach with us'}</h1>
           {!waiting && <p className="lead" style={{ maxWidth: '52ch' }}>Tell us what you know and how we can check it. Once we approve you, your profile goes on the site and you can suggest classes.</p>}
           <ConfirmEmail why="You need to do this before you can send us your details." /><Status x={x} />
         </div></section>
@@ -87,15 +86,15 @@ export const ExpertPage: React.FC = () => {
   const p = x.profile;
   return (
     <>
-      <section className="blue"><div className="wrap" style={{ paddingBlock: 'clamp(28px, 4vw, 56px)', display: 'flex', flexWrap: 'wrap', gap: '28px 56px', alignItems: 'center' }}>
-        <div style={{ flex: 'none', width: 170 }}><Face person={p} style={{ fontSize: 48 }} /></div>
+      <section className="yolk"><div className="wrap" style={{ paddingBlock: 'clamp(28px, 4vw, 56px)', display: 'flex', flexWrap: 'wrap', gap: '28px 56px', alignItems: 'center' }}>
+        <div style={{ flex: 'none', width: 170 }}><Face person={p} style={{ fontSize: 48, background: 'var(--blue)', color: '#fff' }} /></div>
         <div className="col" style={{ flex: '1 1 320px', gap: 16, alignItems: 'flex-start' }}>
           <h1>{p.name}</h1><p style={{ fontSize: 22, fontWeight: 600 }}>{p.specialty}</p>
-          <div className="row">{p.visible && <Link href={`/people/${p.id}`} className="btn on-blue">See my page</Link>}<button className="btn line" onClick={() => setEdit(!edit)}>{edit ? 'Close' : 'Change my profile'}</button></div>
+          <div className="row">{p.visible && <Link href={`/people/${p.id}`} className="btn">See my page</Link>}<button className="btn line" onClick={() => setEdit(!edit)}>{edit ? 'Close' : 'Change my profile'}</button></div>
         </div>
       </div></section>
       <section className="wrap col gap-36" style={{ paddingBlock: 'clamp(30px, 4vw, 60px) 80px' }}>
-        {crumb}<ConfirmEmail why="You need to do this before you can suggest a class." /><Status x={x} />
+        <ConfirmEmail why="You need to do this before you can suggest a class." /><Status x={x} />
         {edit && <div className="col gap-24"><h2>Change my profile</h2><p className="lead">We check changes before they go on the site.</p><ProfileForm x={x} onSent={sent} onCancel={() => setEdit(false)} /></div>}
         <div className="col" style={{ gap: 20 }}>
           <h2>Classes you teach</h2>
